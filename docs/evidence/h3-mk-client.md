@@ -1,5 +1,69 @@
 # MK — H3 client assurance
 
+## Current execution and source references
+
+Updated 2026-11-29 by Codex at MK's request. Branch `codex/mk-h3-client-assurance`, PR [#27](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/27), base `main` / `d984621f45abb4c9080e15501aff52250801c687`. Freshly tested implementation commit: **`dfbf009d81f87c39fc6190c235295303fe732d74`**. Subsequent evidence/publication commits change only documentation and raw logs; they do not change tested client code. Initial tree was clean, original branch `codex/mk-h2-bug-client` was already merged; fetched origin and reused the existing H3 branch without stashing or overwriting work.
+
+Read approved sources before editing:
+
+- [lecturer-brief.md](../h3/lecturer-brief.md): complete reviewer copy, especially Learning outcomes and prerequisites; Bounded scenario and minimum tasks 1–4; Roles and independent human review; AI-assisted workflow; Evidence to keep; Acceptance checklist and Failure modes.
+- [verification-plan.md](../h3/verification-plan.md): Basis and bounded scope; Functional oracles and traceability F1–F8; Independent F2 description fixtures; Structural evidence and focused additions; Ownership, independent review and order; Release and feedback gate. Its starting H2 SHA is historical; latest approved main includes merged plan PR #25 and is the actual branch base.
+- [issue #24](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/24) body/comments and [PR #25](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/25) description/reviews, including MR's approval of `a8c9353`; existing PR #27 description/review state. `gh ... view --json` was used after default view failed on deprecated projectCards.
+- H2 creation/source navigation, BugCreatePage/BugDetailPage, BugFields, BugDrafts and Bug API transport/reconciliation tests; [H2 client evidence](h2-mk-client.md), especially validation, uncertain POST/PUT, direct review and evidence limits. Existing recovery assertions were inspected before adding cases. H1 contracts referenced by the plan remain the oracle.
+
+Scope: `client/src/pages/BugWorkflow.test.jsx` (prior H3 additions retained), new `client/src/pages/BugSourceAssurance.test.jsx`, this evidence and captures. No production, backend, manifest or lockfile changes. Before editing, identified request-boundary assertions, refresh draft retention and stale success/failure as gaps; planned focused tests, lint/full tests/build/native/smoke and path-map fallback. No requirement ambiguity required architecture/dependency coordination.
+
+## Independent fixtures and observed outcomes
+
+The plan supplies fixture construction rather than separate fixture files. Both suites use literal `Steps: ${steps}\nExpected: b\nActual: c`, never production validation/serialization to calculate expected payloads. Labels/two LF separators contribute 27 code points, `b`/`c` add two, and 4,971/4,972 non-BMP emoji Steps yield **5,000/5,001**. The new suite asserts `Array.from(description).length`; the prior suite uses spread iteration. UTF-16 length is not used as the oracle.
+
+New suite: **23 passed** with real form, draft provider, router and API modules; only global `fetch` is stubbed. This is jsdom/client transport testing, not independent browser or real-server validation. Every invalid case submits the actual form, checks the visible associated error (`aria-invalid` and `aria-describedby`), first-error focus, every raw field value and selected source link. The stub records actual API boundary calls and filters POST/PUT methods: **zero writes** for every invalid case. Cases: whitespace title, 201 emoji title, missing severity, invalid severity, whitespace Steps/Expected/Actual, and assembled 5,001 description. Invalid `Urgent` severity is an explicitly injected DOM option to exercise robustness; normal native selection does not offer it.
+
+`request boundary: %i-code-point title and independent 5,000 description permit exactly one POST` runs for 1 and 200 emoji titles: one POST to `/api/bugs`, exact independently assembled payload, severity Major and sourceResultId 42, then saved destination. No disabled-button inference substitutes for request counts.
+
+Source outcomes: initial loading and valid identity remain checked in `pending source load is visible and blocks the create POST until a valid source arrives` and the valid request payload tests. New `failed read and explicit pending refresh preserve all draft fields and source with zero writes` checks failed GET, explicit click, cleared error/loading/blocked submit, retained raw fields, successful refresh and zero POST/PUT. `%s source blocks actual request boundary` covers missing/deleted and passed source. `late %s %s cannot change new source %s state` has eight cases: initial read/refresh × late success/failure × new source pending/error; checks new identity, error/loading/submit state and retained original draft on return. `late refresh %s after leaving form does not affect current route or write` covers success/failure after leaving. Existing `late source response after route change cannot replace the newly selected result` additionally checks new passed-source success resolves before old failed-source success. No failing regression or production bug was found; keyed remount and effect `active` cleanup guards suffice in these cases.
+
+## Reviewed client path map (no numerical coverage)
+
+Code inspection by the implementation agent; BK human review is pending. Exact test names below use Vitest's parameter templates. Evidence: [focused log](captures/mk-h3-linux/focused.txt) and [full test log](captures/mk-h3-linux/tests.txt); all mapped tests passed in this run.
+
+| Route/component/helper → branch | Actual test name(s) → evidence/result | Uncovered risk |
+| --- | --- | --- |
+| BugCreatePage submit → invalid fields; BugFields → error associations/focus | `request boundary: invalid %s (%#) retains every field/source and issues zero writes` (8 cases), 5,001 independent fixture above → zero POST/PUT and all fields/source retained | Native browser accessibility/screen reader behavior not established |
+| BugFields serialization/code-point limits; api/bugs createBug → POST validation | `request boundary: %i-code-point title and independent 5,000 description permit exactly one POST` (2 cases); existing `validator rejects an unknown severity and counts title boundaries as Unicode code points` → independent payload/count | Not every Unicode normalization/grapheme sequence tested; contract counts code points |
+| BugCreatePage source effect → pending/valid/missing/nonfailed/error | `pending source load is visible and blocks the create POST until a valid source arrives`; `%s source blocks actual request boundary`; valid payload tests → source identity, blocked writes | Malformed results non-array remains untested |
+| BugCreatePage refresh → clear error/loading/success; BugDrafts → preserve fields | `failed read and explicit pending refresh preserve all draft fields and source with zero writes` → 2 reads/0 writes | Drafts remain memory-only across reload/tab closure |
+| BugCreatePage keyed route and active cleanup → stale read/refresh success/failure | `late %s %s cannot change new source %s state` (8); `late refresh %s after leaving form does not affect current route or write` (2); existing `late source response after route change cannot replace the newly selected result` → current loading/error/source protected | Not all browser/network schedules; no separate Bug-ID detail-route race added |
+| BugCreatePage pending lock/uncertainty/reconcile; api/bugs reconciliation | `guards repeated form events and opens confirmed saved detail with success`; `uncertainty retains original payload across candidate navigation, failed reads and explicit resubmission` → counts 1 pending POST, 1 through failed/candidate/no-match reads, 2 only after explicit retry | Helper mocks in workflow; pagination has separate API helper assertions, not browser proof; no exactly-once guarantee |
+| BugDetailPage save/recovery/source reads | `uncertain PUT blocks another write until fresh detail read and retains edited draft`; `committed PUT with lost response requires explicit adoption of fresh server version`; `failed detail/source reads stay visible until an explicit refresh recovers them` → first PUT stays 1 through choices/reads, 2 only explicit overwrite Save | Last-write-wins concurrency; no persistence claim from mocks |
+
+The full `BugWorkflow.test.jsx` recovery tests were reused unchanged in this follow-up (23 passed), including rejected 400/404/409 retention and candidate navigation. No assertions were weakened/deleted. The new transport suite does not duplicate the broad uncertainty journeys.
+
+## Environment, executed commands and dependency status
+
+Linux Ubuntu kernel 7.0.0-44-generic x86_64; installed Node **v24.22.1**, npm **11.19.1** selected via PATH. Global initial Node v26.12.1/npm 11.20.0 were inspected but not used for checks. Existing node_modules used; no fresh install claimed. Logs include literal commands and exit statuses in [captures/mk-h3-linux](captures/mk-h3-linux/results.json); [environment](captures/mk-h3-linux/environment.txt) records tested/base SHA.
+
+| Executed command | Result/log |
+| --- | --- |
+| `node node_modules/vitest/vitest.mjs run --root client src/pages/BugSourceAssurance.test.jsx src/pages/BugWorkflow.test.jsx` | exit 0; 46 tests, 2 files; [focused](captures/mk-h3-linux/focused.txt) |
+| `npm test` | exit 0; **98 client tests / 12 files**, **82 backend tests**; [tests](captures/mk-h3-linux/tests.txt) |
+| `npm run lint` | exit 0; [lint](captures/mk-h3-linux/lint.txt) |
+| `npm run build` | exit 0; 59 modules; [build](captures/mk-h3-linux/build.txt) |
+| `npm run verify:sqlite` | exit 0; SQLite 3.53.4 native write/read; [sqlite](captures/mk-h3-linux/sqlite.txt) |
+| `npm run smoke:h2` | exit 0; actual local HTTP and temporary synthetic SQLite, seven documented checks including reopen; [smoke](captures/mk-h3-linux/smoke.txt) |
+| `npm ls @vitest/coverage-v8 @vitest/coverage-istanbul` | exit 1 / empty: providers absent, **not a passed test**; [provider check](captures/mk-h3-linux/coverage-provider.txt) |
+| `git diff --check` | exit 0; [whitespace](captures/mk-h3-linux/diff-check.txt) |
+
+Vitest lacks an installed structural coverage provider. No percentage is inferred from test counts. The approved plan allows the path map; adding packages would require MR coordination first. MR is **makss-rivero**, established by approved plan ownership/history and PR #25 review; dependency repair belongs to [PR #26](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/26). No package was proposed/installed, no coordination message sent or approval needed, and no dependency remediation/release acceptance is claimed.
+
+## BK handoff and limitations
+
+This is agent-executed evidence, not MK personal execution or independent human approval. BK (`bkuvshinnikov`) should review fixture independence, actual request counts, stale read outcomes and map gaps on PR #27. Formal reviewer request was executed with `gh api .../pulls/27/requested_reviewers` and rejected with HTTP 422: `Review cannot be requested from pull request author`. The existing PR author is BK, despite current authentication as DizzyWaters. BK is not formally assigned; a separate human review/PR ownership arrangement remains necessary. PR stays unmerged. No new browser execution occurred; H2 browser results and the historical macOS H3 run below are retained context only, not credited as this Linux run. Release, sensitivity ownership, audits and actual user/proxy feedback remain team work outside this client follow-up.
+
+---
+
+# Historical H3 run — macOS (retained record)
+
 Date: 2026-11-29. Branch: `codex/mk-h3-client-assurance`. Base: current `main` at `d984621f45abb4c9080e15501aff52250801c687` (H3 plan PR #25). Tested client-source commit: `47b8e5530f39c741af781050c4743a83e7679af6`. Scope: H3 F2 validation and F8 source loading/recovery/route changes for the existing H2 Bug flow. This is focused client evidence, not the H3 release or full acceptance record.
 
 ## Requirements and expected outcomes

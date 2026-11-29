@@ -1,0 +1,87 @@
+[
+  {
+    "command": [
+      "bash",
+      "-c",
+      "node -v; npm -v; uname -a; git rev-parse HEAD; git rev-parse origin/main; git status --short"
+    ],
+    "exit": 0,
+    "log": "environment.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "ls",
+      "@vitest/coverage-v8",
+      "@vitest/coverage-istanbul"
+    ],
+    "exit": 1,
+    "log": "coverage-provider.txt"
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--root",
+      "client",
+      "src/pages/BugSourceAssurance.test.jsx",
+      "src/pages/BugWorkflow.test.jsx"
+    ],
+    "exit": 0,
+    "log": "focused.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exit": 0,
+    "log": "lint.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit": 0,
+    "log": "tests.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit": 0,
+    "log": "build.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "verify:sqlite"
+    ],
+    "exit": 0,
+    "log": "sqlite.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "smoke:h2"
+    ],
+    "exit": 0,
+    "log": "smoke.txt"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "log": "diff-check.txt"
+  }
+]
