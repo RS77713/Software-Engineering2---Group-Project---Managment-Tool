@@ -1,0 +1,8 @@
+
+ RUN  v5.0.0 /private/tmp/mk-h3-client-assurance/client
+
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  17:37:42
+   Duration  998ms (tests 43%, environment 41%, import 9%, transform 6%)

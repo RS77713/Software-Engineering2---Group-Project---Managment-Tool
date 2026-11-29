@@ -1,0 +1,12 @@
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 /private/tmp/mk-h3-client-assurance/client
+
+
+ Test Files  11 passed (11)
+      Tests  75 passed (75)
+   Start at  17:37:43
+   Duration  1.41s (environment 54%, tests 28%, import 8%, transform 8%)

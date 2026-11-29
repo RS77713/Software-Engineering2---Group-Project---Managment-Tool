@@ -1,0 +1,6 @@
+$ npm ls @vitest/coverage-v8 @vitest/coverage-istanbul
+qa-management-tool@0.1.0 /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool
+└── (empty)
+
+
+EXIT STATUS: 1

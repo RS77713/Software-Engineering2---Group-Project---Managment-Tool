@@ -1,0 +1,12 @@
+$ node node_modules/vitest/vitest.mjs run --root client src/pages/BugSourceAssurance.test.jsx src/pages/BugWorkflow.test.jsx
+
+ RUN  v5.0.0 /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/client
+
+
+ Test Files  2 passed (2)
+      Tests  46 passed (46)
+   Start at  23:00:35
+   Duration  3.89s (tests 66%, environment 24%, import 6%, transform 5%)
+
+
+EXIT STATUS: 0
