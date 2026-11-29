@@ -1,8 +1,8 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { BugDraftProvider } from '../components/BugDrafts.jsx'
-import { descriptionFor, validateBug } from '../components/BugFields.jsx'
+import { validateBug } from '../components/BugFields.jsx'
 import BugCreatePage from './BugCreatePage.jsx'
 import BugDetailPage from './BugDetailPage.jsx'
 import BugsListPage from './BugsListPage.jsx'
@@ -19,7 +19,7 @@ function renderPage(path = '/bugs/new/7/42') {
     <Route path="/bugs/:id" element={<BugDetailPage />} />
     <Route path="/bugs" element={<BugsListPage />} />
     <Route path="/test-runs/:id" element={<TestRunDetailPage />} />
-  </Routes></BugDraftProvider></MemoryRouter>)
+  </Routes><Link to="/bugs/new/8/43">Alternate source</Link></BugDraftProvider></MemoryRouter>)
 }
 async function fill() {
   await screen.findByText(/Source result #42/)
@@ -40,22 +40,115 @@ test('opening and marking failed create nothing; failed result entry uses result
   await screen.findByRole('heading', { name: 'Create Bug' })
   expect(createBug).not.toHaveBeenCalled()
 })
-test('validation focuses and associates first error; Unicode boundaries include assembled labels', async () => {
+test('independent assembled-description fixture at 5,000 code points is submitted unchanged', async () => {
   renderPage(); await fill()
-  fireEvent.change(screen.getByLabelText('Title (required)'), { target: { value: ' ' } })
+  const steps = '😀'.repeat(4971)
+  const expectedDescription = `Steps: ${steps}\nExpected: b\nActual: c`
+  expect([...expectedDescription].length).toBe(5000)
+  fireEvent.change(screen.getByLabelText('Title (required)'), { target: { value: 'Boundary defect' } })
+  fireEvent.change(screen.getByLabelText('Steps to reproduce (required)'), { target: { value: steps } })
+  fireEvent.change(screen.getByLabelText('Expected result (required)'), { target: { value: 'b' } })
+  fireEvent.change(screen.getByLabelText('Actual result (required)'), { target: { value: 'c' } })
   fireEvent.submit(screen.getByRole('button', { name: 'Create Bug' }).closest('form'))
-  const title = screen.getByLabelText('Title (required)')
-  expect(document.activeElement).toBe(title)
-  expect(title.getAttribute('aria-invalid')).toBe('true')
-  expect(document.getElementById(title.getAttribute('aria-describedby')).textContent).toBe('Enter a title of 1–200 characters.')
+  await screen.findByText('Bug report created successfully.')
+  expect(createBug).toHaveBeenCalledTimes(1)
+  expect(createBug).toHaveBeenCalledWith({ title: 'Boundary defect', description: expectedDescription, severity: 'Major', sourceResultId: 42 })
+})
+
+test('independent assembled-description fixture at 5,001 code points shows an associated error, retains draft and sends no POST', async () => {
+  renderPage(); await fill()
+  const steps = '😀'.repeat(4972)
+  const expectedDescription = `Steps: ${steps}\nExpected: b\nActual: c`
+  expect([...expectedDescription].length).toBe(5001)
+  fireEvent.change(screen.getByLabelText('Title (required)'), { target: { value: 'Boundary defect' } })
+  fireEvent.change(screen.getByLabelText('Steps to reproduce (required)'), { target: { value: steps } })
+  fireEvent.change(screen.getByLabelText('Expected result (required)'), { target: { value: 'b' } })
+  fireEvent.change(screen.getByLabelText('Actual result (required)'), { target: { value: 'c' } })
+  fireEvent.submit(screen.getByRole('button', { name: 'Create Bug' }).closest('form'))
+  const stepsField = screen.getByLabelText('Steps to reproduce (required)')
+  const error = await screen.findByText('Reproduction details must fit within 5,000 characters.')
+  expect(stepsField.getAttribute('aria-invalid')).toBe('true')
+  expect(stepsField.getAttribute('aria-describedby')).toBe(error.id)
+  expect(stepsField.value).toBe(steps)
+  expect(screen.getByLabelText('Title (required)').value).toBe('Boundary defect')
+  expect(screen.getByLabelText('Expected result (required)').value).toBe('b')
+  expect(screen.getByLabelText('Actual result (required)').value).toBe('c')
   expect(createBug).not.toHaveBeenCalled()
-  const d = { title: '😀'.repeat(200), steps: 'a', expected: 'b', actual: 'c', severity: 'Major' }
-  d.steps = '😀'.repeat(5000 - descriptionFor(d).length + 1)
-  expect([...descriptionFor(d)].length).toBe(5000)
-  expect(validateBug(d, true)).toEqual({})
-  expect(validateBug({ ...d, title: d.title + 'x', steps: d.steps + 'x' }, true)).toHaveProperty('title')
-  expect(validateBug({ ...d, steps: d.steps + 'x' }, true)).toHaveProperty('steps')
-  expect(validateBug({ ...d, severity: 'wrong', expected: ' ' }, true)).toHaveProperty('severity')
+})
+
+test.each([
+  ['Title', ' ', 'Enter a title of 1–200 characters.'],
+  ['Severity', '', 'Select a severity.'],
+  ['Steps to reproduce', ' \t ', 'Steps to reproduce is required.'],
+  ['Expected result', ' \t ', 'Expected result is required.'],
+  ['Actual result', ' \t ', 'Actual result is required.'],
+])('invalid %s shows its visible field error, keeps entered values and sends no POST', async (label, value, message) => {
+  renderPage(); await fill()
+  const field = screen.getByLabelText(`${label} (required)`)
+  fireEvent.change(field, { target: { value } })
+  fireEvent.submit(screen.getByRole('button', { name: 'Create Bug' }).closest('form'))
+  const error = await screen.findByText(message)
+  expect(field.getAttribute('aria-invalid')).toBe('true')
+  expect(field.getAttribute('aria-describedby')).toBe(error.id)
+  expect(field.value).toBe(value)
+  expect(screen.getByLabelText('Steps to reproduce (required)').value).toBe(label === 'Steps to reproduce' ? value : 'do it')
+  expect(screen.getByLabelText('Expected result (required)').value).toBe(label === 'Expected result' ? value : 'works')
+  expect(screen.getByLabelText('Actual result (required)').value).toBe(label === 'Actual result' ? value : 'fails')
+  expect(createBug).not.toHaveBeenCalled()
+})
+
+test('validator rejects an unknown severity and counts title boundaries as Unicode code points', () => {
+  expect(validateBug({ title: '😀'.repeat(200), description: 'details', severity: 'Major' })).toEqual({})
+  expect(validateBug({ title: '😀'.repeat(201), description: 'details', severity: 'Major' })).toHaveProperty('title')
+  expect(validateBug({ title: 'Defect', description: 'details', severity: 'Urgent' })).toEqual({ severity: 'Select a severity.' })
+})
+
+test('pending source load is visible and blocks the create POST until a valid source arrives', async () => {
+  let resolveRun
+  getTestRun.mockReturnValue(new Promise((resolve) => { resolveRun = resolve }))
+  renderPage()
+  await screen.findByText('Loading source…')
+  const form = screen.getByRole('button', { name: 'Create Bug' }).closest('form')
+  expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(true)
+  fireEvent.submit(form)
+  expect(createBug).not.toHaveBeenCalled()
+  await act(async () => resolveRun(run))
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(false))
+  expect(createBug).not.toHaveBeenCalled()
+})
+
+test('failed source read stays blocked until explicit Refresh source succeeds', async () => {
+  getTestRun.mockRejectedValueOnce(new Error('source offline')).mockResolvedValueOnce(run)
+  renderPage()
+  await screen.findByRole('alert')
+  expect(screen.getByRole('alert').textContent).toBe('source offline')
+  expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(true)
+  expect(createBug).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh source' }))
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(false))
+  expect(getTestRun).toHaveBeenCalledTimes(2)
+  expect(createBug).not.toHaveBeenCalled()
+})
+
+test('late source response after route change cannot replace the newly selected result', async () => {
+  let resolveOldRun
+  let resolveNewRun
+  getTestRun.mockImplementation((id) => new Promise((resolve) => {
+    if (id === '7') resolveOldRun = resolve
+    else resolveNewRun = resolve
+  }))
+  renderPage()
+  await waitFor(() => expect(getTestRun).toHaveBeenCalledWith('7'))
+  fireEvent.click(screen.getByRole('link', { name: 'Alternate source' }))
+  await waitFor(() => expect(getTestRun).toHaveBeenCalledWith('8'))
+  await act(async () => resolveNewRun({ id: 8, results: [{ id: 43, testCaseId: 9, result: 'passed' }] }))
+  expect(screen.getByRole('alert').textContent).toContain('currently passed')
+  expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(true)
+  await act(async () => resolveOldRun(run))
+  expect(screen.getByRole('alert').textContent).toContain('currently passed')
+  expect(screen.getByRole('button', { name: 'Create Bug' }).disabled).toBe(true)
+  fireEvent.submit(screen.getByRole('button', { name: 'Create Bug' }).closest('form'))
+  expect(createBug).not.toHaveBeenCalled()
 })
 test('guards repeated form events and opens confirmed saved detail with success', async () => {
   let resolve
@@ -172,14 +265,18 @@ test('committed PUT with lost response requires explicit adoption of fresh serve
   expect(screen.getByLabelText('Status').value).toBe('in-progress')
   expect(updateBug).toHaveBeenCalledTimes(1)
 })
-test('failed initial detail read can recover and source read failure remains visible', async () => {
+test('failed detail/source reads stay visible until an explicit refresh recovers them', async () => {
   getBug.mockRejectedValueOnce(new Error('detail unavailable'))
   renderPage('/bugs/17')
   await screen.findByText('Read failed: detail unavailable')
-  getTestRun.mockRejectedValue(new Error('source unavailable'))
+  getTestRun.mockRejectedValueOnce(new Error('source unavailable'))
   fireEvent.click(screen.getByRole('button', { name: 'Refresh saved details (keep draft)' }))
   await screen.findByText(/Source read failed: source unavailable/)
   expect(screen.getByRole('link', { name: /Source result #42/ })).toBeTruthy()
+  getTestRun.mockResolvedValueOnce(run)
+  fireEvent.click(screen.getByRole('button', { name: 'Refresh saved details (keep draft)' }))
+  await screen.findByText(/Current source outcome: failed/)
+  expect(getTestRun).toHaveBeenCalledTimes(2)
 })
 test('missing source prevents submission and offers refresh', async () => {
   getTestRun.mockResolvedValue({ ...run, results: [] })
