@@ -2,7 +2,7 @@
 
 ## Current execution and source references
 
-Updated 2026-11-29 by Codex at MK's request. Branch `codex/mk-h3-client-assurance`, PR [#27](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/27), base `main` / `d984621f45abb4c9080e15501aff52250801c687`. Freshly tested implementation commit: **`dfbf009d81f87c39fc6190c235295303fe732d74`**. Subsequent evidence/publication commits change only documentation and raw logs; they do not change tested client code. Initial tree was clean, original branch `codex/mk-h2-bug-client` was already merged; fetched origin and reused the existing H3 branch without stashing or overwriting work.
+Updated 2026-11-29 by Codex at MK's request. Branch `codex/mk-h3-client-assurance`, PR [#27](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/27), base `main` / `d984621f45abb4c9080e15501aff52250801c687`. Freshly tested implementation commit: **`dfbf009d81f87c39fc6190c235295303fe732d74`**. Removed only redundant trailing blank lines from three historical capture files after the final base-to-head whitespace review. Subsequent evidence/publication commits change only documentation and logs; they do not change tested client code. Initial tree was clean, original branch `codex/mk-h2-bug-client` was already merged; fetched origin and reused the existing H3 branch without stashing or overwriting work.
 
 Read approved sources before editing:
 
