@@ -1,0 +1,365 @@
+{
+  "dateRiga": "2026-11-29",
+  "branch": "codex/mr-h3-backend-assurance",
+  "baseSha": "d984621f45abb4c9080e15501aff52250801c687",
+  "testedSha": "54be7ca82e1b5a34572d836cd8706d1afa888537",
+  "node": "v24.22.1",
+  "npm": "11.19.1",
+  "platform": "macOS-13.7.8-x86_64-i386-64bit-Mach-O",
+  "lockSha256": "2899fc644b251ca43b108a0b6b0e18b39b202fd30a6531e2280951ed6bf7494a",
+  "installation": {
+    "command": "npm ci",
+    "startedAt": "2026-11-29T10:05:30.127722+00:00",
+    "lockSha256": "2899fc644b251ca43b108a0b6b0e18b39b202fd30a6531e2280951ed6bf7494a",
+    "exitCode": 0,
+    "lockUnchanged": true,
+    "output": "checks.txt",
+    "note": "Clean installation before commit using the identical repaired lockfile."
+  },
+  "lockResolution": {
+    "method": "Targeted npm resolution of patched versions",
+    "commands": [
+      "npm install --package-lock-only --no-audit --save-dev concurrently@9.2.5",
+      "npm install --package-lock-only --no-audit --save-dev --workspace client vite@8.3.3 vitest@5.0.3",
+      "npm update --package-lock-only --no-audit body-parser proxy-addr qs source-map-js undici"
+    ],
+    "changes": "lockfile-changes.json",
+    "newInstallScriptEntries": 0
+  },
+  "beforeAudits": [
+    {
+      "scope": "full",
+      "command": "npm audit --json",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T10:00:43.240754+00:00",
+      "sha": "d984621f45abb4c9080e15501aff52250801c687",
+      "lockSha256": "68d286219a13f228849434d9b7bd1c7e2880b6a7b7c384388c3d54dfd73b8562",
+      "output": "audit-full-before.json",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 3,
+        "high": 4,
+        "critical": 3,
+        "total": 10
+      },
+      "packages": [
+        {
+          "name": "@vitest/mocker",
+          "isDirect": false,
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/@vitest/mocker"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "body-parser",
+          "isDirect": false,
+          "severity": "high",
+          "nodes": [
+            "node_modules/body-parser"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "concurrently",
+          "isDirect": true,
+          "severity": "critical",
+          "nodes": [
+            "node_modules/concurrently"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "proxy-addr",
+          "isDirect": false,
+          "severity": "critical",
+          "nodes": [
+            "node_modules/proxy-addr"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "qs",
+          "isDirect": false,
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "shell-quote",
+          "isDirect": false,
+          "severity": "critical",
+          "nodes": [
+            "node_modules/shell-quote"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "source-map-js",
+          "isDirect": false,
+          "severity": "high",
+          "nodes": [
+            "node_modules/source-map-js"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "undici",
+          "isDirect": false,
+          "severity": "high",
+          "nodes": [
+            "node_modules/undici"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "vite",
+          "isDirect": true,
+          "severity": "high",
+          "nodes": [
+            "node_modules/vite"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "vitest",
+          "isDirect": true,
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/vitest"
+          ],
+          "fixAvailable": true
+        }
+      ]
+    },
+    {
+      "scope": "production",
+      "command": "npm audit --omit=dev --json",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T10:00:43.242862+00:00",
+      "sha": "d984621f45abb4c9080e15501aff52250801c687",
+      "lockSha256": "68d286219a13f228849434d9b7bd1c7e2880b6a7b7c384388c3d54dfd73b8562",
+      "output": "audit-production-before.json",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 1,
+        "critical": 1,
+        "total": 3
+      },
+      "packages": [
+        {
+          "name": "body-parser",
+          "isDirect": false,
+          "severity": "high",
+          "nodes": [
+            "node_modules/body-parser"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "proxy-addr",
+          "isDirect": false,
+          "severity": "critical",
+          "nodes": [
+            "node_modules/proxy-addr"
+          ],
+          "fixAvailable": true
+        },
+        {
+          "name": "qs",
+          "isDirect": false,
+          "severity": "moderate",
+          "nodes": [
+            "node_modules/qs"
+          ],
+          "fixAvailable": true
+        }
+      ]
+    }
+  ],
+  "afterAudits": [
+    {
+      "scope": "full",
+      "command": "npm audit --json",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T10:07:30.326257+00:00",
+      "sha": "54be7ca82e1b5a34572d836cd8706d1afa888537",
+      "lockSha256": "2899fc644b251ca43b108a0b6b0e18b39b202fd30a6531e2280951ed6bf7494a",
+      "output": "audit-full-after.json",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "packages": []
+    },
+    {
+      "scope": "production",
+      "command": "npm audit --omit=dev --json",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T10:07:30.327967+00:00",
+      "sha": "54be7ca82e1b5a34572d836cd8706d1afa888537",
+      "lockSha256": "2899fc644b251ca43b108a0b6b0e18b39b202fd30a6531e2280951ed6bf7494a",
+      "output": "audit-production-after.json",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "packages": []
+    }
+  ],
+  "commands": [
+    {
+      "command": "npm run verify:sqlite",
+      "startedAt": "2026-11-29T10:07:33.061501+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "sqlite"
+    },
+    {
+      "command": "npm install-scripts ls",
+      "startedAt": "2026-11-29T10:07:33.776645+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "install-scripts"
+    },
+    {
+      "command": "npm run lint",
+      "startedAt": "2026-11-29T10:07:35.523887+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "lint"
+    },
+    {
+      "command": "npm test",
+      "startedAt": "2026-11-29T10:07:38.656035+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "tests"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-11-29T10:08:00.776424+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "build"
+    },
+    {
+      "command": "npm run smoke:h2",
+      "startedAt": "2026-11-29T10:08:04.238674+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "smoke-h2"
+    },
+    {
+      "command": "./node_modules/.bin/concurrently --names first,second 'node --version' 'node --version'",
+      "startedAt": "2026-11-29T10:08:08.208663+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "launcher-check"
+    },
+    {
+      "command": "git diff --check",
+      "startedAt": "2026-11-29T10:08:09.544489+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "diff-check"
+    },
+    {
+      "command": "node --experimental-test-coverage --test '--test-coverage-exclude=server/test/**' --test-coverage-include=server/app.js --test-coverage-include=server/bugs.js --test-coverage-include=server/db.js --test-coverage-include=server/migrations.js --test-coverage-include=server/routes/bugs.js --test-coverage-include=server/routes/suites.js --test-coverage-include=server/routes/test-cases.js --test-reporter=spec --test-reporter-destination=<capture-dir>/coverage-final.txt --test-reporter=lcov --test-reporter-destination=<capture-dir>/branches-final.lcov server/test/bugs.test.js server/test/bugs-migration.test.js",
+      "startedAt": "2026-11-29T10:10:22.681010+00:00",
+      "exitCode": 0,
+      "output": "checks.txt",
+      "section": "coverage-final-command",
+      "reports": [
+        "coverage.txt",
+        "branches.lcov"
+      ]
+    }
+  ],
+  "summary": {
+    "clientPassed": 65,
+    "serverPassed": 84,
+    "focusedPassed": 24,
+    "smokeScenariosPassed": 7,
+    "workingDatabaseFilesUnchanged": true
+  },
+  "coverage": {
+    "server/app.js": {
+      "BRF": 3,
+      "BRH": 2,
+      "LH": 51,
+      "LF": 53,
+      "unhitBranchLines": [
+        45
+      ]
+    },
+    "server/bugs.js": {
+      "BRF": 98,
+      "BRH": 97,
+      "LH": 167,
+      "LF": 167,
+      "unhitBranchLines": [
+        97
+      ]
+    },
+    "server/db.js": {
+      "BRF": 4,
+      "BRH": 2,
+      "LH": 81,
+      "LF": 81,
+      "unhitBranchLines": [
+        7
+      ]
+    },
+    "server/migrations.js": {
+      "BRF": 4,
+      "BRH": 4,
+      "LH": 20,
+      "LF": 20,
+      "unhitBranchLines": []
+    },
+    "server/routes/bugs.js": {
+      "BRF": 27,
+      "BRH": 26,
+      "LH": 43,
+      "LF": 43,
+      "unhitBranchLines": [
+        36
+      ]
+    },
+    "server/routes/suites.js": {
+      "BRF": 12,
+      "BRH": 12,
+      "LH": 58,
+      "LF": 257,
+      "unhitBranchLines": []
+    },
+    "server/routes/test-cases.js": {
+      "BRF": 11,
+      "BRH": 9,
+      "LH": 121,
+      "LF": 463,
+      "unhitBranchLines": [
+        407,
+        425
+      ]
+    }
+  },
+  "startedAt": "2026-11-29T10:07:32.614886+00:00",
+  "finishedAt": "2026-11-29T10:10:25.238343+00:00",
+  "captureNotes": "Audit JSON is preserved as returned by npm. Console captures remove local absolute paths and trim trailing whitespace. Coverage includes only the listed server modules; reports replace the default filename exclusion to include the test-cases router."
+}

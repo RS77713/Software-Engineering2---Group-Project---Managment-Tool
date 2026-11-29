@@ -6,6 +6,7 @@ import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
 import { after, before, beforeEach, test } from 'node:test'
+import { gzipSync } from 'node:zlib'
 import Database from 'better-sqlite3'
 
 const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-bugs-'))
@@ -161,6 +162,41 @@ test('Unicode code-point boundaries include non-BMP characters and embedded NUL'
   const mixed = await create({ title: '😀\u0000'.repeat(100), description: '😀\u0000'.repeat(2500) })
   assert.equal([...mixed.title].length, 200)
   assert.throws(() => db.prepare('UPDATE bugs SET title = ? WHERE id = ?').run('😀\u0000'.repeat(101), mixed.id), /CHECK constraint/)
+})
+
+test('one-code-point title and literal 5000-code-point description survive the API round trip', async () => {
+  // The contract's labels, two line breaks, and values b/c contribute 29 code points.
+  const atLimit = `Steps: ${'😀'.repeat(4971)}\nExpected: b\nActual: c`
+  const overLimit = `Steps: ${'😀'.repeat(4972)}\nExpected: b\nActual: c`
+  assert.equal([...atLimit].length, 5000)
+  assert.equal([...overLimit].length, 5001)
+
+  const bug = await create({ title: ' \t🧪\n', description: atLimit })
+  assert.equal(bug.title, '🧪')
+  assert.equal(bug.description, atLimit)
+  assert.deepEqual((await request(`/api/bugs/${bug.id}`)).body.data, bug)
+
+  const before = snapshot()
+  failure(await request('/api/bugs', { method: 'POST', body: { ...payload, title: '🧪', description: overLimit } }), 400)
+  assert.deepEqual(snapshot(), before)
+})
+
+test('a valid gzip JSON request saves one Bug with its derived source identity', async () => {
+  const inherited = snapshot(tables)
+  const response = await request('/api/bugs', {
+    method: 'POST',
+    raw: gzipSync(JSON.stringify({ ...payload, sourceResultId: 50 })),
+    headers: { 'Content-Encoding': 'gzip' },
+  })
+  assert.equal(response.status, 201)
+  assert.equal(response.body.success, true)
+  assert.equal(response.body.error, null)
+  const bug = response.body.data
+  assert.equal(bug.description, payload.description)
+  assert.deepEqual([bug.sourceResultId, bug.testCaseId, bug.sourceRunId], [50, 10, 40])
+  assert.deepEqual((await request(`/api/bugs/${bug.id}`)).body.data, bug)
+  assert.equal(count(), 1)
+  assert.deepEqual(snapshot(tables), inherited)
 })
 
 test('JSON/media/size errors and unexpected database failures use the failure envelope', async () => {
