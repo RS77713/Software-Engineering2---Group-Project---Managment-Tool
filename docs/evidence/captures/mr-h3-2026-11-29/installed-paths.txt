@@ -1,0 +1,24 @@
+qa-management-tool@0.1.0 <repo>
+├─┬ client@0.0.0 -> ./client
+│ ├─┬ @vitejs/plugin-react@6.1.1
+│ │ └── vite@8.3.3 deduped
+│ ├─┬ jsdom@29.1.1
+│ │ ├─┬ css-tree@3.2.1
+│ │ │ └── source-map-js@1.2.4
+│ │ └── undici@7.30.2
+│ ├─┬ vite@8.3.3
+│ │ └─┬ postcss@8.5.28
+│ │   └── source-map-js@1.2.4 deduped
+│ └─┬ vitest@5.0.3
+│   ├─┬ @vitest/mocker@5.0.3
+│   │ └── vite@8.3.3 deduped
+│   ├── jsdom@29.1.1 deduped
+│   └── vite@8.3.3 deduped
+├─┬ concurrently@9.2.5
+│ └── shell-quote@1.12.0
+└─┬ server@0.1.0 -> ./server
+  └─┬ express@4.22.3
+    ├─┬ body-parser@1.20.9
+    │ └── qs@6.16.2 deduped
+    ├── proxy-addr@2.0.8
+    └── qs@6.16.2

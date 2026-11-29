@@ -1,0 +1,209 @@
+{
+  "versionChanges": [
+    {
+      "name": "node_modules/@emnapi/core",
+      "before": null,
+      "after": "2.0.0-beta.2"
+    },
+    {
+      "name": "node_modules/@emnapi/runtime",
+      "before": null,
+      "after": "2.0.0-beta.2"
+    },
+    {
+      "name": "node_modules/@emnapi/wasi-threads",
+      "before": null,
+      "after": "2.2.0"
+    },
+    {
+      "name": "node_modules/@jridgewell/resolve-uri",
+      "before": "3.1.2",
+      "after": "3.1.3"
+    },
+    {
+      "name": "node_modules/@napi-rs/wasm-runtime",
+      "before": null,
+      "after": "1.2.6"
+    },
+    {
+      "name": "node_modules/@oxc-project/types",
+      "before": "0.149.0",
+      "after": "0.156.0"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-android-arm-eabi",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-android-arm64",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-darwin-arm64",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-darwin-x64",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-freebsd-x64",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-linux-x64-musl",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-openharmony-arm64",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-wasm32-wasi",
+      "before": null,
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/@tybys/wasm-util",
+      "before": null,
+      "after": "0.10.5"
+    },
+    {
+      "name": "node_modules/@types/estree",
+      "before": "1.0.9",
+      "after": "1.0.11"
+    },
+    {
+      "name": "node_modules/@vitest/mocker",
+      "before": "5.0.0",
+      "after": "5.0.3"
+    },
+    {
+      "name": "node_modules/@vitest/spy",
+      "before": "5.0.0",
+      "after": "5.0.3"
+    },
+    {
+      "name": "node_modules/body-parser",
+      "before": "1.20.8",
+      "after": "1.20.9"
+    },
+    {
+      "name": "node_modules/concurrently",
+      "before": "9.2.4",
+      "after": "9.2.5"
+    },
+    {
+      "name": "node_modules/magic-string",
+      "before": "1.3.1",
+      "after": "1.4.5"
+    },
+    {
+      "name": "node_modules/proxy-addr",
+      "before": "2.0.7",
+      "after": "2.0.8"
+    },
+    {
+      "name": "node_modules/qs",
+      "before": "6.16.0",
+      "after": "6.16.2"
+    },
+    {
+      "name": "node_modules/rolldown",
+      "before": "1.2.8",
+      "after": "1.2.19"
+    },
+    {
+      "name": "node_modules/shell-quote",
+      "before": "1.9.0",
+      "after": "1.12.0"
+    },
+    {
+      "name": "node_modules/siginfo",
+      "before": "2.0.0",
+      "after": null
+    },
+    {
+      "name": "node_modules/source-map-js",
+      "before": "1.2.1",
+      "after": "1.2.4"
+    },
+    {
+      "name": "node_modules/stackback",
+      "before": "0.0.2",
+      "after": null
+    },
+    {
+      "name": "node_modules/undici",
+      "before": "7.29.1",
+      "after": "7.30.2"
+    },
+    {
+      "name": "node_modules/vite",
+      "before": "8.3.0",
+      "after": "8.3.3"
+    },
+    {
+      "name": "node_modules/vitest",
+      "before": "5.0.0",
+      "after": "5.0.3"
+    },
+    {
+      "name": "node_modules/why-is-node-running",
+      "before": "2.3.0",
+      "after": "3.2.1"
+    }
+  ],
+  "manifestChanges": [
+    "package.json",
+    "client/package.json"
+  ],
+  "newLifecycleScripts": []
+}
