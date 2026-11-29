@@ -33,4 +33,6 @@ This is one focused backend lifecycle sensitivity check on the stated SHA, with 
 
 ## Review record
 
-PR and MK review links will be added after publication and reviewer request. No merge is requested or performed.
+- Evidence PR: [#28](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28).
+- MK (`DizzyWaters`) was requested as reviewer on 2026-11-29. The substantive review has not yet been submitted, so its individual review link is pending; the PR conversation is the review location.
+- No merge is requested or performed.
