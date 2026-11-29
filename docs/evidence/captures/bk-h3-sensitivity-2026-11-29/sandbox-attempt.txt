@@ -1,0 +1,8 @@
+Command: node --test --test-name-pattern '^every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps$' server/test/bugs.test.js
+Environment: default restricted sandbox (loopback permission not granted)
+Observed output before interruption:
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+
+The process did not reach a test report. After approximately 60 seconds it was interrupted; Node's runner reported a pending promise and 0 assertions. Exit: 1. This attempt provides no domain result. The identical command then completed under the approved loopback-capable execution context (see clean-before.txt).

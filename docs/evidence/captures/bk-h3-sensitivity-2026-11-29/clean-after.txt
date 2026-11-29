@@ -1,0 +1,16 @@
+Command: node --test --test-name-pattern '^every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps$' server/test/bugs.test.js
+
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps (78.00025ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.928625
+
+Exit: 0

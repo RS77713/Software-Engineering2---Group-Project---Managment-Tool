@@ -1,0 +1,4 @@
+Temporary mutation (disposable checkout only): add `closed` to the allowed transitions for `open` in server/bugs.js. Tests and independent expected-transition table were unchanged.
+Patch SHA-256: 2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850
+Local patch retained outside the repository: /private/tmp/bk-h3-sensitivity-logs/lifecycle-mutant.patch
+It is not copied into the evidence branch. The source was restored with `git checkout -- server/bugs.js` before the final clean run.
