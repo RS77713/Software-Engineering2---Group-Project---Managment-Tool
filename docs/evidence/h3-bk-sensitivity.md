@@ -27,12 +27,18 @@ The initial run in the restricted sandbox did not reach an assertion or test rep
 
 ## Restoration and scope
 
-After the mutation, `server/bugs.js` was restored from the tested commit. The restored file blob is `8f22f32b5096f361430d91e7acd73a05721f58cd`; `git diff --exit-code -- server/bugs.js` returned 0 and the lab checkout was clean before the final run. See [restoration identity](captures/bk-h3-sensitivity-2026-11-29/restored-source-identity.txt). The fault patch is retained outside the repository with SHA-256 `2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850`; it is not part of this branch or release ([provenance](captures/bk-h3-sensitivity-2026-11-29/mutant-provenance.txt)).
+After the mutation, `server/bugs.js` was restored from the tested commit. The restored file blob is `8f22f32b5096f361430d91e7acd73a05721f58cd`; `git diff --exit-code -- server/bugs.js` returned 0 and the lab checkout was clean before the final run. See [restoration identity](captures/bk-h3-sensitivity-2026-11-29/restored-source-identity.txt). At the original capture, the patch was retained outside the repository with SHA-256 `2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850` ([original provenance and follow-up](captures/bk-h3-sensitivity-2026-11-29/mutant-provenance.txt)).
+
+### Reviewable artifact follow-up — 2026-12-01
+
+To address [MK's provenance finding](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28#pullrequestreview-6134046515), EM recovered the standard diff from the documented baseline and single transition addition. Its bytes have **exactly the pre-existing SHA-256**, so the [published patch](captures/bk-h3-sensitivity-2026-11-29/lifecycle-mutant.patch) is the artifact identified by the original digest. It is labelled evidence and has not been applied to this branch's executable source. A local Git attribute preserves its bytes across checkout platforms.
+
+The [recovery record](captures/bk-h3-sensitivity-2026-11-29/patch-recovery.json) identifies the clean source blob, the mutated blob derived from the patch, the baseline test blob and the original failing command/output. The patch changes only the `open` transition list; the original experiment reports unchanged tests. SHA equality and `git apply --check` were verified without applying it or rerunning the experiment. The original Mac artifact was not accessed, and no original execution output was reconstructed or re-dated. This is a later artifact-recovery record, not a contemporaneous checkout manifest. The original clean/failing/restored outputs and dates remain the execution evidence.
 
 This is one focused backend lifecycle sensitivity check on the stated SHA, with a temporary SQLite test database. It does not represent a full-suite run, browser verification, migration exercise, or release verification. No H3 release or release readiness is claimed.
 
 ## Review record
 
 - Evidence PR: [#28](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28).
-- MK (`DizzyWaters`) was requested as reviewer on 2026-11-29. The substantive review has not yet been submitted, so its individual review link is pending; the PR conversation is the review location.
+- MK (`DizzyWaters`) submitted [changes-requested review 6134046515](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28#pullrequestreview-6134046515) at `6adbe8776456e80812c7e33f14130eeb8312a7bf`. The matching patch and recovery details are now published for re-review; final approval remains pending.
 - No merge is requested or performed.

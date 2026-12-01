@@ -52,6 +52,6 @@ This is not a public deployment, a broad manual browser journey, a reachability 
 ## PR and review
 
 - Existing evidence PR: [#28](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28).
-- MK (`DizzyWaters`) is the requested reviewer. The PR conversation is the review location; a new individual review link will exist after MK submits a review.
+- MK (`DizzyWaters`) submitted [review 6134046515](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/28#pullrequestreview-6134046515), accepting the bounded integration observations while requesting inspectable mutation provenance. A matching non-applied artifact and recovery record are now provided in the [sensitivity follow-up](h3-bk-sensitivity.md#reviewable-artifact-follow-up--2026-12-01); final re-review remains pending.
 - Original [lifecycle sensitivity evidence](h3-bk-sensitivity.md) is preserved unchanged. This verification does not repeat the mutation because the dependency changes do not warrant repeating it.
 - No merge or release was performed or requested.

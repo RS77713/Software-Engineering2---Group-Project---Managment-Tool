@@ -2,3 +2,5 @@ Temporary mutation (disposable checkout only): add `closed` to the allowed trans
 Patch SHA-256: 2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850
 Local patch retained outside the repository: /private/tmp/bk-h3-sensitivity-logs/lifecycle-mutant.patch
 It is not copied into the evidence branch. The source was restored with `git checkout -- server/bugs.js` before the final clean run.
+
+2026-12-01 follow-up by EM with coding assistance: the statement above records the original capture arrangement. A non-applied lifecycle-mutant.patch is now published alongside this record. It was recovered from the documented baseline/single change and has exactly the SHA-256 already recorded above; the original Mac file was not accessed. See patch-recovery.json for derived source/test identities, verification method and limits. Original execution outputs were not regenerated or re-dated.
