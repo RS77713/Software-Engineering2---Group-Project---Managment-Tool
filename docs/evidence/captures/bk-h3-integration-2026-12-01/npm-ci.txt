@@ -1,0 +1,16 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js ci
+
+
+added 200 packages, and audited 203 packages in 2s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+2 vulnerabilities (1 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+
+Exit: 0

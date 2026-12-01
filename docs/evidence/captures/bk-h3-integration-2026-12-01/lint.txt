@@ -1,0 +1,10 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js run lint
+
+
+> qa-management-tool@0.1.0 lint
+> npm run lint -w client
+
+npm notice run client@0.0.0 lint
+npm notice run oxlint
+
+Exit: 0

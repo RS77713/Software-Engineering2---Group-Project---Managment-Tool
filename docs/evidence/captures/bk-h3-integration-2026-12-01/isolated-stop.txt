@@ -1,0 +1,7 @@
+Command: confirm stopped server, then remove only generated synthetic temp directory
+
+post-stop health request rejected: ECONNREFUSED
+generated temp directory exists before cleanup: true
+generated temp directory exists after cleanup: false
+
+Exit: 0

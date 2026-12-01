@@ -1,0 +1,5 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js audit --json
+Exit: 1
+Metadata vulnerabilities: {"critical": 0, "high": 1, "info": 0, "low": 0, "moderate": 1, "total": 2}
+react-router: severity=high direct=False range=7.0.0 - 7.18.4 fixAvailable=True
+react-router-dom: severity=moderate direct=True range=7.11.0-pre.0 - 7.18.3 fixAvailable=True

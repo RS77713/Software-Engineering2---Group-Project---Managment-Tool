@@ -1,0 +1,9 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js ls react-router react-router-dom --all
+
+qa-management-tool@0.1.0 /private/tmp/bk-h3-integration
+└─┬ client@0.0.0 -> ./client
+  └─┬ react-router-dom@7.18.3
+    └── react-router@7.18.3
+
+
+Exit: 0
