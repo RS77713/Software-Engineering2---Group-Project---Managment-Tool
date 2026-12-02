@@ -1,0 +1,12 @@
+Checkout: fresh disposable clone at /private/tmp/bk-h3-integration
+Commit: fcf75decea74dd1bb80082877d93f00c5f4e3bea
+Command: node --version
+v24.20.0
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js --version
+11.19.1
+Command: uname -a
+Darwin Boriss-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132 arm64
+Command: sw_vers
+ProductName: macOS
+ProductVersion: 27.0.1
+BuildVersion: 26A434

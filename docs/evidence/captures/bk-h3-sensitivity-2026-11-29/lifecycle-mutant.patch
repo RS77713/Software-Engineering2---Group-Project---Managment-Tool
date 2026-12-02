@@ -1,0 +1,13 @@
+diff --git a/server/bugs.js b/server/bugs.js
+index 8f22f32..2c98509 100644
+--- a/server/bugs.js
++++ b/server/bugs.js
+@@ -1,7 +1,7 @@
+ export const SEVERITIES = ['Critical', 'Major', 'Minor', 'Trivial']
+ export const STATUSES = ['open', 'in-progress', 'resolved', 'closed']
+ const NEXT_STATUS = {
+-  open: ['in-progress'],
++  open: ['in-progress', 'closed'],
+   'in-progress': ['open', 'resolved'],
+   resolved: ['in-progress', 'closed'],
+   closed: ['open'],

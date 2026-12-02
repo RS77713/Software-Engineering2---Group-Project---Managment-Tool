@@ -1,0 +1,20 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js run build
+
+
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+npm notice run client@0.0.0 build
+npm notice run vite build
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-DueAZtKu.js   318.05 kB │ gzip: 96.72 kB
+
+✓ built in 224ms
+
+Exit: 0

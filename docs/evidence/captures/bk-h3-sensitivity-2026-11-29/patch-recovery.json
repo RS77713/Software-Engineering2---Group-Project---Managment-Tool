@@ -1,0 +1,18 @@
+{
+  "recordedDate": "2026-12-01",
+  "preparedBy": "EM with coding assistance",
+  "artifact": "lifecycle-mutant.patch",
+  "artifactRole": "Non-applied experiment evidence; never executable release source",
+  "recoveryMethod": "Derived the standard Git diff from the previously documented clean baseline and the documented single change allowing open -> closed. The recovered bytes exactly match BK's previously published SHA-256. The original Mac file was not accessed.",
+  "previouslyPublishedEvidenceCommit": "cb70b6f031c7eb3dc5bf67f5959c1942178d428f",
+  "previouslyRecordedPatchSha256": "2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850",
+  "recoveredPatchSha256": "2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850",
+  "cleanBaseCommit": "d984621f45abb4c9080e15501aff52250801c687",
+  "cleanSourceBlob": "8f22f32b5096f361430d91e7acd73a05721f58cd",
+  "mutatedSourceBlobDerivedFromPatch": "2c98509730ef5bcfac67895d91ed01920d9a6eda",
+  "baselineLifecycleTestBlob": "7aba881e0f5ecfe000c7aad0a6caf3e6408cbb5b",
+  "originalRunRecord": "mutated.txt: identical focused command; HTTP 200 received versus 409 expected; exit 1",
+  "originalUnchangedTestStatement": "BK's original record reports tests unchanged. The recovered patch touches only the production transition table, not tests.",
+  "verificationNow": "SHA-256 equality, clean-base and resulting Git blob calculation, git apply --check success, and no executable-source diff. No patch was applied and no mutation test rerun occurred.",
+  "limits": "This recovers the artifact referenced by the pre-existing digest. It does not create a contemporaneous lab checkout manifest or replace the original recorded execution outputs. Those original records and dates remain unchanged."
+}
