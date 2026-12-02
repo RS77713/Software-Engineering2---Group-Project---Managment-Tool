@@ -33,4 +33,4 @@ No lifecycle sensitivity experiment was repeated: the Router dependency patch do
 
 ## Work items and review
 
-This verification supports [dependency issue #11](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/11) and [H3 issue #24](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/24). PR and MK review links will be recorded after publication. No merge or release was performed or requested.
+This verification supports [dependency issue #11](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/11) and [H3 issue #24](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/24). Evidence PR: [#30](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/30). MK (`DizzyWaters`) was requested as reviewer; the submitted review link is pending. The PR conversation is the review location. No merge or release was performed or requested.
