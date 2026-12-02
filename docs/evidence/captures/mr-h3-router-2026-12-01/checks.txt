@@ -1,0 +1,348 @@
+[manifest-react-router] candidate, 2026-12-01T20:13:41+00:00
+$ npm view react-router@7.18.5 version dependencies peerDependencies engines dist.integrity --json
+{
+  "version": "7.18.5",
+  "dependencies": {
+    "cookie": "^1.0.1",
+    "set-cookie-parser": "^2.6.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dist.integrity": "sha512-dTgvcXDOrLPrlLHrcZAqWveiK1hMSqN+rGAJzegP8HtmNkfRxOoshGWBNX3ZJ0cZjOHkRdlUJtaIhZMLLyGyPw=="
+}
+Exit 0
+
+[manifest-react-router-dom] candidate, 2026-12-01T20:13:42+00:00
+$ npm view react-router-dom@7.18.5 version dependencies peerDependencies engines dist.integrity --json
+{
+  "version": "7.18.5",
+  "dependencies": {
+    "react-router": "7.18.5"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dist.integrity": "sha512-9HcfDMU6JJ/fp6gJZYGwNE6RknVGS4kBjH1HkNw959mCJi70TVwdipQWv2FEol9uGpi+SZTFtVpJPtEQfayeOw=="
+}
+Exit 0
+
+[resolve-router] candidate, 2026-12-01T20:14:12+00:00
+$ npm install --package-lock-only --no-audit --workspace client react-router-dom@7.18.5
+up to date in 2s
+
+46 packages are looking for funding
+  run `npm fund` for details
+Exit 0
+
+[npm-ci] tested, 2026-12-01T20:16:03+00:00
+$ npm ci
+added 200 packages, and audited 203 packages in 3s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[installed-router] tested, 2026-12-01T20:16:06+00:00
+$ npm ls --omit=dev --all react-router react-router-dom set-cookie-parser
+qa-management-tool@0.1.0 <tested>
+└─┬ client@0.0.0 -> ./client
+  └─┬ react-router-dom@7.18.5
+    └─┬ react-router@7.18.5
+      └── set-cookie-parser@2.7.2
+Exit 0
+
+[install-scripts] tested, 2026-12-01T20:16:07+00:00
+$ npm install-scripts ls
+No packages with unreviewed install scripts.
+Exit 0
+
+[navigation-recovery] tested, 2026-12-01T20:16:08+00:00
+$ npm run test -w client -- src/App.test.jsx src/components/NavBar.test.jsx src/pages/TestRunDetailPage.test.jsx src/pages/BugWorkflow.test.jsx src/pages/BugSourceAssurance.test.jsx
+> client@0.0.0 test
+> vitest run src/App.test.jsx src/components/NavBar.test.jsx src/pages/TestRunDetailPage.test.jsx src/pages/BugWorkflow.test.jsx src/pages/BugSourceAssurance.test.jsx
+
+
+ RUN  v5.0.3 <tested>/client
+
+
+ Test Files  5 passed (5)
+      Tests  56 passed (56)
+   Start at  22:16:10
+   Duration  4.59s (environment 51%, tests 32%, import 10%, transform 7%)
+Exit 0
+
+[sqlite] tested, 2026-12-01T20:16:15+00:00
+$ npm run verify:sqlite
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.22.1","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/darwin-x64.node","writeRead":"passed"}
+Exit 0
+
+[lint] tested, 2026-12-01T20:16:16+00:00
+$ npm run lint
+> qa-management-tool@0.1.0 lint
+> npm run lint -w client
+
+
+> client@0.0.0 lint
+> oxlint
+Exit 0
+
+[tests] tested, 2026-12-01T20:16:18+00:00
+$ npm test
+> qa-management-tool@0.1.0 test
+> npm run test -w client && npm run test -w server
+
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.3 <tested>/client
+
+
+ Test Files  12 passed (12)
+      Tests  98 passed (98)
+   Start at  22:16:19
+   Duration  9.37s (environment 55%, tests 34%, import 9%, transform 3%)
+
+Environment  jsdom was created 12 times · 31.11s total, 55% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> server@0.1.0 test
+> node --test test/*.test.js
+
+✔ a consistent earlier-data copy upgrades without changing inherited rows, IDs, schema or sequences (347.3474ms)
+✔ a fresh database initializes all tables and the second startup is a no-op (252.182738ms)
+✔ a failed 0-to-1 migration rolls back DDL and version changes and stops startup (342.097037ms)
+✔ unsupported schema versions stop startup without creating or changing tables or data (443.828541ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ standalone creation trims text, retains internal whitespace, allows duplicates and persists (138.030874ms)
+✔ source creation uses result identity and derives the case/run, with no implicit creation or deduplication (250.379641ms)
+✔ missing, mismatched and no-longer-failed sources reject without insertion (83.054245ms)
+✔ write transaction observes another writer changing or deleting the source before validation (959.655533ms)
+✔ creation rejects missing, mistyped, read-only and unknown fields with no writes (67.156114ms)
+✔ Unicode code-point boundaries include non-BMP characters and embedded NUL (20.154809ms)
+✔ one-code-point title and literal 5000-code-point description survive the API round trip (10.118602ms)
+✔ a valid gzip JSON request saves one Bug with its derived source identity (9.97233ms)
+✔ JSON/media/size errors and unexpected database failures use the failure envelope (12.30021ms)
+✔ detail IDs are strict decimal safe integers; unsupported operations do not delete or modify (31.288937ms)
+✔ every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps (77.140483ms)
+✔ complete PUT requires all fields, prohibits source/read-only fields and clears omitted standalone links (24.562508ms)
+✔ source identity remains immutable across PUT and later outcome/notes edits (23.622245ms)
+✔ source retention blocks suite/run/result deletion atomically, including after closure (20.011513ms)
+✔ unreferenced suite deletion and standalone test-case unlink retain inherited behaviour (9.426864ms)
+SqliteError: synthetic unrelated failure
+    at sqliteTransaction.<anonymous> (<tested>/server/routes/suites.js:146:51)
+    at sqliteTransaction (<tested>/node_modules/better-sqlite3/lib/methods/transaction.js:65:24)
+    at handleDeleteSuite (<tested>/server/routes/suites.js:148:6)
+    at Layer.handle [as handle_request] (<tested>/node_modules/express/lib/router/layer.js:95:5)
+    at next (<tested>/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (<tested>/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (<tested>/node_modules/express/lib/router/layer.js:95:5)
+    at <tested>/node_modules/express/lib/router/index.js:284:15
+    at param (<tested>/node_modules/express/lib/router/index.js:365:14)
+    at param (<tested>/node_modules/express/lib/router/index.js:376:14) {
+  code: 'SQLITE_CONSTRAINT_TRIGGER'
+}
+✔ unrelated suite database failures stay 500 and roll back instead of becoming a retention conflict (5.016017ms)
+✔ list filters, deterministic sorting and pagination support later-page reconciliation without writes (99.6537ms)
+✔ search is literal, ASCII-case-insensitive and preserves the complete query string (17.456559ms)
+✔ all severity ranks and timestamp sort directions use ascending IDs for ties (18.229575ms)
+✔ invalid, repeated and unknown list parameters reject instead of being ignored (22.025065ms)
+✔ parses a simple header + data rows, unquoted (17.666482ms)
+✔ row numbers start at 2 for the first data row (header is row 1) (0.274143ms)
+✔ a quoted field may contain a comma (0.20424ms)
+✔ a quoted field may contain embedded newlines (multiline steps), counted as one row (0.236675ms)
+✔ a doubled quote ("") inside a quoted field is an escaped literal quote (0.206669ms)
+✔ CRLF line endings are handled the same as LF (0.218664ms)
+✔ a leading UTF-8 BOM is stripped, and non-ASCII content is preserved (0.208419ms)
+✔ a file with no trailing newline still captures its last row (0.18523ms)
+✔ fully blank lines are skipped entirely — not counted as a row, and row numbers stay contiguous (0.244766ms)
+✔ a row with a different column count than the header is still returned as-is — the caller decides what to do with it (0.302865ms)
+✔ an unterminated quoted field throws a CsvParseError instead of silently swallowing the rest of the file (0.68682ms)
+✔ a completely empty file throws a CsvParseError (0.209895ms)
+✔ a file containing only blank lines throws a CsvParseError (no header row exists) (0.157759ms)
+✔ formatCsvField leaves a plain value unquoted (0.248579ms)
+✔ formatCsvField quotes a value containing a comma, a quote, or a line break, and doubles internal quotes (0.184336ms)
+✔ formatCsvField turns null/undefined into an empty (unquoted) field (0.174121ms)
+✔ stringifyCsv round-trips through parseCsv: commas, quotes, multiline steps, and UTF-8 all survive exactly (0.452887ms)
+✔ stringifyCsv with zero rows still produces a valid, parseable header-only document (0.165742ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ an empty database returns stable zero-data dashboard contracts (238.269649ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ dashboard metrics summarize the core workflow (253.947913ms)
+✔ dashboard trends contain pass-rate and every test-case status bucket (12.599751ms)
+✔ isolated startup binds loopback and uses fresh synthetic data despite inherited environment (848.31373ms)
+ℹ {"actualBoundAddress":{"address":"127.0.0.1","family":"IPv4","port":60897},"freshSyntheticDatabase":true,"seededCases":5,"inheritedDatabasePreserved":true}
+✔ isolated startup rejects an out-of-range port before starting the application (95.428135ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ PUT /api/suites/:id preserves status when the request omits it (246.640434ms)
+✔ deleting a test case is discoverable as removing it from its suites (187.217388ms)
+✔ an error passed to next() (e.g. malformed JSON) still gets the {success,data,error} shape (7.011304ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response is a downloadable text/csv file with a dated filename (74.670288ms)
+✔ headers are exactly the columns requested, in order, and are compatible with CSV import (8.471322ms)
+✔ an empty result set still exports just the header row, as a valid CSV (5.736563ms)
+✔ the export honors the active status filter, matching the list endpoint (33.551088ms)
+✔ the export honors the active search filter, matching the list endpoint (9.9477ms)
+✔ the export honors the current sort/order, matching the list endpoint (severity, ascending) (17.550391ms)
+✔ with no sort param at all, the export defaults to id ascending (creation order, newest last), matching the list default (11.41354ms)
+✔ the export still honors an explicitly chosen updatedAt sort, overriding the id default (19.39475ms)
+✔ the export includes every matching row, not just one page worth (beyond PAGE_SIZE=20) (150.56269ms)
+✔ commas, double quotes, multi-line steps, and UTF-8 all survive the export/import round trip exactly (5.050112ms)
+✔ a re-import of the exported CSV recognizes its headers and reports every row as an existing duplicate (16.146856ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response envelope follows { success, data, error }, with totalRows/committed/rows/summary (81.082354ms)
+✔ missing csv in the request body is rejected (12.219047ms)
+✔ a header missing any of title/severity/steps/expected_result rejects the whole file, before any row is processed (58.689155ms)
+✔ expected_result is also accepted spelled expectedResult or "expected result" (6.440555ms)
+✔ a duplicate header column is rejected as a whole-file error (3.556413ms)
+✔ preview (commit: false) never writes anything, even for an entirely valid file (8.347291ms)
+✔ commit inserts only valid, non-duplicate rows, and the created row matches the CSV (including multi-line steps) (16.09998ms)
+✔ status defaults to draft and preconditions to null when their columns are absent, matching the manual form (5.422554ms)
+✔ a row missing the title-bracket feature area, an invalid severity, or no steps reuses the exact validator messages, unmodified (5.715739ms)
+✔ expected_result: a missing header rejects the whole file, but a present-and-blank cell only invalidates that one row (24.735728ms)
+✔ a structurally malformed file (an unterminated quoted field) is rejected as a whole-file error, and writes nothing (5.365244ms)
+✔ a row with the wrong number of columns is reported as invalid for that row, not silently misaligned (2.471246ms)
+✔ fully blank lines anywhere in the file are skipped — not counted as a row, and not an error (1.786826ms)
+✔ two rows in the same file sharing a title: the first is importable, the second is reported as a duplicate of it and skipped (3.653478ms)
+✔ a title that already exists in the database is reported as a duplicate and skipped, never overwritten (7.955525ms)
+✔ commit re-checks duplicates against live data, not a stale earlier preview (7.574344ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ GET /api/test-cases with no sort/order params at all defaults to id ascending (creation order, newest last) (136.777285ms)
+✔ explicitly sorting by updatedAt (desc) still works exactly as before, overriding the id default (42.028899ms)
+✔ explicitly sorting by severity still works exactly as before, overriding the id default (9.205902ms)
+✔ the id default combines correctly with an active status filter (10.387657ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ creating a run snapshots the suite cases (165.679264ms)
+✔ result updates maintain totals and automatically complete the run (14.934232ms)
+✔ invalid execution input returns a useful failure response (3.277317ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2483.387817
+Exit 0
+
+[build] tested, 2026-12-01T20:16:31+00:00
+$ npm run build
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-CUNI0rla.js   318.05 kB │ gzip: 96.72 kB
+
+✓ built in 765ms
+Exit 0
+
+[smoke] tested, 2026-12-01T20:16:33+00:00
+$ npm run smoke:h2
+> qa-management-tool@0.1.0 smoke:h2
+> node scripts/smoke-h2.mjs
+
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+{
+  "event": "h2-smoke-passed",
+  "node": "v24.22.1",
+  "address": {
+    "address": "127.0.0.1",
+    "family": "IPv4",
+    "port": 60916
+  },
+  "database": "Owned temporary synthetic SQLite; removed on completion",
+  "checks": [
+    {
+      "name": "startup and additive schema available",
+      "actual": {
+        "http": 200,
+        "version": 1
+      }
+    },
+    {
+      "name": "explicit creation derives source identity and reads saved bug",
+      "actual": {
+        "http": 201,
+        "sourceResultId": 4,
+        "sourceRunId": 2,
+        "testCaseId": 6
+      }
+    },
+    {
+      "name": "source/case mismatch rejected without state changes",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "name": "forbidden transition preserves fields and timestamps",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "closed bug retains source and suite deletion is atomic",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "later source edit retained; nonfailed source rejects new bug",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "SQLite reopen preserves status and source identity",
+      "actual": {
+        "status": "closed"
+      }
+    }
+  ]
+}
+Exit 0

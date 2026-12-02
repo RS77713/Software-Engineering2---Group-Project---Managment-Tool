@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Europe/Riga",
+  "branch": "codex/mr-h3-router-followup",
+  "baseSHA": "fcf75decea74dd1bb80082877d93f00c5f4e3bea",
+  "testedSHA": "0fafa84e084ca2d5342e1dec028801aed72ad356",
+  "environment": {
+    "platform": "macOS 13.7.8",
+    "architecture": "x86_64",
+    "node": "v24.22.1",
+    "npm": "11.19.1"
+  },
+  "lockfileSHA256": {
+    "before": "2899fc644b251ca43b108a0b6b0e18b39b202fd30a6531e2280951ed6bf7494a",
+    "after": "216c214e0c3490af0c5db688a4d56657441469b2319f5698d590594ffbb43cc6"
+  },
+  "changedLockRecords": [
+    "client",
+    "node_modules/react-router",
+    "node_modules/react-router-dom"
+  ],
+  "retainedTransitive": {
+    "package": "set-cookie-parser",
+    "version": "2.7.2",
+    "range": "^2.6.0",
+    "npmInstallCandidate": "2.7.3"
+  },
+  "observations": {
+    "focusedClientTestsPassed": 56,
+    "fullClientTestsPassed": 98,
+    "fullServerTestsPassed": 84,
+    "smokeScenariosPassed": 7
+  },
+  "audits": {
+    "audit-full-before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "audit-production-before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 1,
+      "critical": 0,
+      "total": 2
+    },
+    "audit-full-after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "audit-production-after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "commands": [
+    {
+      "id": "audit-full-before",
+      "command": "npm audit --json",
+      "checkout": "base",
+      "startedAt": "2026-12-01T20:13:37+00:00",
+      "exit": 1,
+      "output": "audit-full-before.json"
+    },
+    {
+      "id": "audit-production-before",
+      "command": "npm audit --omit=dev --json",
+      "checkout": "base",
+      "startedAt": "2026-12-01T20:13:40+00:00",
+      "exit": 1,
+      "output": "audit-production-before.json"
+    },
+    {
+      "id": "manifest-react-router",
+      "command": "npm view react-router@7.18.5 version dependencies peerDependencies engines dist.integrity --json",
+      "checkout": "candidate",
+      "startedAt": "2026-12-01T20:13:41+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "manifest-react-router-dom",
+      "command": "npm view react-router-dom@7.18.5 version dependencies peerDependencies engines dist.integrity --json",
+      "checkout": "candidate",
+      "startedAt": "2026-12-01T20:13:42+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "resolve-router",
+      "command": "npm install --package-lock-only --no-audit --workspace client react-router-dom@7.18.5",
+      "checkout": "candidate",
+      "startedAt": "2026-12-01T20:14:12+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "npm-ci",
+      "command": "npm ci",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:03+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "installed-router",
+      "command": "npm ls --omit=dev --all react-router react-router-dom set-cookie-parser",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:06+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "install-scripts",
+      "command": "npm install-scripts ls",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:07+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "navigation-recovery",
+      "command": "npm run test -w client -- src/App.test.jsx src/components/NavBar.test.jsx src/pages/TestRunDetailPage.test.jsx src/pages/BugWorkflow.test.jsx src/pages/BugSourceAssurance.test.jsx",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:08+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "sqlite",
+      "command": "npm run verify:sqlite",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:15+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "lint",
+      "command": "npm run lint",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:16+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "tests",
+      "command": "npm test",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:18+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "build",
+      "command": "npm run build",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:31+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "smoke",
+      "command": "npm run smoke:h2",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:33+00:00",
+      "exit": 0,
+      "output": "checks.txt"
+    },
+    {
+      "id": "audit-full-after",
+      "command": "npm audit --json",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:34+00:00",
+      "exit": 0,
+      "output": "audit-full-after.json"
+    },
+    {
+      "id": "audit-production-after",
+      "command": "npm audit --omit=dev --json",
+      "checkout": "tested",
+      "startedAt": "2026-12-01T20:16:35+00:00",
+      "exit": 0,
+      "output": "audit-production-after.json"
+    }
+  ]
+}
