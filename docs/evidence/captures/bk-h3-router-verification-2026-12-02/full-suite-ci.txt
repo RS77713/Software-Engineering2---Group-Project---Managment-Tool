@@ -1,0 +1,7 @@
+Source: GitHub Actions verify job on exact candidate a29ee70d157e5e6da1990991663526449b9a898d
+Run: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/46828923028/job/143280854556
+Check run: completed / success; 2026-12-02 06:59:03Z to 06:59:26Z
+Runner: Ubuntu 26.04.1; Node v24.22.3; npm 11.19.1
+Successful steps on this SHA: npm ci; npm run verify:sqlite; npm run lint; npm test; npm run build; npm run smoke:h2.
+Full-suite summary: client 12 files / 98 tests passed; server 84 tests passed; no failures.
+The workflow log is the source for this reused full-suite result. It is not a local rerun. Local focused navigation/recovery, build, smoke, audits and isolated startup/shutdown are captured separately.

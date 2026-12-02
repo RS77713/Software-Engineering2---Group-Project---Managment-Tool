@@ -1,0 +1,7 @@
+Commands: GET /api/health and /; read SQLite synthetic database read-only
+
+health 200 {"success":true,"data":{"status":"ok"},"error":null}
+page 200 text/html; charset=UTF-8 title= Bootcamp App has-root= true
+database {"counts":{"testCases":5,"suites":2,"testRuns":1,"bugs":0},"version":1}
+
+Exit: 0

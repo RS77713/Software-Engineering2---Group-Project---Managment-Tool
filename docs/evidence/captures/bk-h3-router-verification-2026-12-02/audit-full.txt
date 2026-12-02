@@ -1,0 +1,4 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js audit --json
+Exit: 0
+Metadata vulnerabilities: {"critical": 0, "high": 0, "info": 0, "low": 0, "moderate": 0, "total": 0}
+Reported vulnerable packages: []
