@@ -1,0 +1,44 @@
+{
+  "recordedDate": "2026-12-03",
+  "participant": "EM, disclosed team proxy",
+  "releaseTag": "v0.2.0",
+  "releaseCommit": "90176e2d56567ba118fe95a877adcd0bb0705c69",
+  "images": [
+    {
+      "file": "01-test-runs.png",
+      "original": "codex-clipboard-790a45cb-e7c3-4de8-9b2d-a7cb542b229a.png",
+      "sha256": "e0333420480458ee8fcc603ec53db08dc28c2affb3adcba78f3fd584e2e1fc4c",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    },
+    {
+      "file": "02-blank-title-retained-fields.png",
+      "original": "codex-clipboard-73bca876-7709-4216-9f30-6f81882e629b.png",
+      "sha256": "e7b7c56d91dd2fa96d0a8dacd3500d043ddea7f2a102fb37b117a49f3cada976",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    },
+    {
+      "file": "03-bug-created.png",
+      "original": "codex-clipboard-8d97fffc-b761-4e0a-8dd3-3ea038683dee.png",
+      "sha256": "adac0b1901a01e05ffc605fe3ad49e68f487dccc514ce1c39cbad946728abe79",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    },
+    {
+      "file": "04-bug-list-in-progress.png",
+      "original": "codex-clipboard-842a83e1-522e-4d9e-9baf-8ce5802c0ed2.png",
+      "sha256": "2f21cf0783ec2cc92f6a9ca47f628c92bdc968a14b8fdfa54e4fb5ece4d9182d",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    },
+    {
+      "file": "05-saved-in-progress-detail.png",
+      "original": "codex-clipboard-44c7e970-8379-414b-9be5-71837c8b7a3f.png",
+      "sha256": "00288bb7503b730cb6648b3d2f5a7ef6f5badd23e8c084ea60a961a8e88be0fc",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    },
+    {
+      "file": "06-requested-separate-fields.png",
+      "original": "codex-clipboard-03d9dd53-6b89-4a19-826e-24a51324c04c.png",
+      "sha256": "937063ecee2580df3ba78f08db71f30ada120be908daff506180634e4a3bb989",
+      "provenance": "Original image supplied by EM in this conversation; copied without alteration"
+    }
+  ]
+}
