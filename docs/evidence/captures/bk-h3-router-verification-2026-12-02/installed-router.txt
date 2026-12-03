@@ -1,0 +1,10 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js ls --omit=dev --all react-router react-router-dom set-cookie-parser
+
+qa-management-tool@0.1.0 /private/tmp/bk-h3-router-verification
+└─┬ client@0.0.0 -> ./client
+  └─┬ react-router-dom@7.18.5
+    └─┬ react-router@7.18.5
+      └── set-cookie-parser@2.7.2
+
+
+Exit: 0

@@ -1,0 +1,9 @@
+Command: node /Users/boriskuvshinnikov/.npm/_npx/ae109337638209d1/node_modules/npm/bin/npm-cli.js run verify:sqlite
+
+
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.20.0","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/darwin-arm64.node","writeRead":"passed"}
+
+Exit: 0
