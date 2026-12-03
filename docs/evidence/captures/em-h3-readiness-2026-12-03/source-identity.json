@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "candidate": "048ca5b318597e9863401707d67b2ce7e08a2696",
+  "assessedApplication": "a29ee70d157e5e6da1990991663526449b9a898d",
+  "runtimeDependencyDiff": "",
+  "productionBugBlob": "8f22f32b5096f361430d91e7acd73a05721f58cd",
+  "lifecycleOracleSameAsExperiment": true,
+  "nonAppliedPatchSha256": "2e5310f37808d6d80e0ea2ca8d0378435609aafa6ad9961962cff9fae64eb850"
+}
