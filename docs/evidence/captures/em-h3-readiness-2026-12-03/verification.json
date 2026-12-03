@@ -1,0 +1,83 @@
+{
+  "executedDate": "2026-12-02",
+  "publishedDate": "2026-12-03",
+  "owner": "EM (RS77713)",
+  "scope": "Independent isolated Windows review with coding assistance; not a new December3 runtime execution or unrecorded human/manual check",
+  "testedCommit": "bd77b755794b75c4016140ab5fb54d507ab01607",
+  "assessedApplication": "a29ee70d157e5e6da1990991663526449b9a898d",
+  "evidenceCandidate": "048ca5b318597e9863401707d67b2ce7e08a2696",
+  "environment": {
+    "platform": "Windows x64",
+    "node": "24.21.0",
+    "npm": "11.19.1 via npx.cmd --yes --package npm@11.19.1 npm",
+    "sqlite": "3.53.4"
+  },
+  "freshInstall": true,
+  "installed": {
+    "reactRouter": "7.18.5",
+    "reactRouterDom": "7.18.5",
+    "setCookieParser": "2.7.2"
+  },
+  "observed": {
+    "clientTests": 98,
+    "serverTests": 84,
+    "totalTests": 182,
+    "smokeScenarios": 7,
+    "fullAuditFindings": 0,
+    "productionAuditFindings": 0
+  },
+  "commands": [
+    {
+      "check": "install",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm ci"
+    },
+    {
+      "check": "versions",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm ls react-router react-router-dom set-cookie-parser --all"
+    },
+    {
+      "check": "native",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm run verify:sqlite"
+    },
+    {
+      "check": "lint",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm run lint"
+    },
+    {
+      "check": "tests",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm test"
+    },
+    {
+      "check": "build",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm run build"
+    },
+    {
+      "check": "smoke",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm run smoke:h2"
+    },
+    {
+      "check": "audit-full",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm audit --json"
+    },
+    {
+      "check": "audit-production",
+      "exit": 0,
+      "command": "npx.cmd --yes --package npm@11.19.1 npm audit --omit=dev --json"
+    }
+  ],
+  "captureTransform": "tests.txt replaces absolute local checkout paths and strips trailing layout whitespace; original outputs retained privately. Audit captures copied unchanged.",
+  "limits": [
+    "jsdom/in-memory routing is not interactive-browser acceptance",
+    "Audits are dated observations, not comprehensive security acceptance",
+    "Synthetic API/SQLite state only; no working database touched",
+    "No actual tag, proxy exercise, feedback or release claimed"
+  ]
+}
