@@ -1,0 +1,2 @@
+npm audit --json: exit 0
+npm audit --omit=dev --json: exit 0
