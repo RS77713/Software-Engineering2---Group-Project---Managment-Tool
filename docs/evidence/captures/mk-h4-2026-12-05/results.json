@@ -1,0 +1,86 @@
+[
+  {
+    "name": "environment",
+    "command": [
+      "bash",
+      "-c",
+      "node --version; npm --version; uname -a; git rev-parse HEAD; git rev-parse origin/main; git status --short"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "focused",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--root",
+      "client",
+      "src/pages/BugEditor.test.jsx",
+      "src/pages/BugWorkflow.test.jsx",
+      "src/pages/BugSourceAssurance.test.jsx"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "tests",
+    "command": [
+      "npm",
+      "test"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "lint",
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "build",
+    "command": [
+      "npm",
+      "run",
+      "build"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "sqlite",
+    "command": [
+      "npm",
+      "run",
+      "verify:sqlite"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "smoke",
+    "command": [
+      "npm",
+      "run",
+      "smoke:h2"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "browser",
+    "command": [
+      "node",
+      "docs/evidence/captures/mk-h4-2026-12-05/browser-check.mjs"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0
+  }
+]

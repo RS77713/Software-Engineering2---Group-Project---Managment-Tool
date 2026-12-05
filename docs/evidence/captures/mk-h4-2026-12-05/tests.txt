@@ -1,0 +1,158 @@
+$ npm test
+
+> qa-management-tool@0.1.0 test
+> npm run test -w client && npm run test -w server
+
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/client
+
+
+ Test Files  13 passed (13)
+      Tests  124 passed (124)
+   Start at  11:17:28
+   Duration  13.39s (tests 46%, environment 43%, import 8%, transform 3%)
+
+Environment  jsdom was created 13 times · 15.54s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> server@0.1.0 test
+> node --test test/*.test.js
+
+✔ a consistent earlier-data copy upgrades without changing inherited rows, IDs, schema or sequences (248.355379ms)
+✔ a fresh database initializes all tables and the second startup is a no-op (223.066706ms)
+✔ a failed 0-to-1 migration rolls back DDL and version changes and stops startup (193.483742ms)
+✔ unsupported schema versions stop startup without creating or changing tables or data (241.962954ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ standalone creation trims text, retains internal whitespace, allows duplicates and persists (105.077839ms)
+✔ source creation uses result identity and derives the case/run, with no implicit creation or deduplication (42.199394ms)
+✔ missing, mismatched and no-longer-failed sources reject without insertion (63.429257ms)
+✔ write transaction observes another writer changing or deleting the source before validation (748.676708ms)
+✔ creation rejects missing, mistyped, read-only and unknown fields with no writes (166.679964ms)
+✔ Unicode code-point boundaries include non-BMP characters and embedded NUL (50.537686ms)
+✔ one-code-point title and literal 5000-code-point description survive the API round trip (24.147684ms)
+✔ a valid gzip JSON request saves one Bug with its derived source identity (12.604032ms)
+✔ JSON/media/size errors and unexpected database failures use the failure envelope (24.320145ms)
+✔ detail IDs are strict decimal safe integers; unsupported operations do not delete or modify (44.440438ms)
+✔ every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps (95.121741ms)
+✔ complete PUT requires all fields, prohibits source/read-only fields and clears omitted standalone links (33.386667ms)
+✔ source identity remains immutable across PUT and later outcome/notes edits (31.958387ms)
+✔ source retention blocks suite/run/result deletion atomically, including after closure (18.541152ms)
+✔ unreferenced suite deletion and standalone test-case unlink retain inherited behaviour (13.351306ms)
+SqliteError: synthetic unrelated failure
+    at sqliteTransaction.<anonymous> (file:///home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/server/routes/suites.js:146:51)
+    at sqliteTransaction (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/better-sqlite3/lib/methods/transaction.js:65:24)
+    at handleDeleteSuite (file:///home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/server/routes/suites.js:148:6)
+    at Layer.handle [as handle_request] (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/layer.js:95:5)
+    at next (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/layer.js:95:5)
+    at /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/index.js:284:15
+    at param (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/index.js:365:14)
+    at param (/home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/node_modules/express/lib/router/index.js:376:14) {
+  code: 'SQLITE_CONSTRAINT_TRIGGER'
+}
+✔ unrelated suite database failures stay 500 and roll back instead of becoming a retention conflict (12.304612ms)
+✔ list filters, deterministic sorting and pagination support later-page reconciliation without writes (157.521567ms)
+✔ search is literal, ASCII-case-insensitive and preserves the complete query string (28.725252ms)
+✔ all severity ranks and timestamp sort directions use ascending IDs for ties (29.887603ms)
+✔ invalid, repeated and unknown list parameters reject instead of being ignored (46.314662ms)
+✔ parses a simple header + data rows, unquoted (2.74891ms)
+✔ row numbers start at 2 for the first data row (header is row 1) (0.288796ms)
+✔ a quoted field may contain a comma (0.299035ms)
+✔ a quoted field may contain embedded newlines (multiline steps), counted as one row (0.276587ms)
+✔ a doubled quote ("") inside a quoted field is an escaped literal quote (0.285123ms)
+✔ CRLF line endings are handled the same as LF (0.277046ms)
+✔ a leading UTF-8 BOM is stripped, and non-ASCII content is preserved (0.47008ms)
+✔ a file with no trailing newline still captures its last row (0.26358ms)
+✔ fully blank lines are skipped entirely — not counted as a row, and row numbers stay contiguous (0.494589ms)
+✔ a row with a different column count than the header is still returned as-is — the caller decides what to do with it (0.46557ms)
+✔ an unterminated quoted field throws a CsvParseError instead of silently swallowing the rest of the file (0.645411ms)
+✔ a completely empty file throws a CsvParseError (0.925272ms)
+✔ a file containing only blank lines throws a CsvParseError (no header row exists) (0.208196ms)
+✔ formatCsvField leaves a plain value unquoted (0.234893ms)
+✔ formatCsvField quotes a value containing a comma, a quote, or a line break, and doubles internal quotes (0.197471ms)
+✔ formatCsvField turns null/undefined into an empty (unquoted) field (0.123051ms)
+✔ stringifyCsv round-trips through parseCsv: commas, quotes, multiline steps, and UTF-8 all survive exactly (1.952395ms)
+✔ stringifyCsv with zero rows still produces a valid, parseable header-only document (0.361596ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ an empty database returns stable zero-data dashboard contracts (74.26543ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ dashboard metrics summarize the core workflow (77.285586ms)
+✔ dashboard trends contain pass-rate and every test-case status bucket (6.972588ms)
+✔ isolated startup binds loopback and uses fresh synthetic data despite inherited environment (293.206049ms)
+ℹ {"actualBoundAddress":{"address":"127.0.0.1","family":"IPv4","port":42823},"freshSyntheticDatabase":true,"seededCases":5,"inheritedDatabasePreserved":true}
+✔ isolated startup rejects an out-of-range port before starting the application (69.967297ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ PUT /api/suites/:id preserves status when the request omits it (101.315095ms)
+✔ deleting a test case is discoverable as removing it from its suites (51.193044ms)
+✔ an error passed to next() (e.g. malformed JSON) still gets the {success,data,error} shape (6.876246ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response is a downloadable text/csv file with a dated filename (66.330857ms)
+✔ headers are exactly the columns requested, in order, and are compatible with CSV import (12.935963ms)
+✔ an empty result set still exports just the header row, as a valid CSV (9.127811ms)
+✔ the export honors the active status filter, matching the list endpoint (37.406774ms)
+✔ the export honors the active search filter, matching the list endpoint (21.155237ms)
+✔ the export honors the current sort/order, matching the list endpoint (severity, ascending) (37.054196ms)
+✔ with no sort param at all, the export defaults to id ascending (creation order, newest last), matching the list default (30.852381ms)
+✔ the export still honors an explicitly chosen updatedAt sort, overriding the id default (23.503308ms)
+✔ the export includes every matching row, not just one page worth (beyond PAGE_SIZE=20) (107.716931ms)
+✔ commas, double quotes, multi-line steps, and UTF-8 all survive the export/import round trip exactly (8.789032ms)
+✔ a re-import of the exported CSV recognizes its headers and reports every row as an existing duplicate (15.163297ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response envelope follows { success, data, error }, with totalRows/committed/rows/summary (104.071384ms)
+✔ missing csv in the request body is rejected (8.188739ms)
+✔ a header missing any of title/severity/steps/expected_result rejects the whole file, before any row is processed (31.075641ms)
+✔ expected_result is also accepted spelled expectedResult or "expected result" (20.58186ms)
+✔ a duplicate header column is rejected as a whole-file error (11.346296ms)
+✔ preview (commit: false) never writes anything, even for an entirely valid file (49.053567ms)
+✔ commit inserts only valid, non-duplicate rows, and the created row matches the CSV (including multi-line steps) (14.036145ms)
+✔ status defaults to draft and preconditions to null when their columns are absent, matching the manual form (8.854538ms)
+✔ a row missing the title-bracket feature area, an invalid severity, or no steps reuses the exact validator messages, unmodified (4.734469ms)
+✔ expected_result: a missing header rejects the whole file, but a present-and-blank cell only invalidates that one row (17.074557ms)
+✔ a structurally malformed file (an unterminated quoted field) is rejected as a whole-file error, and writes nothing (10.413775ms)
+✔ a row with the wrong number of columns is reported as invalid for that row, not silently misaligned (4.619424ms)
+✔ fully blank lines anywhere in the file are skipped — not counted as a row, and not an error (5.164473ms)
+✔ two rows in the same file sharing a title: the first is importable, the second is reported as a duplicate of it and skipped (9.324849ms)
+✔ a title that already exists in the database is reported as a duplicate and skipped, never overwritten (13.80705ms)
+✔ commit re-checks duplicates against live data, not a stale earlier preview (18.650039ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ GET /api/test-cases with no sort/order params at all defaults to id ascending (creation order, newest last) (64.595261ms)
+✔ explicitly sorting by updatedAt (desc) still works exactly as before, overriding the id default (31.398652ms)
+✔ explicitly sorting by severity still works exactly as before, overriding the id default (42.42727ms)
+✔ the id default combines correctly with an active status filter (33.215553ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ creating a run snapshots the suite cases (104.512732ms)
+✔ result updates maintain totals and automatically complete the run (31.958377ms)
+✔ invalid execution input returns a useful failure response (4.66595ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2544.823733
+
+EXIT STATUS: 0
