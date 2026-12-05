@@ -4,6 +4,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { pathToFileURL } from 'node:url'
+import { completeBugUpdate, sourceLinkedBug } from '../server/test/fixtures/h4-v020-bugs.js'
+import { assertExpectedStore, expectedStore } from './h5/acceptance-expected-store.mjs'
 
 // Run against a clean, built artifact in an MR-owned H5 temporary environment.
 const [root, sha] = process.argv.slice(2)
@@ -77,6 +79,12 @@ async function check(url, route, method, body, label) {
   const result = await request(url, route, method, body)
   record(label, { method, route, input: body, ...result })
   return result
+}
+
+async function timedWrite(url, route, method, body, label) {
+  const earliest = Date.now()
+  const result = await check(url, route, method, body, label)
+  return { result, window: { earliest, latest: Date.now() } }
 }
 
 function timestamps(result) {
@@ -159,9 +167,12 @@ async function denied(label, input, pattern, action, watched) {
 record('artifact', await registerArtifact({ root, name: artifact, sha }))
 const createdStore = await createStore({ root, name: 'acceptance' })
 record('explicit-store-creation', createdStore)
+const initialExpected = expectedStore(createdStore.marker)
+assertExpectedStore((await inspectStore({ root, store })).logical, initialExpected, 'initial fixture')
+record('initial-fixture-matches-oracle', { expected: initialExpected })
 record('expected-bugs', { original, updated })
 
-const saved = await withStore(store, async (url) => {
+const { saved, expected } = await withStore(store, async (url) => {
   const run = await check(url, '/api/test-runs/40', 'GET', undefined, 'source-run')
   assert.equal(run.status, 200)
   assert.equal(run.body.success, true)
@@ -170,7 +181,7 @@ const saved = await withStore(store, async (url) => {
   const { id, runId, testCaseId, result: outcome } = result
   assert.deepEqual({ id, runId, testCaseId, outcome }, { id: 50, runId: 40, testCaseId: 10, outcome: 'failed' })
 
-  const creation = await check(url, '/api/bugs', 'POST', createPayload, 'created')
+  const { result: creation, window: createdAt } = await timedWrite(url, '/api/bugs', 'POST', createPayload, 'created')
   assert.equal(creation.status, 201)
   const createdTimes = timestamps(creation)
   assert.equal(createdTimes.createdAt, createdTimes.updatedAt)
@@ -178,21 +189,20 @@ const saved = await withStore(store, async (url) => {
   assertSuccess(creation, 201, created)
   assertSuccess(await check(url, bugRoute, 'GET', undefined, 'created-read'), 200, created)
 
-  const update = await check(url, bugRoute, 'PUT', updatePayload, 'updated')
+  const { result: update, window: updatedAt } = await timedWrite(url, bugRoute, 'PUT', updatePayload, 'updated')
   assert.equal(update.status, 200)
   const updatedTimes = timestamps(update)
-  const expected = { ...updated, createdAt: createdTimes.createdAt, updatedAt: updatedTimes.updatedAt }
-  assertSuccess(update, 200, expected)
-  assertSuccess(await check(url, bugRoute, 'GET', undefined, 'updated-read'), 200, expected)
-  return expected
+  const saved = { ...updated, createdAt: createdTimes.createdAt, updatedAt: updatedTimes.updatedAt }
+  assertSuccess(update, 200, saved)
+  assertSuccess(await check(url, bugRoute, 'GET', undefined, 'updated-read'), 200, saved)
+  return { saved, expected: expectedStore(createdStore.marker, { ...updated, createdAt, updatedAt }) }
 })
 
 const before = await inspectStore({ root, store })
-const storedRow = {
-  id: 6, title: updated.title, description: updated.description, severity: 'Major', status: 'in-progress',
-  test_case_id: 10, source_result_id: 50, created_at: saved.createdAt, updated_at: saved.updatedAt,
-}
-assert.deepEqual(before.logical.rows.bugs.find(({ id }) => id === 6), storedRow)
+assertExpectedStore(before.logical, expected, 'pre-rejection store')
+const savedRow = before.logical.rows.bugs.at(-1)
+assert.equal(savedRow.created_at, saved.createdAt)
+assert.equal(savedRow.updated_at, saved.updatedAt)
 record('pre-rejection-store', before)
 const operational = await withStore(store, async (url) => {
   assertSuccess(await check(url, bugRoute, 'GET', undefined, 'retained-reopen-read'), 200, saved)
@@ -216,7 +226,11 @@ const after = await inspectStore({ root, store })
 record('post-rejection-store', after)
 assert.deepEqual(after.logical, before.logical)
 
+record('pre-backup-oracle', { expected })
+assertExpectedStore(after.logical, expected, 'pre-backup store')
+record('pre-backup-store-matches-oracle', { store })
 const backup = await backupStore({ root, store, name: 'safe' })
+assertExpectedStore(JSON.parse(await fs.readFile(backup.manifestPath, 'utf8')).logical, expected, 'backup manifest')
 record('fresh-backup', backup)
 const stores = path.join(root, 'stores')
 const backups = path.join(root, 'backups')
@@ -268,25 +282,52 @@ const restored = await restoreStore({ root, backup: 'safe', name: 'fresh' })
 const restoredBefore = await inspectStore({ root, store: restored.store })
 record('fresh-restore-before-write', restoredBefore)
 assert.notEqual(restored.databasePath, createdStore.databasePath)
-assert.deepEqual(restoredBefore.logical, before.logical)
-const restoredSaved = await withStore(restored.store, async (url) => {
+assertExpectedStore(restoredBefore.logical, expected, 'restored store before write')
+assert.deepEqual(restoredBefore.logical, after.logical)
+record('restored-store-matches-oracle', { store: restored.store })
+const restoredWrite = await withStore(restored.store, async (url) => {
   assertSuccess(await check(url, bugRoute, 'GET', undefined, 'restored-read'), 200, saved)
   const payload = { ...updatePayload, status: 'resolved' }
-  const update = await check(url, bugRoute, 'PUT', payload, 'restored-update')
+  const { result: update, window } = await timedWrite(url, bugRoute, 'PUT', payload, 'restored-update')
   assert.equal(update.status, 200)
   const expected = { ...saved, status: 'resolved', updatedAt: timestamps(update).updatedAt }
   assertSuccess(update, 200, expected)
   assertSuccess(await check(url, bugRoute, 'GET', undefined, 'restored-updated-read'), 200, expected)
-  return expected
+  return { window, updatedAt: expected.updatedAt }
 })
 const restoredAfter = await inspectStore({ root, store: restored.store })
-const restoredExpected = structuredClone(before.logical)
-const rows = restoredExpected.rows.bugs
-rows[rows.findIndex(({ id }) => id === 6)] = {
-  ...storedRow, status: 'resolved', updated_at: restoredSaved.updatedAt,
-}
+const restoredExpected = structuredClone(expected)
+const lastBug = restoredExpected.rows.bugs.at(-1)
+lastBug.status = 'resolved'
+lastBug.updated_at = restoredWrite.window
 record('restored-store-after-write', restoredAfter)
-assert.deepEqual(restoredAfter.logical, restoredExpected)
+assertExpectedStore(restoredAfter.logical, restoredExpected, 'restored store after write')
+// The oracle bounds the generated timestamps. Also require exact receipt values on disk.
+const restoredRow = restoredAfter.logical.rows.bugs.at(-1)
+assert.equal(restoredRow.created_at, saved.createdAt)
+assert.equal(restoredRow.updated_at, restoredWrite.updatedAt)
+
+const control = await restoreStore({ root, backup: 'safe', name: 'oracle-control' })
+const controlBefore = await inspectStore({ root, store: control.store })
+assertExpectedStore(controlBefore.logical, expected, 'negative control before write')
+const changedTitle = 'H5 oracle control changed an H4 Bug title'
+await withStore(control.store, async (url) => {
+  const payload = completeBugUpdate(sourceLinkedBug, { title: changedTitle })
+  const result = await check(url, '/api/bugs/1', 'PUT', payload, 'negative-control-update')
+  assert.equal(result.status, 200)
+  assert.equal(result.body.data.title, changedTitle)
+})
+const controlAfter = await inspectStore({ root, store: control.store })
+assert.equal(controlAfter.logical.rows.bugs[0].title, changedTitle)
+assert.throws(() => assertExpectedStore(controlAfter.logical, expected, 'negative control'), (error) => {
+  assert.equal(error.code, 'ERR_ASSERTION')
+  assert.match(error.message, /^negative control: bugs row 1/)
+  record('negative-control-rejected', {
+    error: error.message, expected: error.expected, actual: error.actual,
+    integrity: controlAfter.logical.integrity, foreignKeyViolations: controlAfter.logical.foreignKeyViolations,
+  })
+  return true
+})
 const safeAfter = await Promise.all(originalFiles.map(fingerprint))
 record('original-and-backup-after-restore', { files: originalFiles, before: safeBefore, after: safeAfter })
 assert.deepEqual(safeAfter, safeBefore)
