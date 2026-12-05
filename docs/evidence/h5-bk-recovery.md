@@ -48,3 +48,5 @@ Finding sent to MK: the script sets `before = await inspectStore({ root, store }
 ## Pending work and limits
 
 No operational recovery output, real incident or actual limitation response is claimed here. The H4-derived manifest and review are preparation; they do not complete rollback/return or restoration. The H5 plan's prospective H6 idea is release-identity diagnostics because current health reports only `ok`; reassess it against actual execution rather than reporting it as an observed incident. Keep release readiness, tag and recovery results pending until EM publishes the actual operational artifact and MR's runbook is accepted.
+
+Preparation is published in [BK PR #51](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/51), head `75bcdee07c2a52eb6ea3d694b77ecaa408e51afe`; MK (`DizzyWaters`) is the requested reviewer. The PR is open and unmerged.
