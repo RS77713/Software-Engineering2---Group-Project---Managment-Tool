@@ -1,0 +1,8 @@
+acceptance.ndjson: node scripts/verify-h5-acceptance.mjs /tmp/qa-h5-mk-acceptance-MiIgCm 204b9f0e51463a5be7a565df65642c61bf6c6487 => 0
+focused-client.txt: node node_modules/vitest/vitest.mjs run --root client src/pages/BugEditor.test.jsx src/pages/BugWorkflow.test.jsx src/pages/BugSourceAssurance.test.jsx src/api/bugs.test.js => 0
+focused-backend.txt: node --test server/test/bugs.test.js server/test/h4-bug-contract.test.js server/test/h4-bug-compatibility.test.js server/test/h4-sequences.test.js server/test/h5-recovery.test.js => 0
+tests.txt: npm test => 0
+lint.txt: npm run lint => 0
+smoke.txt: npm run smoke:h2 => 0
+audit-full.json: npm audit --json => 0
+audit-production.json: npm audit --omit=dev --json => 0
