@@ -1,0 +1,8 @@
+
+ RUN  v5.0.3 <workspace>/docs/evidence/local/2026-12-05/h4-review/combined/client
+
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  13:08:29
+   Duration  4.08s (tests 52%, environment 35%, import 9%, transform 4%)

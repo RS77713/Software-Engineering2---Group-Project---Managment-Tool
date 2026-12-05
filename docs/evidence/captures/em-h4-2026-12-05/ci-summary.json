@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "commit": "4fa2f42fe178feef1b93d823fa69ed6a573fb4bc",
+  "run": 47515916457,
+  "job": 145661306441,
+  "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47515916457",
+  "conclusion": "success",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "sqlite": "3.53.4",
+  "clientPassed": 124,
+  "serverPassed": 106,
+  "totalPassed": 230,
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm install --global npm@11.19.1",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run node --version && npm --version",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm ci",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run verify:sqlite",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run lint",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm test",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run build",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run npm run smoke:h2",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "evidence": "Original GitHub job metadata and decoded job log inspected; log retained in private archive. Totals are runner test cases, not added to sequence-operation counts."
+}

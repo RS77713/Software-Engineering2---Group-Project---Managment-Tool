@@ -1,0 +1,33 @@
+▶ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration
+  ✔ reads expose all four literal legacy descriptions and do not write (59.282ms)
+  ✔ canonical text edit and raw title edit preserve the other saved content (29.3027ms)
+  ✔ invalid description, forbidden transition and invalid linked cases reject without writes (15.9461ms)
+  ℹ invalid description: HTTP 400, complete stored snapshot unchanged
+  ℹ forbidden transition: HTTP 409, complete stored snapshot unchanged
+  ℹ missing case: HTTP 409, complete stored snapshot unchanged
+  ℹ null case: HTTP 409, complete stored snapshot unchanged
+  ℹ different case: HTTP 409, complete stored snapshot unchanged
+  ℹ malformed case: HTTP 400, complete stored snapshot unchanged
+  ✔ standalone case replacement and omission/null clearing preserve Unicode text (15.8122ms)
+✔ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration (340.596ms)
+ℹ Production startup kept user_version 1, all schema entries, sequences and rows. HTTP bound to IPv4 loopback.
+ℹ Reopened the file read-only and recovered all four rows with their expected values and unchanged schema.
+ℹ Removed the test-owned SQLite directory after closing its connections.
+✔ production SQLite: reset and read reproduce every source-linked starting status (15.4155ms)
+✔ production SQLite: allowed and same-status writes preserve linked identity (3.2337ms)
+✔ production SQLite: forbidden and invalid writes preserve the complete resource (2.8267ms)
+✔ production SQLite: source-linked writes require their existing case (1.6531ms)
+✔ production SQLite: standalone case links can be replaced and cleared (3.0539ms)
+✔ in-memory fake: reset and read reproduce every source-linked starting status (0.3432ms)
+✔ in-memory fake: allowed and same-status writes preserve linked identity (0.3453ms)
+✔ in-memory fake: forbidden and invalid writes preserve the complete resource (0.4128ms)
+✔ in-memory fake: source-linked writes require their existing case (0.3807ms)
+✔ in-memory fake: standalone case links can be replaced and cleared (0.3547ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 450.8649

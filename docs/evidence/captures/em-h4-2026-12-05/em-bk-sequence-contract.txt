@@ -1,0 +1,27 @@
+✔ production SQLite: reset and read reproduce every source-linked starting status (10.421ms)
+✔ production SQLite: allowed and same-status writes preserve linked identity (3.9553ms)
+✔ production SQLite: forbidden and invalid writes preserve the complete resource (2.182ms)
+✔ production SQLite: source-linked writes require their existing case (2.2298ms)
+✔ production SQLite: standalone case links can be replaced and cleared (3.3856ms)
+✔ in-memory fake: reset and read reproduce every source-linked starting status (0.4915ms)
+✔ in-memory fake: allowed and same-status writes preserve linked identity (0.3758ms)
+✔ in-memory fake: forbidden and invalid writes preserve the complete resource (0.3967ms)
+✔ in-memory fake: source-linked writes require their existing case (0.3769ms)
+✔ in-memory fake: standalone case links can be replaced and cleared (0.3442ms)
+✔ H4 sequence budget enumerates 1,036 sequences and 2,904 operations per adapter (3.0094ms)
+✔ H4 sequence order and descriptors are deterministic (3.6742ms)
+✔ independent transition oracle matches the literal SL contract (0.4668ms)
+✔ invalid field descriptors keep status and other required fields in complete SL updates (0.2142ms)
+✔ record comparison ignores adapter clocks on success and includes them on rejection (1.8444ms)
+✔ independent bounded sequences agree with production SQLite Bug functions (1345.0952ms)
+ℹ {"adapter":"production SQLite Bug functions","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+✔ independent bounded sequences agree with minimal in-memory fake (29.3619ms)
+ℹ {"adapter":"minimal in-memory fake","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1540.4986
