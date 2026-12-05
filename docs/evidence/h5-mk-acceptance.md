@@ -1,14 +1,62 @@
 # H5 retained Bug acceptance
 
+## Corrected verification after BK review
+
+On 2026-12-05, the corrected journey passed at **`6c10f7e980ff947e0278002089af2e25ac0eefa4`**, used for both the harness and the clean built artifact. The existing PR branch incorporated main at `25c70d13356cb3426ed9a4ffe85cca7c483dacb5`, which merged MR's PR #49 at `204b9f0e51463a5be7a565df65642c61bf6c6487`. BK reviewed the prior head `651a9168b0c87d76633df64a77acbfdd97a0d54f` and identified that comparing against the source snapshot could preserve a bad fixture undetected. BK's re-review is pending. [BK finding](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/50#pullrequestreview-6205216518) · [MR tooling and runbook](../h5/runbook.md)
+
+### Independent expected state
+
+The version-1 oracle uses the accepted [H4 fixture SQL](../../server/test/fixtures/h4-v020-bugs.sql) from `v0.2.0` at `90176e2d56567ba118fe95a877adcd0bb0705c69` and the [literal H4 Bug records](../../server/test/fixtures/h4-v020-bugs.js). The SQL fixture SHA-256 is `a99d9f4dfeea50c0c1bc8cb2d5e53c3ec5f92c7fc32596ec93f1a0e9f55a303b`. The complete schema JSON was transcribed once by executing that checked-in SQL in a separate empty in-memory SQLite reference, then saving the ordered `type, name, tbl_name, sql` entries. The oracle compares all 11 entries, covering columns, defaults, checks, foreign keys, primary keys, indexes and the source-retention trigger. The acceptance store, backup and restore do not supply expected rows or schema. [Expected row definitions](../../scripts/h5/acceptance-expected-store.mjs) · [Exact expected schema](../../scripts/h5/acceptance-expected-schema.json)
+
+| Table | Expected rows before backup |
+| --- | --- |
+| `test_cases` | 2, cases 10 and 20 |
+| `suites` and `suite_test_cases` | Suite 30 and exactly two ordered memberships, case 10 at position 0 and case 20 at position 1 |
+| `test_runs_v2` and `test_run_results` | Run 40 in suite 30 and its only execution, failed result 50 for case 10 |
+| `bugs` | 6, the four exact H4 records plus marker 5 and retained journey Bug 6. Bugs 1 and 6 link to result 50 and case 10. Bug 2 links to case 20 with no execution. Bugs 3–5 have null case and source. |
+| `sqlite_sequence` | Exactly `test_cases=20`, `suites=30`, `test_runs_v2=40`, `test_run_results=50`, `bugs=6`. The initial fixture plus marker has `bugs=5`. |
+
+Marker 5's generated title comes from the explicit `createStore` operation receipt before inspecting the database. The oracle requires the expected ID and UUID title format, then checks the exact title, fixed description, Minor severity, open status, null links and both fixed timestamps. For Bug 6, the literal journey defines the payload, updated description, status and case/source. The caller captures wall-clock bounds around each successful HTTP write and the oracle requires canonical ISO timestamps within those independent bounds. Exact receipt timestamps are checked separately against the persisted row and retained across restore. The `pre-backup-oracle` entry contains the full expected schema, all row values, the marker title and both timestamp bounds for this run. [Corrected acceptance log](captures/mk-h5-2026-12-05-oracle/acceptance.ndjson)
+
+### Corrected observations
+
+| Check | Observed |
+| --- | --- |
+| Initial and pre-backup state | Initial H4-plus-marker store matched. After Bug 6 was created and updated, all rows, counts, links, schema entries and sequences matched. SQLite integrity was `ok` and foreign-key violations were empty. The pre-backup assertion succeeded before the first backup call. |
+| Backup and fresh restore | MR's tooling produced a fresh image and manifest. The backup manifest and fresh restored store each matched the same oracle. The restored store was verified before starting the application on it. Its full snapshot also matched the original, including exact timestamps. |
+| Application update on restore | The restored copy returned Bug 6 and accepted the update to `resolved`. The full post-write state matched the expected one-row change. The original source and safe backup image and manifest digests stayed unchanged. |
+| Negative control | An additional disposable restore first matched the oracle. A valid HTTP PUT then changed H4 Bug 1's title from `Synthetic linked defect` to `H5 oracle control changed an H4 Bug title` and advanced its update timestamp. SQLite still reported `ok` with zero FK violations. The same oracle rejected `bugs row 1` and logged the expected and actual values. |
+| Retained safeguards | All four rejected API writes left the saved resource and complete logical state unchanged. All seven wrong-store, path, overwrite and manifest denials preserved their watched listings and digests. |
+| Operational observation | PID 20129 on IPv4 loopback `127.0.0.1:41209`. Five warmups followed by 20 measured reads, all 20 returning HTTP 200 and the complete expected resource. Nearest-rank p95 **1.857397 ms**. All new raw samples and response bodies are retained. |
+
+[Corrected acceptance, assertions and samples](captures/mk-h5-2026-12-05-oracle/acceptance.ndjson) · [Original backup manifest](captures/mk-h5-2026-12-05-oracle/backup-manifest.json)
+
+### Corrected commands and limits
+
+Linux 7.0.0-44-generic x86_64, Intel Core i5-4300M, Node 24.22.1, npm 11.19.1, SQLite 3.53.4. The environment used a fresh synthetic root and a detached built worktree of the exact corrected source. The [command ledger](captures/mk-h5-2026-12-05-oracle/command-exits.txt) records the exact arguments and exit codes. [Environment and fixture hashes](captures/mk-h5-2026-12-05-oracle/environment.txt)
+
+| Check | Exit | Result |
+| --- | ---: | --- |
+| Detached worktree, `npm ci`, `npm run verify:sqlite`, `npm run build` | 0 each | [Worktree](captures/mk-h5-2026-12-05-oracle/worktree.txt) · [Install](captures/mk-h5-2026-12-05-oracle/install.txt) · [SQLite](captures/mk-h5-2026-12-05-oracle/sqlite.txt) · [Build](captures/mk-h5-2026-12-05-oracle/build.txt) |
+| `node scripts/verify-h5-acceptance.mjs /tmp/qa-h5-mk-oracle-1FDCT3 6c10f7e980ff947e0278002089af2e25ac0eefa4` | 0 | All corrected journey assertions passed, including the deliberate negative-control rejection. [Original output](captures/mk-h5-2026-12-05-oracle/acceptance.ndjson) |
+| Focused client and backend | 0 each | 84 client and 47 backend tests passed, with zero failed or skipped. [Client](captures/mk-h5-2026-12-05-oracle/focused-client.txt) · [Backend](captures/mk-h5-2026-12-05-oracle/focused-backend.txt) |
+| `npm test` | 0 | 124 client and 111 server tests passed, with zero failed or skipped. [Full suites](captures/mk-h5-2026-12-05-oracle/tests.txt) |
+| `npm run lint`, `npm run smoke:h2` | 0 each | Lint and the seven fresh-store smoke checks passed. [Lint](captures/mk-h5-2026-12-05-oracle/lint.txt) · [Smoke](captures/mk-h5-2026-12-05-oracle/smoke.txt) |
+| `npm audit --json`, `npm audit --omit=dev --json` | 0 each | Zero reported advisories. [Full audit](captures/mk-h5-2026-12-05-oracle/audit-full.json) · [Production audit](captures/mk-h5-2026-12-05-oracle/audit-production.json) |
+
+This agent-executed run verifies the corrected PR checkpoint on synthetic data, including its API/SQLite behavior and loopback timing. The operational tag was unavailable when checked. The team’s tagged rollback/return, separate BK recovery execution and re-review remain pending. The prior run and its original files are retained below.
+
+## Provisional historical run
+
 The provisional managed candidate passed the retained acceptance journey on 2026-12-05. Codex authored and executed the harness for MK. BK's independent verification and acceptance of the integrated release candidate are pending. [Issue #46](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/46)
 
-## Scope and source identity
+### Scope and source identity
 
 - The H5 plan approved at `c61bd0cecb9ea0e9426a98a493d6349586c65923` was merged into main at `d487c6c8b2993d49007099386d1bad11d3885407`, the base of `codex/mk-h5-acceptance`. The approval supersedes the older pending wording in the plan and task. Issue #46 had zero comments when read. [Accepted plan](../h5/release-recovery-plan.md) · [Lecturer brief](../h5/lecturer-brief.md) · [MR approval](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/48#pullrequestreview-6203393107)
 - Acceptance harness SHA `96a0eda1f3caf29e98ecb54f66b1dcf002e7b0a8`. Tested artifact and MR dependency SHA **`204b9f0e51463a5be7a565df65642c61bf6c6487`**, checked out clean and built separately. This was the open PR #49 head. MR's own author-side rehearsal cites implementation SHA `aea2752eb939dda99a2892187a885b0d2cbf2e17`. The acceptance branch imports the real runner from the built candidate supplied to the harness. [MR handoff](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/45#issuecomment-7441764488) · [MR PR #49](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/49)
 - The actual backend uses `GET /api/test-runs/:id`, `POST /api/bugs`, and `GET` and `PUT /api/bugs/:id` with the `{ success, data, error }` envelope. PUT replaces the editable fields. SQLite retains the single description string, case/source foreign keys and timestamps. The runner explicitly creates a synthetic store, reopens a registered closed store, and reserves fresh directories for backup and restore. The harness uses MR's `registerArtifact`, `createStore`, `startManaged`, `inspectStore`, `backupStore` and `restoreStore` exports. [H1 Bug contract](../h1/bug-api-contract.md) · [Pinned runbook](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/blob/204b9f0e51463a5be7a565df65642c61bf6c6487/docs/h5/runbook.md)
 
-## Expected values and results
+### Expected values and results
 
 The H4 synthetic fixture supplies failed execution **50**, run **40** and linked case **10**. The store initialization adds marker Bug 5, so the first acceptance POST should create Bug **6**. The harness uses literal descriptions and the fixture IDs rather than the production description parser or API values to predict the result. It captures the assigned timestamps, validates their format and ordering, and compares retained timestamps exactly.
 
@@ -23,7 +71,7 @@ The H4 synthetic fixture supplies failed execution **50**, run **40** and linked
 
 The physical database hash changed across the rejection batch's managed start/stop, while the logical state stayed equal. A separate GET-only lifecycle on a fresh synthetic store also changed the closed-file digest at five byte offsets, all within the first 100 bytes (27, 95, 97, 98 and 99). Its full logical state remained equal. The runner opens the app in WAL mode and seals the store in DELETE journal mode at shutdown. These observations establish rejected-write row and logical state preservation. The denied preflight probes below separately establish byte preservation. [Acceptance output](captures/mk-h5-2026-12-05/acceptance.ndjson) · [GET-only probe output](captures/mk-h5-2026-12-05/read-only-seal.ndjson) · [GET-only probe command](captures/mk-h5-2026-12-05/read-only-seal-command.txt)
 
-## Wrong store and overwrite exploration
+### Wrong store and overwrite exploration
 
 The allowed path was a fresh backup and a fresh restore inside the owned root. For each denial, the harness captured the directory entries and SHA-256 of every watched regular file before and after, plus the link target for the link case. It watched the store, backup, restore and registration areas and included the separately owned sentinel in the boundary probes. All before/after snapshots matched.
 
@@ -39,7 +87,7 @@ The allowed path was a fresh backup and a fresh restore inside the owned root. F
 
 The focused sweep found no unexpected mutation during any denial. The protections exercised are local path and data integrity controls. [Per-probe inputs, errors, listings and digests](captures/mk-h5-2026-12-05/acceptance.ndjson)
 
-## Operational observation
+### Operational observation
 
 One managed Linux IPv4 loopback instance, PID **11995** at `127.0.0.1:37211`, reopened `stores/acceptance` under `/tmp/qa-h5-mk-acceptance-MiIgCm`. Sequential `GET /api/bugs/6` requests each checked HTTP 200 and the complete expected envelope and saved fields. The monotonic timer ran from request start through the full body read, before JSON parsing. Five recorded warmups were excluded. The build, configuration, lockfile, store and served asset fingerprints are retained in the readiness output.
 
@@ -58,7 +106,7 @@ One managed Linux IPv4 loopback instance, PID **11995** at `127.0.0.1:37211`, re
 
 **20/20 HTTP 200 and correct. Nearest-rank p95 was 1.893677 ms**, the 19th value after sorting the 20 measurements (ceiling of 0.95 × 20). Both predeclared thresholds passed. The table displays six decimal places. Original unrounded durations, five warmups, status, correctness and body for every request are retained. The result covers this local, sequential, small synthetic workload. [Raw measurement and readiness log](captures/mk-h5-2026-12-05/acceptance.ndjson)
 
-## Environment, commands and supporting outputs
+### Environment, commands and supporting outputs
 
 Linux 7.0.0-44-generic x86_64 on an Intel Core i5-4300M, Node **v24.22.1**, npm **11.19.1**, native SQLite **3.53.4**. Candidate setup used a detached worktree and a new `npm ci`. The acceptance command ran from the MK worktree. The remaining Node/npm checks ran from the detached candidate. [Environment](captures/mk-h5-2026-12-05/execution-environment.txt) · [Exact command/exit log](captures/mk-h5-2026-12-05/command-exits.txt)
 
@@ -79,7 +127,7 @@ Linux 7.0.0-44-generic x86_64 on an Intel Core i5-4300M, Node **v24.22.1**, npm 
 
 The dependency diff from updated main to the MR head left the lockfile, package manifests, npm and Vite config, and CI workflow unchanged. MR's matching full and production audit outputs at the PR head also reported zero advisories. The changed runner configuration was exercised through the registered candidate's loopback listener, served build fingerprints, closed-store preflight and shutdown acknowledgements. Audit results describe the registry snapshot at execution time. [MR checks and audit evidence](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/blob/204b9f0e51463a5be7a565df65642c61bf6c6487/docs/evidence/h5-mr-recovery-tooling.md)
 
-## Reproduction and limits
+### Reproduction and limits
 
 Follow the pinned runner's build instructions for a fresh named environment and a clean candidate at the desired full SHA. Leave candidate registration and the journey's store creation to the harness, then run `node scripts/verify-h5-acceptance.mjs "$root" "$sha"` from the acceptance checkout. Save output in a fresh capture directory. The disposable worktree and synthetic stores from this run were left locally for inspection.
 

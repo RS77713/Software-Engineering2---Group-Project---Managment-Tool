@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 /tmp/qa-h5-mk-oracle-1FDCT3/artifacts/candidate/client
+
+
+ Test Files  4 passed (4)
+      Tests  84 passed (84)
+   Start at  21:23:36
+   Duration  6.51s (tests 60%, environment 30%, import 6%, transform 4%)
+
+Environment  jsdom was created 4 times · 5.21s total, 30% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
