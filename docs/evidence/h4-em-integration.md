@@ -1,6 +1,6 @@
 # H4 integration verification and H5 handoff — EM
 
-Recorded 2026-12-05. Technical checkpoint **`4fa2f42fe178feef1b93d823fa69ed6a573fb4bc`**. This record, selected original captures and the [H4 index](H4.md) are prepared for MR review; final acceptance/submission is pending. Execution/review used assistance; unrecorded human/manual actions are not asserted.
+Recorded 2026-12-05. Technical checkpoint **`4fa2f42fe178feef1b93d823fa69ed6a573fb4bc`**. MR [approved this record and the H5 handoff][handoff-review] at exact head `8bd64ca6e9f685cc16917034f02280c86790dd87`; PR #42 merged at `3196cb064d21dea1330c74dd292a5e8b2e26459a`. Submission remains pending. Execution/review used assistance; unrecorded human/manual actions are not asserted.
 
 ## Accepted work and exact-head integration
 
@@ -49,7 +49,7 @@ H5 receives assessed source `4fa2f42fe178feef1b93d823fa69ed6a573fb4bc`, historic
 | Accepted concurrent edits use last write; uncertain submissions require explicit recovery choices. | Do not claim exactly-once/concurrency guarantees from these tests. Retain explicit user decisions in acceptance/recovery scenarios. |
 | Property exploration is one synthetic linked Bug, six operations, maximum length3; fake/memory checks are narrower than file HTTP/browser checks. | Carry the exact bound and separate standalone/real-boundary evidence; do not claim exhaustive system assurance. |
 
-Operational release, rollback and isolated data restoration have **not** been executed by this H4 record. Final evidence/H5 risk handoff acceptance awaits MR review. Individual evidence retains the actual assistance/reproduction/inspection scopes linked in the index; unrecorded personal actions, course prerequisite completion, Moodle submission and instructor grading are not asserted.
+Operational release, rollback and isolated data restoration have **not** been executed by this H4 record. MR [accepted the final evidence/H5 risk handoff][handoff-review], independently enumerated the counts and checked fixture/source/CI/capture provenance and the real-boundary results. Individual evidence retains the actual assistance/reproduction/inspection scopes linked in the index; unrecorded personal actions, course prerequisite completion, Moodle submission and instructor grading are not asserted.
 
 [39]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/39
 [40]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/40
@@ -60,3 +60,4 @@ Operational release, rollback and isolated data restoration have **not** been ex
 [finding]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/40#discussion_r4810474951
 [ci]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47515916457
 [job]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47515916457/job/145661306441
+[handoff-review]: https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/42#pullrequestreview-6202871698
