@@ -1,6 +1,6 @@
 # H3 tagged-version proxy walkthrough
 
-**Planned participant:** EM, disclosed member of the delivery team rather than an outside user; selected on 2026-12-03. **Status:** not executed. Actual observations, feedback, date and tag/SHA must be recorded after the early tag exists. Assistance is permitted and must be described accurately.
+**Participant:** EM, disclosed member of the delivery team rather than an outside user; selected on 2026-12-03. **Current status:** a guided tagged-version exercise and actual feedback are recorded in [proxy-feedback.md](proxy-feedback.md). The table below is the original procedure, not a claim that every planned assertion was independently established; the actual record identifies observed results and limits.
 
 Use the exact tagged checkout, README Node 24/npm 11.19.1 setup and one running `start:isolated` session. Use only its synthetic records and printed loopback address. Each new isolated launch creates a different database, so keep the same session through these steps. No ordinary wildcard listener or working database is needed.
 
@@ -16,4 +16,4 @@ Record what actually happened, including failure. This is one bounded proxy exer
 
 Ask for the participant's own feedback: what was clear, what caused difficulty and what one small improvement they prioritise. Capture their actual response and the team's acceptance/revision decision; do not substitute predicted feedback. Preserve a selected synthetic screenshot if useful for a visual finding; a concise dated observation can otherwise suffice. Screenshots are not mandatory for every task.
 
-Select one bounded H4 item from actual feedback with concrete before/after acceptance expectations. Add the record/issue URL to `docs/evidence/H3.md`. Do not invent a result or mark this plan complete before the participant has observed the tagged application.
+The actual separate-field editing feedback is selected in [H4 issue #32](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/32), with proposed before/after expectations in [the H4 plan](../h4/change-plan.md). H4 implementation remains pending.
