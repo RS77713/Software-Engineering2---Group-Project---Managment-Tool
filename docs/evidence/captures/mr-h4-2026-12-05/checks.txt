@@ -1,0 +1,358 @@
+[v020-npm-ci] v0.2.0 detached checkout, 2026-12-05
+$ npm ci
+added 200 packages, and audited 203 packages in 4s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[regenerate-v020-fixture] tested checkout, 2026-12-05T08:19:59+00:00
+$ node server/test/fixtures/create-h4-v020-fixture.mjs ../v0.2.0
+{"releaseCommit":"90176e2d56567ba118fe95a877adcd0bb0705c69","sqlite":"3.53.4","userVersion":1,"bugIds":[1,2,3,4]}
+Removed the generator-owned temporary SQLite directory.
+Exit 0
+
+[npm-ci] tested checkout, 2026-12-05T08:19:59+00:00
+$ npm ci
+added 200 packages, and audited 203 packages in 5s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[native-sqlite] tested checkout, 2026-12-05T08:20:05+00:00
+$ npm run verify:sqlite
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.22.1","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/darwin-x64.node","writeRead":"passed"}
+Exit 0
+
+[h4-focused] tested checkout, 2026-12-05T08:20:06+00:00
+$ node --test server/test/h4-bug-contract.test.js server/test/h4-bug-compatibility.test.js
+▶ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration
+  ✔ reads expose all four literal legacy descriptions and do not write (126.21608ms)
+  ✔ canonical text edit and raw title edit preserve the other saved content (39.996941ms)
+  ✔ invalid description, forbidden transition and invalid linked cases reject without writes (229.751132ms)
+  ℹ invalid description: HTTP 400, complete stored snapshot unchanged
+  ℹ forbidden transition: HTTP 409, complete stored snapshot unchanged
+  ℹ missing case: HTTP 409, complete stored snapshot unchanged
+  ℹ null case: HTTP 409, complete stored snapshot unchanged
+  ℹ different case: HTTP 409, complete stored snapshot unchanged
+  ℹ malformed case: HTTP 400, complete stored snapshot unchanged
+  ✔ standalone case replacement and omission/null clearing preserve Unicode text (72.154009ms)
+✔ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration (765.655013ms)
+ℹ Production startup kept user_version 1, all schema entries, sequences and rows. HTTP bound to IPv4 loopback.
+ℹ Reopened the file read-only and recovered all four rows with their expected values and unchanged schema.
+ℹ Removed the test-owned SQLite directory after closing its connections.
+✔ production SQLite: reset and read reproduce every source-linked starting status (30.16046ms)
+✔ production SQLite: allowed and same-status writes preserve linked identity (9.863171ms)
+✔ production SQLite: forbidden and invalid writes preserve the complete resource (6.182837ms)
+✔ production SQLite: source-linked writes require their existing case (3.383768ms)
+✔ production SQLite: standalone case links can be replaced and cleared (10.062169ms)
+✔ in-memory fake: reset and read reproduce every source-linked starting status (2.180423ms)
+✔ in-memory fake: allowed and same-status writes preserve linked identity (0.611604ms)
+✔ in-memory fake: forbidden and invalid writes preserve the complete resource (0.705113ms)
+✔ in-memory fake: source-linked writes require their existing case (0.605347ms)
+✔ in-memory fake: standalone case links can be replaced and cleared (0.475541ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 959.876391
+Exit 0
+
+[lint] tested checkout, 2026-12-05T08:20:07+00:00
+$ npm run lint
+> qa-management-tool@0.1.0 lint
+> npm run lint -w client
+
+
+> client@0.0.0 lint
+> oxlint
+Exit 0
+
+[full-tests] tested checkout, 2026-12-05T08:20:09+00:00
+$ npm test
+> qa-management-tool@0.1.0 test
+> npm run test -w client && npm run test -w server
+
+
+> client@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.3 <tested>/client
+
+
+ Test Files  12 passed (12)
+      Tests  98 passed (98)
+   Start at  10:20:13
+   Duration  9.91s (environment 59%, tests 30%, import 8%, transform 3%)
+
+Environment  jsdom was created 12 times · 36.27s total, 59% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> server@0.1.0 test
+> node --test test/*.test.js
+
+✔ a consistent earlier-data copy upgrades without changing inherited rows, IDs, schema or sequences (352.090031ms)
+✔ a fresh database initializes all tables and the second startup is a no-op (244.589977ms)
+✔ a failed 0-to-1 migration rolls back DDL and version changes and stops startup (295.262043ms)
+✔ unsupported schema versions stop startup without creating or changing tables or data (467.734287ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ standalone creation trims text, retains internal whitespace, allows duplicates and persists (387.658491ms)
+✔ source creation uses result identity and derives the case/run, with no implicit creation or deduplication (182.117793ms)
+✔ missing, mismatched and no-longer-failed sources reject without insertion (28.850403ms)
+✔ write transaction observes another writer changing or deleting the source before validation (951.525064ms)
+✔ creation rejects missing, mistyped, read-only and unknown fields with no writes (80.503626ms)
+✔ Unicode code-point boundaries include non-BMP characters and embedded NUL (26.209986ms)
+✔ one-code-point title and literal 5000-code-point description survive the API round trip (12.184781ms)
+✔ a valid gzip JSON request saves one Bug with its derived source identity (12.358096ms)
+✔ JSON/media/size errors and unexpected database failures use the failure envelope (14.79839ms)
+✔ detail IDs are strict decimal safe integers; unsupported operations do not delete or modify (37.1217ms)
+✔ every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps (76.272063ms)
+✔ complete PUT requires all fields, prohibits source/read-only fields and clears omitted standalone links (24.311632ms)
+✔ source identity remains immutable across PUT and later outcome/notes edits (22.365752ms)
+✔ source retention blocks suite/run/result deletion atomically, including after closure (21.538746ms)
+✔ unreferenced suite deletion and standalone test-case unlink retain inherited behaviour (9.746541ms)
+SqliteError: synthetic unrelated failure
+    at sqliteTransaction.<anonymous> (<tested>/server/routes/suites.js:146:51)
+    at sqliteTransaction (<tested>/node_modules/better-sqlite3/lib/methods/transaction.js:65:24)
+    at handleDeleteSuite (<tested>/server/routes/suites.js:148:6)
+    at Layer.handle [as handle_request] (<tested>/node_modules/express/lib/router/layer.js:95:5)
+    at next (<tested>/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (<tested>/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (<tested>/node_modules/express/lib/router/layer.js:95:5)
+    at <tested>/node_modules/express/lib/router/index.js:284:15
+    at param (<tested>/node_modules/express/lib/router/index.js:365:14)
+    at param (<tested>/node_modules/express/lib/router/index.js:376:14) {
+  code: 'SQLITE_CONSTRAINT_TRIGGER'
+}
+✔ unrelated suite database failures stay 500 and roll back instead of becoming a retention conflict (4.975699ms)
+✔ list filters, deterministic sorting and pagination support later-page reconciliation without writes (168.44241ms)
+✔ search is literal, ASCII-case-insensitive and preserves the complete query string (47.045123ms)
+✔ all severity ranks and timestamp sort directions use ascending IDs for ties (42.258952ms)
+✔ invalid, repeated and unknown list parameters reject instead of being ignored (97.814996ms)
+✔ parses a simple header + data rows, unquoted (2.44201ms)
+✔ row numbers start at 2 for the first data row (header is row 1) (0.254636ms)
+✔ a quoted field may contain a comma (0.213537ms)
+✔ a quoted field may contain embedded newlines (multiline steps), counted as one row (0.246088ms)
+✔ a doubled quote ("") inside a quoted field is an escaped literal quote (0.206193ms)
+✔ CRLF line endings are handled the same as LF (0.221339ms)
+✔ a leading UTF-8 BOM is stripped, and non-ASCII content is preserved (0.209943ms)
+✔ a file with no trailing newline still captures its last row (0.176964ms)
+✔ fully blank lines are skipped entirely — not counted as a row, and row numbers stay contiguous (0.241765ms)
+✔ a row with a different column count than the header is still returned as-is — the caller decides what to do with it (0.279848ms)
+✔ an unterminated quoted field throws a CsvParseError instead of silently swallowing the rest of the file (0.549919ms)
+✔ a completely empty file throws a CsvParseError (0.200921ms)
+✔ a file containing only blank lines throws a CsvParseError (no header row exists) (0.153307ms)
+✔ formatCsvField leaves a plain value unquoted (0.233422ms)
+✔ formatCsvField quotes a value containing a comma, a quote, or a line break, and doubles internal quotes (54.012538ms)
+✔ formatCsvField turns null/undefined into an empty (unquoted) field (0.304141ms)
+✔ stringifyCsv round-trips through parseCsv: commas, quotes, multiline steps, and UTF-8 all survive exactly (0.618822ms)
+✔ stringifyCsv with zero rows still produces a valid, parseable header-only document (0.420914ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ an empty database returns stable zero-data dashboard contracts (116.260073ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ dashboard metrics summarize the core workflow (403.551135ms)
+✔ dashboard trends contain pass-rate and every test-case status bucket (6.548248ms)
+▶ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration
+  ✔ reads expose all four literal legacy descriptions and do not write (405.916533ms)
+  ✔ canonical text edit and raw title edit preserve the other saved content (178.268279ms)
+  ✔ invalid description, forbidden transition and invalid linked cases reject without writes (100.066747ms)
+  ℹ invalid description: HTTP 400, complete stored snapshot unchanged
+  ℹ forbidden transition: HTTP 409, complete stored snapshot unchanged
+  ℹ missing case: HTTP 409, complete stored snapshot unchanged
+  ℹ null case: HTTP 409, complete stored snapshot unchanged
+  ℹ different case: HTTP 409, complete stored snapshot unchanged
+  ℹ malformed case: HTTP 400, complete stored snapshot unchanged
+  ✔ standalone case replacement and omission/null clearing preserve Unicode text (79.084527ms)
+✔ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration (1115.883915ms)
+ℹ Production startup kept user_version 1, all schema entries, sequences and rows. HTTP bound to IPv4 loopback.
+ℹ Reopened the file read-only and recovered all four rows with their expected values and unchanged schema.
+ℹ Removed the test-owned SQLite directory after closing its connections.
+✔ production SQLite: reset and read reproduce every source-linked starting status (16.616161ms)
+✔ production SQLite: allowed and same-status writes preserve linked identity (5.188089ms)
+✔ production SQLite: forbidden and invalid writes preserve the complete resource (2.9188ms)
+✔ production SQLite: source-linked writes require their existing case (2.714753ms)
+✔ production SQLite: standalone case links can be replaced and cleared (147.626373ms)
+✔ in-memory fake: reset and read reproduce every source-linked starting status (0.536871ms)
+✔ in-memory fake: allowed and same-status writes preserve linked identity (0.546364ms)
+✔ in-memory fake: forbidden and invalid writes preserve the complete resource (0.637939ms)
+✔ in-memory fake: source-linked writes require their existing case (0.644436ms)
+✔ in-memory fake: standalone case links can be replaced and cleared (0.519018ms)
+✔ isolated startup binds loopback and uses fresh synthetic data despite inherited environment (921.046387ms)
+ℹ {"actualBoundAddress":{"address":"127.0.0.1","family":"IPv4","port":54440},"freshSyntheticDatabase":true,"seededCases":5,"inheritedDatabasePreserved":true}
+✔ isolated startup rejects an out-of-range port before starting the application (105.613118ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ PUT /api/suites/:id preserves status when the request omits it (246.56033ms)
+✔ deleting a test case is discoverable as removing it from its suites (151.918742ms)
+✔ an error passed to next() (e.g. malformed JSON) still gets the {success,data,error} shape (6.436325ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response is a downloadable text/csv file with a dated filename (38.435363ms)
+✔ headers are exactly the columns requested, in order, and are compatible with CSV import (8.479534ms)
+✔ an empty result set still exports just the header row, as a valid CSV (7.349189ms)
+✔ the export honors the active status filter, matching the list endpoint (51.023846ms)
+✔ the export honors the active search filter, matching the list endpoint (102.125141ms)
+✔ the export honors the current sort/order, matching the list endpoint (severity, ascending) (13.569374ms)
+✔ with no sort param at all, the export defaults to id ascending (creation order, newest last), matching the list default (10.484004ms)
+✔ the export still honors an explicitly chosen updatedAt sort, overriding the id default (22.47997ms)
+✔ the export includes every matching row, not just one page worth (beyond PAGE_SIZE=20) (105.28475ms)
+✔ commas, double quotes, multi-line steps, and UTF-8 all survive the export/import round trip exactly (6.600728ms)
+✔ a re-import of the exported CSV recognizes its headers and reports every row as an existing duplicate (11.29667ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ the response envelope follows { success, data, error }, with totalRows/committed/rows/summary (124.16194ms)
+✔ missing csv in the request body is rejected (17.260294ms)
+✔ a header missing any of title/severity/steps/expected_result rejects the whole file, before any row is processed (19.313098ms)
+✔ expected_result is also accepted spelled expectedResult or "expected result" (15.766574ms)
+✔ a duplicate header column is rejected as a whole-file error (15.82051ms)
+✔ preview (commit: false) never writes anything, even for an entirely valid file (17.53705ms)
+✔ commit inserts only valid, non-duplicate rows, and the created row matches the CSV (including multi-line steps) (12.043205ms)
+✔ status defaults to draft and preconditions to null when their columns are absent, matching the manual form (5.789184ms)
+✔ a row missing the title-bracket feature area, an invalid severity, or no steps reuses the exact validator messages, unmodified (9.718804ms)
+✔ expected_result: a missing header rejects the whole file, but a present-and-blank cell only invalidates that one row (60.582901ms)
+✔ a structurally malformed file (an unterminated quoted field) is rejected as a whole-file error, and writes nothing (14.636803ms)
+✔ a row with the wrong number of columns is reported as invalid for that row, not silently misaligned (2.917252ms)
+✔ fully blank lines anywhere in the file are skipped — not counted as a row, and not an error (2.12358ms)
+✔ two rows in the same file sharing a title: the first is importable, the second is reported as a duplicate of it and skipped (5.73343ms)
+✔ a title that already exists in the database is reported as a duplicate and skipped, never overwritten (10.155841ms)
+✔ commit re-checks duplicates against live data, not a stale earlier preview (17.80616ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ GET /api/test-cases with no sort/order params at all defaults to id ascending (creation order, newest last) (112.520543ms)
+✔ explicitly sorting by updatedAt (desc) still works exactly as before, overriding the id default (47.271815ms)
+✔ explicitly sorting by severity still works exactly as before, overriding the id default (26.895119ms)
+✔ the id default combines correctly with an active status filter (16.009599ms)
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ creating a run snapshots the suite cases (149.852544ms)
+✔ result updates maintain totals and automatically complete the run (35.48125ms)
+✔ invalid execution input returns a useful failure response (6.632764ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2973.086462
+Exit 0
+
+[build] tested checkout, 2026-12-05T08:20:26+00:00
+$ npm run build
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-CUNI0rla.js   318.05 kB │ gzip: 96.72 kB
+
+✓ built in 1.13s
+Exit 0
+
+[smoke] tested checkout, 2026-12-05T08:20:32+00:00
+$ npm run smoke:h2
+> qa-management-tool@0.1.0 smoke:h2
+> node scripts/smoke-h2.mjs
+
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+{
+  "event": "h2-smoke-passed",
+  "node": "v24.22.1",
+  "address": {
+    "address": "127.0.0.1",
+    "family": "IPv4",
+    "port": 54467
+  },
+  "database": "Owned temporary synthetic SQLite; removed on completion",
+  "checks": [
+    {
+      "name": "startup and additive schema available",
+      "actual": {
+        "http": 200,
+        "version": 1
+      }
+    },
+    {
+      "name": "explicit creation derives source identity and reads saved bug",
+      "actual": {
+        "http": 201,
+        "sourceResultId": 4,
+        "sourceRunId": 2,
+        "testCaseId": 6
+      }
+    },
+    {
+      "name": "source/case mismatch rejected without state changes",
+      "actual": {
+        "http": 400
+      }
+    },
+    {
+      "name": "forbidden transition preserves fields and timestamps",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "closed bug retains source and suite deletion is atomic",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "later source edit retained; nonfailed source rejects new bug",
+      "actual": {
+        "http": 409
+      }
+    },
+    {
+      "name": "SQLite reopen preserves status and source identity",
+      "actual": {
+        "status": "closed"
+      }
+    }
+  ]
+}
+Exit 0
+
+[cleanup] 2026-12-05T08:20:59+00:00
+$ git worktree remove <captures>/v0.2.0
+Detached v0.2.0 checkout removed. No H4 SQLite directories remain.
+Working SQLite metadata matched its pre-check values.
+Exit 0
