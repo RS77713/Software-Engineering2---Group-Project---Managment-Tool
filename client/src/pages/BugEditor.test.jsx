@@ -110,7 +110,7 @@ test.each([
   expect(values()).toEqual(inputs)
   expect(document.activeElement).toBe(field(labels[0]))
   expect(field(labels[0]).getAttribute('aria-invalid')).toBe('true')
-  expect(document.getElementById(field(labels[0]).getAttribute('aria-describedby')).textContent).toContain('uniquely reopened')
+  expect(document.getElementById(field(labels[0]).getAttribute('aria-describedby')).textContent).toBe('These details cannot be uniquely reopened as three fields. Revise label-like lines or return to Description.')
   expect(screen.getAllByText((_text, node) => node.tagName === 'PRE' && node.textContent === collision).length).toBeGreaterThan(0)
   expect(updateBug).not.toHaveBeenCalled()
   fireEvent.click(screen.getByRole('button', { name: 'Return to Description (keep three-field draft)' }))
@@ -140,7 +140,12 @@ test('positive multiline Unicode conversion survives rejected write then saves a
 test('structured collision on ordinary edit is rejected without a write', async () => {
   await open(); change(labels[1], 'Example\nExpected: Show the form'); save()
   expect(values()).toEqual(['Open the page', 'Example\nExpected: Show the form', 'No form'])
-  expect(screen.getByText(/These details cannot be uniquely reopened/)).toBeTruthy()
+  const error = screen.getByText('These details cannot be uniquely reopened as three fields. Revise label-like lines.')
+  const steps = field(labels[0])
+  expect(document.activeElement).toBe(steps)
+  expect(steps.getAttribute('aria-invalid')).toBe('true')
+  expect(document.getElementById(steps.getAttribute('aria-describedby'))).toBe(error)
+  expect(screen.queryByRole('button', { name: /Return to Description/ })).toBe(null)
   expect(updateBug).not.toHaveBeenCalled()
 })
 

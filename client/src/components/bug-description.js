@@ -28,6 +28,7 @@ export function editorDraft(bug) {
 }
 export function structuredError(draft) {
   const decoded = decodeDescription(encodeDescription(draft))
+  const guidance = draft.originalDescription !== null ? 'Revise label-like lines or return to Description.' : 'Revise label-like lines.'
   return !decoded || ['steps', 'expected', 'actual'].some((key) => decoded[key] !== draft[key].trim())
-    ? { steps: 'These details cannot be uniquely reopened as three fields. Revise label-like lines or return to Description.' } : {}
+    ? { steps: `These details cannot be uniquely reopened as three fields. ${guidance}` } : {}
 }
