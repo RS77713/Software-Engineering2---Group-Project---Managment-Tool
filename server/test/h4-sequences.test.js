@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createFakeBugAdapter, createSqliteBugAdapter } from './support/h4-bug-adapters.js'
 import {
   H4_INITIAL_STATUSES,
   H4_OPERATIONS,
@@ -113,3 +114,58 @@ test('record comparison ignores adapter clocks on success and includes them on r
   assert.doesNotThrow(() => assertRejectedH4State(before, { ...before }))
   assert.throws(() => assertRejectedH4State(before, { ...before, updatedAt: 'changed' }), /changed the stored SL record/)
 })
+
+for (const [label, createAdapter] of [
+  ['production SQLite Bug functions', createSqliteBugAdapter],
+  ['minimal in-memory fake', createFakeBugAdapter],
+]) {
+  test(`independent bounded sequences agree with ${label}`, (t) => {
+    const adapter = createAdapter()
+    t.after(() => adapter.close())
+    let operations = 0
+    let accepted = 0
+    let rejectedTransition = 0
+    let rejectedValidation = 0
+
+    for (const sequence of generateH4Sequences()) {
+      let current = adapter.reset({ status: sequence.initialStatus })
+      assert.equal(current.status, sequence.initialStatus)
+      assert.deepEqual(adapter.read(), current)
+
+      for (const operation of sequence.operations) {
+        const before = adapter.read()
+        assert.deepEqual(before, current, `sequence ${sequence.index} began from unexpected state`)
+        const expected = expectedH4Outcome(before, operation)
+        const payload = buildH4UpdatePayload(before, operation)
+        let response
+        let error
+        try {
+          response = adapter.update(payload)
+        } catch (caught) {
+          error = caught
+        }
+
+        const after = adapter.read()
+        operations += 1
+        if (expected.accepted) {
+          assert.equal(error, undefined, `sequence ${sequence.index} unexpectedly rejected ${JSON.stringify(operation)}`)
+          assertAcceptedH4State(before, response, expected.expectedEditable)
+          assert.deepEqual(after, response, 'adapter response must match its stored row')
+          assertAcceptedH4State(before, after, expected.expectedEditable)
+          accepted += 1
+        } else {
+          assert.ok(error, `sequence ${sequence.index} unexpectedly accepted ${JSON.stringify(operation)}`)
+          assert.equal(error.status, expected.failureKind === 'validation' ? 400 : 409)
+          assertRejectedH4State(before, after)
+          if (expected.failureKind === 'validation') rejectedValidation += 1
+          else rejectedTransition += 1
+        }
+        current = after
+      }
+    }
+
+    assert.equal(operations, H4_SEQUENCE_BUDGET.operationsPerAdapter)
+    assert.equal(accepted + rejectedTransition + rejectedValidation, operations)
+    t.diagnostic(JSON.stringify({ adapter: label, sequences: H4_SEQUENCE_BUDGET.sequencesPerAdapter, operations, accepted, rejectedTransition, rejectedValidation }))
+  })
+}
