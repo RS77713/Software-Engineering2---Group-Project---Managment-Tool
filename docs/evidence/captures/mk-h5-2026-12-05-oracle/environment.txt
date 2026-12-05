@@ -1,0 +1,12 @@
+Sat Dec  5 19:23:29 UTC 2026
+Linux 7.0.0-44-generic x86_64
+Model name:                              Intel(R) Core(TM) i5-4300M CPU @ 2.60GHz
+v24.22.1
+11.19.1
+Tested source: 6c10f7e980ff947e0278002089af2e25ac0eefa4
+Merged main: 25c70d13356cb3426ed9a4ffe85cca7c483dacb5
+MR PR head: 204b9f0e51463a5be7a565df65642c61bf6c6487
+Managed root: /tmp/qa-h5-mk-oracle-1FDCT3
+Candidate: /tmp/qa-h5-mk-oracle-1FDCT3/artifacts/candidate
+a99d9f4dfeea50c0c1bc8cb2d5e53c3ec5f92c7fc32596ec93f1a0e9f55a303b  server/test/fixtures/h4-v020-bugs.sql
+29afac8a2240352648564e5001fd0e3e3d2b9d77a2c905a40a54606df4ba1705  scripts/h5/acceptance-expected-schema.json

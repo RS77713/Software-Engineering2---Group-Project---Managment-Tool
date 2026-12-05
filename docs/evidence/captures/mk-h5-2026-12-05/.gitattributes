@@ -1,0 +1,3 @@
+# Preserve the final blank lines emitted by these commands.
+focused-client.txt whitespace=-blank-at-eof
+lint.txt whitespace=-blank-at-eof

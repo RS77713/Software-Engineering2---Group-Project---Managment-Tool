@@ -1,0 +1,52 @@
++ node -v
+v24.22.1
++ npm -v
+11.19.1
++ uname -smr
+Linux 7.0.0-44-generic x86_64
++ date -u
+Sat Dec  5 18:11:26 UTC 2026
++ sha=204b9f0e51463a5be7a565df65642c61bf6c6487
+++ mktemp -d
++ bootstrap=/tmp/tmp.K0zeCzjc1Q
++ git show 204b9f0e51463a5be7a565df65642c61bf6c6487:scripts/h5/ownership.mjs
+++ node --input-type=module -e 'const {createEnvironment} = await import(process.argv[1]); console.log(createEnvironment("mk-acceptance").root)' /tmp/tmp.K0zeCzjc1Q/ownership.mjs
++ root=/tmp/qa-h5-mk-acceptance-MiIgCm
++ printf '%s\n' /tmp/qa-h5-mk-acceptance-MiIgCm
++ git worktree add --detach /tmp/qa-h5-mk-acceptance-MiIgCm/artifacts/candidate 204b9f0e51463a5be7a565df65642c61bf6c6487
+Preparing worktree (detached HEAD 204b9f0)
+HEAD is now at 204b9f0 docs: record H5 managed recovery verification
++ cd /tmp/qa-h5-mk-acceptance-MiIgCm/artifacts/candidate
++ npm ci
+
+added 201 packages, and audited 204 packages in 4s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
++ npm run verify:sqlite
+
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.22.1","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/linux-x64.node","writeRead":"passed"}
++ npm run build
+
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-BHz1pbvr.js   320.09 kB │ gzip: 97.31 kB
+
+✓ built in 212ms

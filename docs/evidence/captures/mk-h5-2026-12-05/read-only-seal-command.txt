@@ -1,0 +1,35 @@
+Working directory: /tmp/qa-h5-mk-acceptance-MiIgCm/artifacts/candidate
+root=/tmp/qa-h5-mk-acceptance-MiIgCm
+export PATH=/home/dizzywaters/.nvm/versions/node/v24.22.1/bin:$PATH
+node --input-type=module - "$root" > "/tmp/mk-h5-46-seal.ndjson" 2>&1 <<'JS'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import { createStore, inspectStore, startManaged } from './scripts/h5-recovery.mjs'
+
+const root = process.argv[2]
+const store = 'stores/read-only-probe'
+await createStore({ root, name: 'read-only-probe' })
+const before = await inspectStore({ root, store })
+const beforeBytes = await fs.readFile(before.databasePath)
+const instance = await startManaged({ root, artifact: 'candidate', store: 'stores/read-only-probe', port: 0 })
+try {
+  const response = await fetch(instance.ready.url + '/api/bugs/1')
+  const body = await response.json()
+  console.log(JSON.stringify({ event: 'only API operation', status: response.status, body }))
+  assert.equal(response.status, 200)
+  assert.equal(body.data.id, 1)
+} finally {
+  console.log(JSON.stringify(await instance.stop()))
+}
+const after = await inspectStore({ root, store })
+const afterBytes = await fs.readFile(after.databasePath)
+const differences = [...beforeBytes.keys()].filter((index) => beforeBytes[index] !== afterBytes[index])
+console.log(JSON.stringify({
+  before: { digest: before.digest, size: beforeBytes.length },
+  after: { digest: after.digest, size: afterBytes.length },
+  differences,
+}))
+assert.deepEqual(after.logical, before.logical)
+console.log(JSON.stringify({ event: 'complete logical state equal' }))
+JS
+Exit: 0
