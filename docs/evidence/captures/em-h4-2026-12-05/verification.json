@@ -1,0 +1,115 @@
+{
+  "publishedDate": "2026-12-05",
+  "owner": "EM (RS77713)",
+  "scope": "Assisted independent execution/review in EM's workspace; not an assertion of unrecorded human/manual actions",
+  "assessedMain": "4fa2f42fe178feef1b93d823fa69ed6a573fb4bc",
+  "environment": {
+    "platform": "Windows x64",
+    "node": "24.21.0",
+    "npm": "11.19.1 via npx.cmd --yes --package npm@11.19.1 npm",
+    "sqlite": "3.53.4"
+  },
+  "runs": [
+    {
+      "role": "MR exact-head review",
+      "testedSource": "5b081e4686130def7a6c7a1c8e239b974f6f1eff",
+      "commands": [
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm ci",
+          "exit": 0,
+          "output": "em-mr-install.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm run verify:sqlite",
+          "exit": 0,
+          "output": "em-mr-native.txt"
+        },
+        {
+          "command": "node --test server/test/h4-bug-contract.test.js server/test/h4-bug-compatibility.test.js",
+          "exit": 0,
+          "passed": 15,
+          "output": "em-mr-focused.txt"
+        }
+      ]
+    },
+    {
+      "role": "Initial combined rehearsal before hint correction/BK tests",
+      "testedSource": "0f2ec22fa5f974b65ff63b6ca0e0deb0cc29cf7d",
+      "commands": [
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm ci",
+          "exit": 0,
+          "output": "em-combined-install.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm run verify:sqlite",
+          "exit": 0,
+          "output": "em-combined-native.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm run lint",
+          "exit": 0,
+          "output": "em-combined-lint.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm test",
+          "exit": 0,
+          "output": "em-combined-tests.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm run build",
+          "exit": 0,
+          "output": "em-combined-build.txt"
+        },
+        {
+          "command": "npx.cmd --yes --package npm@11.19.1 npm run smoke:h2",
+          "exit": 0,
+          "output": "em-combined-smoke.txt"
+        }
+      ],
+      "clientPassed": 124,
+      "serverPassed": 99,
+      "totalPassed": 223
+    },
+    {
+      "role": "Corrected editor focused verification",
+      "testedSource": "d7dd8e722e023443c0ba74982fed9626f08cd7c2",
+      "commands": [
+        {
+          "command": "node node_modules/vitest/vitest.mjs run --root client src/pages/BugEditor.test.jsx",
+          "exit": 0,
+          "passed": 26,
+          "output": "em-mk-correction-focused.txt"
+        }
+      ]
+    },
+    {
+      "role": "All-source rehearsal with BK sequence/shared-contract",
+      "testedSource": "4dbd89248c0a5ee128ffca9f307d8f0bc6ead8a6",
+      "commands": [
+        {
+          "command": "node --test server/test/h4-sequences.test.js server/test/h4-bug-contract.test.js",
+          "exit": 0,
+          "passed": 17,
+          "output": "em-bk-sequence-contract.txt"
+        }
+      ],
+      "perAdapter": {
+        "sequences": 1036,
+        "operations": 2904,
+        "accepted": 1193,
+        "rejectedTransition": 743,
+        "rejectedValidation": 968
+      }
+    }
+  ],
+  "actualFinalCI": "ci-summary.json",
+  "sourceApplicability": "source-identity.json",
+  "captureTransforms": "manifest.json",
+  "limits": [
+    "Focused counts overlap full-suite counts; not additive.",
+    "No local final230 full-suite or fresh EM browser/SQLite-CLI dump regeneration is claimed.",
+    "Final supported Node24 full-suite result is actual integrated GitHub CI; MK Node26 reviewer run is supplementary.",
+    "Old fixture and localhost data are synthetic, not a live historical migration or H5 rollback/restoration proof."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-05",
+  "integratedMain": "4fa2f42fe178feef1b93d823fa69ed6a573fb4bc",
+  "matchingLocalRehearsal": "4dbd89248c0a5ee128ffca9f307d8f0bc6ead8a6",
+  "runtimeTestDependencyWorkflowDiff": "empty",
+  "unchangedBackendSinceEarlyRelease": "",
+  "nativeFixtureSourceDigest": "a99d9f4dfeea50c0c1bc8cb2d5e53c3ec5f92c7fc32596ec93f1a0e9f55a303b",
+  "windowsFixtureDigestNormalizesToCommitted": true
+}

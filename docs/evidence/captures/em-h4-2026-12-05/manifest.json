@@ -1,0 +1,71 @@
+{
+  "publishedDate": "2026-12-05",
+  "captures": [
+    {
+      "file": "em-mr-install.txt",
+      "sourceSha256": "14fc3d51e7b35139a7d7c90d80408b2fca6bd5476dd7fa4667df064745eaf61c",
+      "publishedSha256": "9570b67a505d662ec037d1101d1d50f47a7baa633c85ab4e5577f0196403a96a",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-mr-native.txt",
+      "sourceSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-mr-focused.txt",
+      "sourceSha256": "1b3c3ae806dd5118e9b0a0c4cfceef8ed82997951b1e2e09f44d1b680b515e00",
+      "publishedSha256": "b599469a6aa8b05119d4db7dfb0bf524da309d24ad796585e8dd8c9baafc9acb",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-install.txt",
+      "sourceSha256": "14fc3d51e7b35139a7d7c90d80408b2fca6bd5476dd7fa4667df064745eaf61c",
+      "publishedSha256": "9570b67a505d662ec037d1101d1d50f47a7baa633c85ab4e5577f0196403a96a",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-native.txt",
+      "sourceSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-lint.txt",
+      "sourceSha256": "a967c571ccfc915270cf36effe324875212db59e1fc12adca9208006a5bb6eff",
+      "publishedSha256": "5232045ff5b276a8b7daaad7c27c78e01c0fdbba7d2d34989d0462beae874a3e",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-tests.txt",
+      "sourceSha256": "b263acde53b52b1e7b2281c026b86d7a45b07a4b4e87293b3530f799e92bb669",
+      "publishedSha256": "fde8fabae79dc269ed54958249da7e230e50e7a8e772a4f5ccbad395903b9939",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-build.txt",
+      "sourceSha256": "64b597fbfcb6b5ee401bb8ddbd8dfdf396e15a26101729858e0421c73a0b1de1",
+      "publishedSha256": "9edcaf513d3c10c0933cb89a789226c3d44108e48a65c150aec1d8cae56e9d28",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-combined-smoke.txt",
+      "sourceSha256": "f3801f2119b0b7be6fcedb13769b9e1cf51aa71359f6aea8e054224370d86369",
+      "publishedSha256": "50544eb4fa934b6b7cfcda9afd72ab2523215b0a2975834cf6486d3f826e80a2",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-mk-correction-focused.txt",
+      "sourceSha256": "3fcdc694eec061ac2338e61ca5a716962de2d918d4d49db6c13b69f2b90c6b99",
+      "publishedSha256": "fc0dff77158e90996a89a26ec3486ca5ebf2a9b56b88b26f3a9de8517a2f3257",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    },
+    {
+      "file": "em-bk-sequence-contract.txt",
+      "sourceSha256": "244d52278eeb807e23768b0eef6aab99148039e7f2b89ed696e00e33ae57b3bc",
+      "publishedSha256": "df9fc1d5d7d77532c441698920f089746e52c58448aeb5e6cd912b02eb90df57",
+      "transform": "Workspace path normalized; LF line endings and trailing layout whitespace normalized. Original privately retained; no results reconstructed."
+    }
+  ]
+}
