@@ -1,0 +1,12 @@
+2026-12-05T11:12:12Z
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Darwin Boriss-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132 arm64
+v24.20.0
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' --version
+11.19.1
+a822e085a92e0578bd90398af1e5789c548d0aa4
+## codex/bk-h4-sequences...origin/main [ahead 2]
+?? docs/evidence/captures/bk-h4-2026-12-05/
