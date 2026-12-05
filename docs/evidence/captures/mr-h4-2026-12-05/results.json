@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Europe/Riga",
+  "branch": "codex/mr-h4-contract-integration",
+  "baseSHA": "50e2db4f784490b1d2884f4dbf31e9deaee06ce8",
+  "testedSHA": "509bbcf73d04eddd626e43c0473a6774ad76049b",
+  "macOS": "13.7.8",
+  "architecture": "x86_64",
+  "node": "v24.22.1",
+  "npm": "11.19.1",
+  "sqliteDumpCLI": "3.39.5",
+  "lockfileSHA256": "216c214e0c3490af0c5db688a4d56657441469b2319f5698d590594ffbb43cc6",
+  "fixtureSHA256": "a99d9f4dfeea50c0c1bc8cb2d5e53c3ec5f92c7fc32596ec93f1a0e9f55a303b",
+  "fixture": {
+    "releaseTag": "v0.2.0",
+    "annotatedTagObject": "d675a879de8c99f8e2bb3ed8a62e998b81e33eb4",
+    "releaseCommit": "90176e2d56567ba118fe95a877adcd0bb0705c69",
+    "generatedBy": "server/test/fixtures/create-h4-v020-fixture.mjs",
+    "literalBugRecords": "server/test/fixtures/h4-v020-bugs.js",
+    "sql": "server/test/fixtures/h4-v020-bugs.sql",
+    "userVersion": 1,
+    "byteIdenticalRegeneration": true,
+    "bugIds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "interfaceHandoff": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/37#issuecomment-7434687632",
+  "observations": {
+    "productionContractTests": 5,
+    "fakeContractTests": 5,
+    "compatibilityTestsIncludingSubtests": 5,
+    "focusedPassed": 15,
+    "clientTestsPassed": 98,
+    "serverTestsPassed": 99,
+    "smokeScenariosPassed": 7,
+    "negativeHttpRequests": [
+      {
+        "request": "invalid description",
+        "status": 400,
+        "completeSnapshotUnchanged": true
+      },
+      {
+        "request": "forbidden transition",
+        "status": 409,
+        "completeSnapshotUnchanged": true
+      },
+      {
+        "request": "missing case",
+        "status": 409,
+        "completeSnapshotUnchanged": true
+      },
+      {
+        "request": "null case",
+        "status": 409,
+        "completeSnapshotUnchanged": true
+      },
+      {
+        "request": "different case",
+        "status": 409,
+        "completeSnapshotUnchanged": true
+      },
+      {
+        "request": "malformed case",
+        "status": 400,
+        "completeSnapshotUnchanged": true
+      }
+    ]
+  },
+  "commands": [
+    {
+      "label": "v020-npm-ci",
+      "checkout": "v0.2.0",
+      "date": "2026-12-05",
+      "command": "npm ci",
+      "exit": 0,
+      "capture": "checks.txt"
+    },
+    {
+      "label": "regenerate-v020-fixture",
+      "command": "node server/test/fixtures/create-h4-v020-fixture.mjs ../v0.2.0",
+      "startedAt": "2026-12-05T08:19:59+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "npm-ci",
+      "command": "npm ci",
+      "startedAt": "2026-12-05T08:19:59+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "native-sqlite",
+      "command": "npm run verify:sqlite",
+      "startedAt": "2026-12-05T08:20:05+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "h4-focused",
+      "command": "node --test server/test/h4-bug-contract.test.js server/test/h4-bug-compatibility.test.js",
+      "startedAt": "2026-12-05T08:20:06+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "lint",
+      "command": "npm run lint",
+      "startedAt": "2026-12-05T08:20:07+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "full-tests",
+      "command": "npm test",
+      "startedAt": "2026-12-05T08:20:09+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "build",
+      "command": "npm run build",
+      "startedAt": "2026-12-05T08:20:26+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    },
+    {
+      "label": "smoke",
+      "command": "npm run smoke:h2",
+      "startedAt": "2026-12-05T08:20:32+00:00",
+      "exit": 0,
+      "capture": "checks.txt",
+      "checkout": "tested"
+    }
+  ],
+  "cleanup": {
+    "command": "git worktree remove <captures>/v0.2.0",
+    "exit": 0,
+    "recordedAt": "2026-12-05T08:20:59+00:00",
+    "v020CheckoutRemoved": true,
+    "h4SqliteDirectoriesRemaining": 0,
+    "workingDatabaseMetadataUnchanged": true
+  }
+}
