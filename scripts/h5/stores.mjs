@@ -115,7 +115,7 @@ export function createStore({ root, name }) {
       db.exec(fs.readFileSync(fixture, 'utf8').replaceAll('\r\n', '\n'))
       const { lastInsertRowid } = db.prepare(`
         INSERT INTO bugs (title, description, severity, created_at, updated_at)
-        VALUES (?, 'Synthetic retained store marker', 'Minor', '2026-12-05', '2026-12-05')
+        VALUES (?, 'Synthetic retained store marker', 'Minor', '2026-12-05T00:00:00.000Z', '2026-12-05T00:00:00.000Z')
       `).run(marker.title)
       marker.bugId = lastInsertRowid
       readLogicalData(db, marker)

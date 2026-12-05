@@ -55,7 +55,9 @@ async function main([command, ...args]) {
   console.log(JSON.stringify(await entry.run(args)))
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const invokedDirectly = import.meta.main ??
+  (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+if (invokedDirectly) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(error.message)
     process.exitCode = 1
