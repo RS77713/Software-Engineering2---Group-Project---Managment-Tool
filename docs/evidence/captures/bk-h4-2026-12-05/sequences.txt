@@ -1,0 +1,19 @@
+✔ H4 sequence budget enumerates 1,036 sequences and 2,904 operations per adapter (1.3235ms)
+✔ H4 sequence order and descriptors are deterministic (1.171417ms)
+✔ independent transition oracle matches the literal SL contract (0.155917ms)
+✔ invalid field descriptors keep status and other required fields in complete SL updates (0.064333ms)
+✔ record comparison ignores adapter clocks on success and includes them on rejection (0.90225ms)
+✔ independent bounded sequences agree with production SQLite Bug functions (461.799ms)
+ℹ {"adapter":"production SQLite Bug functions","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+✔ independent bounded sequences agree with minimal in-memory fake (11.485291ms)
+ℹ {"adapter":"minimal in-memory fake","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 530.903833
+
+exit=0
