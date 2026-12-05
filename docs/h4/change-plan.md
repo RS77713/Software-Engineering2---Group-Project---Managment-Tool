@@ -1,8 +1,8 @@
-# H4 separate reproduction fields: proposed change and assurance
+# H4 separate reproduction fields: accepted change and assurance plan
 
-Owner: EM. Proposed reviewer: MR. Date: 2026-12-03. **Scope/criteria review pending; no H4 implementation or executed H4 result is claimed.**
+Owner: EM. Reviewer: MR. Prepared: 2026-12-03; accepted: 2026-12-05. **Scope/criteria accepted in [MR review 6201375765](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/33#pullrequestreview-6201375765) at `28d02248a0dfce0ec9dc48a8c0def7f8125c89fb`; no H4 implementation or executed H4 result is claimed.**
 
-Revised on 2026-12-05 after [MR review 6175570623](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/33#pullrequestreview-6175570623): specify ambiguous structured-write rejection and distinguish source-linked from standalone case-link semantics. Re-review pending.
+Revised on 2026-12-05 after [MR review 6175570623](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/33#pullrequestreview-6175570623): specify ambiguous structured-write rejection and distinguish source-linked from standalone case-link semantics. MR approved the corrections and resolved both threads; PR #33 merged at `14d1998555be8897116ed094bd14fee8c4fcbfd3`. The substantive criteria below are unchanged by this status update.
 
 Basis: [actual H3 team-proxy feedback](../h3/proxy-feedback.md), [issue #32][issue], [full H4 lecturer brief](lecturer-brief.md). Early release `v0.2.0` resolves to `90176e2d56567ba118fe95a877adcd0bb0705c69`; Part I remains `bc304f1d954cb1e55d5ec7cdd06e49bba455613e`. Preserve the H1 lifecycle/source contracts and H2 uncertain-write recovery.
 
@@ -96,7 +96,7 @@ MR exercises actual HTTP handlers and a disposable SQLite database using the old
 | MR | Shared production/fake state contract, old-release synthetic fixture and real-boundary negative/reopen checks | EM reviews the artifact and oracles. MR reviews EM's plan and independently checks a relevant result. |
 | BK | Bounded sequence generator/independent oracle, executions and interpreted limits | MK reviews this work. BK reviews MK's implementation and independently verifies the affected behavior. |
 
-First MR reviews the feedback record and scope/criteria. After scope acceptance, MK and MR can work independently on feature and contract/boundary branches; BK builds the bounded sequence checks against the agreed adapter. Integrate approved heads and execute relevant regressions/CI once on the combined checkpoint. Record actual authorship, each member's substantive review, personal verification and concise explanation in `docs/evidence/H4.md` when results exist. Do not substitute commit counts or invented personal actions for those records.
+MR has accepted the feedback record and corrected scope/criteria. Next MK and MR can work independently on feature and contract/boundary branches; BK builds the bounded sequence checks against the agreed adapter. Integrate approved heads and execute relevant regressions/CI once on the combined checkpoint. Record actual authorship, each member's substantive review, personal verification and concise explanation in `docs/evidence/H4.md` when results exist. Do not substitute commit counts or invented personal actions for those records.
 
 H4 remains pending implementation/verification/review. H5 receives the improved assessed SHA, regression/compatibility results and actual residual risks. Course prerequisite completion and Moodle submission are outside this repository's current evidence.
 
