@@ -1,0 +1,10 @@
+$ bash -c node --version; npm --version; uname -a; git rev-parse HEAD; git rev-parse origin/main; git status --short
+v24.22.1
+11.19.1
+Linux dizzywaters-ThinkPad-T440p 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+f063911fdb8c25c31affed7f6fe44b655be1d946
+50e2db4f784490b1d2884f4dbf31e9deaee06ce8
+?? docs/evidence/captures/mk-h4-2026-12-05/after-editor.png
+?? docs/evidence/captures/mk-h4-2026-12-05/browser-results.json
+
+EXIT STATUS: 0

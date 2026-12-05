@@ -1,0 +1,16 @@
+$ node docs/evidence/captures/mk-h4-2026-12-05/browser-check.mjs
+{
+  "result": "passed",
+  "checks": [
+    "Four fixtures created by v0.2.0 HTTP API read identically after current app opens the same SQLite database",
+    "Real Chrome independent Expected edit saved/reopened; exact complete PUT and immutable identity verified; after-editor.png captured",
+    "Positive multiline Unicode old fixture edits and reopens with exact intended values",
+    "Raw and ambiguous old fixtures retained through explicit conversion/cancel and unrelated title save; both collision triples focused error with zero PUTs",
+    "Real HTTP invalid-description rejection preserves full resource including timestamps",
+    "Fresh SQLite connection after app stop preserves all four exact descriptions/source/case/created identities; integrity/FKs pass"
+  ],
+  "writes": 4,
+  "browserErrors": []
+}
+
+EXIT STATUS: 0
