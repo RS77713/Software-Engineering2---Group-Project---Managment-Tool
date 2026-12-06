@@ -1,0 +1,7 @@
+UTC: Sat Dec  5 18:16:43 UTC 2026
+Harness: 96a0eda1f3caf29e98ecb54f66b1dcf002e7b0a8
+Candidate: 204b9f0e51463a5be7a565df65642c61bf6c6487
+CPU: Model name:                              Intel(R) Core(TM) i5-4300M CPU @ 2.60GHz
+Repository: /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool
+Candidate working directory: /tmp/qa-h5-mk-acceptance-MiIgCm/artifacts/candidate
+PATH=/home/dizzywaters/.nvm/versions/node/v24.22.1/bin:/home/dizzywaters/.codex/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/codex-path:/home/dizzywaters/.local/bin:/home/dizzywaters/.codex/tmp/arg0-linux/codex-arg0fpHYXx:/home/dizzywaters/.codex/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/codex-path:/home/dizzywaters/.codex/tmp/arg0-linux/codex-arg0PwjiCd:/home/dizzywaters/.codex/packages/standalone/releases/0.174.0-x86_64-unknown-linux-musl/codex-path:/opt/spark/bin:/home/dizzywaters/.nvm/versions/node/v26.12.1/bin:/home/dizzywaters/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
