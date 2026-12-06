@@ -1,0 +1,3 @@
+Source SHA: 683909622f60de62a724687e4deb0daaa3e553ef
+Working directory: /tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate
+Environment: CI=1 NO_COLOR=1

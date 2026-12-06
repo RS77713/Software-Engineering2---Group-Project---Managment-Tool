@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD 6839096)
+HEAD is now at 6839096 test: verify H5 timestamps against exact server receipts

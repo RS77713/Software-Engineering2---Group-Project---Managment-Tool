@@ -1,5 +1,7 @@
 # H5 retained Bug acceptance
 
+The [issue #52 verification record](h5-mk-timestamp-oracle.md) documents the later timestamp-oracle correction and links EM's original Windows failure and separate diagnostic.
+
 ## Corrected verification after BK review
 
 On 2026-12-05, the corrected journey passed at **`6c10f7e980ff947e0278002089af2e25ac0eefa4`**, used for both the harness and the clean built artifact. The existing PR branch incorporated main at `25c70d13356cb3426ed9a4ffe85cca7c483dacb5`, which merged MR's PR #49 at `204b9f0e51463a5be7a565df65642c61bf6c6487`. BK reviewed the prior head `651a9168b0c87d76633df64a77acbfdd97a0d54f` and identified that comparing against the source snapshot could preserve a bad fixture undetected. BK's re-review is pending. [BK finding](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/50#pullrequestreview-6205216518) · [MR tooling and runbook](../h5/runbook.md)
