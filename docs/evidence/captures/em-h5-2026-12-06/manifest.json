@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-06",
+  "sourceSha": "fd94aae684273c10de34e62f9952a1cedc359756",
+  "retainedSha": "c582623190951bcbbbd5bfab766d6aea89a2f672",
+  "scope": "EM pre-release verification: acceptance failed; separate 10-write clock diagnostic and audit succeeded. No operational tag/assessment recovery claimed.",
+  "normalization": "Original process outputs retained privately. Machine-home prefix replaced with <USER_HOME>, newline/BOM/encoding normalized to UTF-8 LF. Outputs, assertions, clocks, hashes and failure disposition otherwise unchanged. Registration copies are evidence, not usable recovery ownership records.",
+  "files": [
+    {
+      "file": "candidate-install.txt",
+      "originalSha256": "14fc3d51e7b35139a7d7c90d80408b2fca6bd5476dd7fa4667df064745eaf61c",
+      "publishedSha256": "9570b67a505d662ec037d1101d1d50f47a7baa633c85ab4e5577f0196403a96a",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "candidate-native.txt",
+      "originalSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "candidate-build.txt",
+      "originalSha256": "99a66e1404a2f5e6ca7c9c71da88e4eded513a9ce297f4ff9e58dd109eda5d4f",
+      "publishedSha256": "2ac86cb021a06ffe9181118c0b801a8881e359ff3253c5247ae319d19ffce7fc",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "h4-install.txt",
+      "originalSha256": "c53eaf7d0010f3954fcc32b8e02c0027adf848daefbedfab1dc4a85a273e1381",
+      "publishedSha256": "48be72873d69a15f19b88e7979651d35c5328f949ee8f4282d090fe86ff78af4",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "h4-native.txt",
+      "originalSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "h4-build.txt",
+      "originalSha256": "99a66e1404a2f5e6ca7c9c71da88e4eded513a9ce297f4ff9e58dd109eda5d4f",
+      "publishedSha256": "2ac86cb021a06ffe9181118c0b801a8881e359ff3253c5247ae319d19ffce7fc",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "retained-artifact.json",
+      "originalSha256": "7c19a9d5e47b297aa2f12ccabe2d2f0bb0d2106ae781ae44b8e2d4db04bdc12b",
+      "publishedSha256": "8d3ab493b32d51b90683bab1358ba4d4e984ce8f2d6f357e074dd6a9c04eda07",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "managed-environment.json",
+      "originalSha256": "89132fbdfe367a934577814859f19f0385aada73eb8cdb583822c82f5e66afe5",
+      "publishedSha256": "887048f20e895b1a3f9d191363021cf617992dbad5cb07512eaacc87442af712",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "acceptance-failed.txt",
+      "originalSha256": "e738777a583fd90b78973198b11a5fcea595ebe14b241c40113fac35eca0e206",
+      "publishedSha256": "542d41b5a4c91cfa7efc2ace57e21ac4446ebd91cca48a935f0a27951cb1058d",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "clock-probe.mjs",
+      "originalSha256": "fd1b5d7e46738af184d75ca895c10676f24a6dc4f27aa9e5fa357355158150db",
+      "publishedSha256": "fd1b5d7e46738af184d75ca895c10676f24a6dc4f27aa9e5fa357355158150db",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "clock-probe.ndjson",
+      "originalSha256": "f8e079b596262e581151c5863804596c976268e9789b33ac94d4fd6f6c519eac",
+      "publishedSha256": "78da7c5c11b98d062c7474f6b6a45e1b969ae2ee8eeea521a825448c01b7716f",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "audit-full.json",
+      "originalSha256": "27fdff559718dd5c484a1beb769986e80a11db68d4fbdc70bd153d9edac090e5",
+      "publishedSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "audit-production.json",
+      "originalSha256": "27fdff559718dd5c484a1beb769986e80a11db68d4fbdc70bd153d9edac090e5",
+      "publishedSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "sourceEncoding": "UTF-8"
+    },
+    {
+      "file": "command-exits.json",
+      "originalSha256": "79e7576597b49acb7d3a437d81025582fc0befd9c92ccde75e2b5627f34fd9d5",
+      "publishedSha256": "2a4a73d3fb20969eac2acb4479695146644cb50c63f28ce8230809e8a6d1c577",
+      "sourceEncoding": "UTF-8"
+    }
+  ]
+}

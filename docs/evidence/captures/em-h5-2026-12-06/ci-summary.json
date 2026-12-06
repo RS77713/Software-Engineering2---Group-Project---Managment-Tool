@@ -1,0 +1,12 @@
+{
+  "scope": "Summary extracted from the actual integrated main workflow/job and its decoded logs, not a local full-suite run",
+  "sha": "fd94aae684273c10de34e62f9952a1cedc359756",
+  "run": 47692921676,
+  "job": 146219281723,
+  "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47692921676",
+  "conclusion": "success",
+  "environment": { "os": "Ubuntu", "node": "24.22.3", "npm": "11.19.1", "sqlite": "3.53.4" },
+  "tests": { "client": 124, "server": 111, "total": 235 },
+  "checks": ["pinned install", "native SQLite write/read", "client lint", "tests", "build", "seven H2 fresh-store smoke checks"],
+  "limit": "The manual H5 acceptance CLI is separate. Its Windows timestamp assertion failed; CI success does not override that observation."
+}
