@@ -1,0 +1,3 @@
+{"success":true,"data":{"status":"ok"},"error":null}
+HTTP_STATUS=200
+curl_exit=0

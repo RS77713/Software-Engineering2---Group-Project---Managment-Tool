@@ -1,0 +1,4 @@
+Attempt 1 stopped at A.0.
+Command: (cd <attempt-1>/artifacts/h4 && npx --yes --package npm@11.19.1 npm ci)
+Exit: 1
+Observed limitation: sandbox DNS ENOTFOUND for registry.npmjs.org. No app/store started. Preserved at attempt-1 root from init.json and install-h4.txt. Response: discard this attempt for progression; create a separately named fresh attempt with authorized network access.

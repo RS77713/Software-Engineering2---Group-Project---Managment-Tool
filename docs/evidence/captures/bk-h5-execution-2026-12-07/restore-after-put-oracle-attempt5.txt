@@ -1,0 +1,1 @@
+PASS after acknowledged exit-0 shutdown: only Bug 1 title/status/updatedAt changed; original createdAt and case/result/run links retained; Bugs 2–5, marker, all other rows, schema/sequences/integrity/FKs unchanged; restored digest=e3cf68b486548801ce3120367f31a573a0b4bb49f58c05eef6a2cfbde1378566

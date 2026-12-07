@@ -1,0 +1,1 @@
+Independent literal oracle passed: marker=H5 fixture 382c40eb-94be-4a60-b6e2-f2a9e4da9ebd; exactly 2 cases, 1 suite, 2 links, 1 run, 1 result, Bugs 1–5; schema v1; integrity ok; zero FK violations; bugs sequence=5; closed file digest=139848ec627909dc83f3d4a4d50626eb81077caa5ce390eda2b9092646b6a680

@@ -1,0 +1,3 @@
+{"success":true,"data":{"id":1,"title":"Synthetic linked defect","description":"Steps: Open the synthetic screen\nExpected: The form is visible\nActual: The form is absent","severity":"Major","status":"open","testCaseId":10,"sourceResultId":50,"sourceRunId":40,"createdAt":"2026-12-03T12:00:00.000Z","updatedAt":"2026-12-03T12:00:00.000Z"},"error":null}
+HTTP_STATUS=200
+curl_exit=0

@@ -1,0 +1,9 @@
+Darwin Boriss-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132 arm64
+v24.20.0
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' --version
+11.19.1
+## codex/bk-h5-recovery-execution
+?? docs/evidence/captures/bk-h5-execution-2026-12-07/
+75c6f6260219addabe4d41539023d4fb3e5b3379
+4b412b36b35e28e7d37cd309573d8341ae3a9874

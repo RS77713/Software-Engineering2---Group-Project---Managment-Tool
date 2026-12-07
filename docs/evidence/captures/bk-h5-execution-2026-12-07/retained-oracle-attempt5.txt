@@ -1,0 +1,1 @@
+Independent literal oracle passed: marker=H5 fixture 9b99510d-1d7e-4102-9ad2-44946fc1867c; Bugs 1–5, exact rows/sequences/schema/integrity/FKs; file digest=39e449be926dd049f0be5ef9c3545d8cc9ebac54c8d31db19481ca2695ce5bd7

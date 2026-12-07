@@ -1,0 +1,1 @@
+PASS after Bug #1 update: source + backup image stay 5dfd998d8bda806faf97b7a26df2a0f27deec6eb5a905e104f1d3242b9cb8558; manifest stays 7d24e462f869bedde622faccbe46701b52df34261507401926353249177c5cad

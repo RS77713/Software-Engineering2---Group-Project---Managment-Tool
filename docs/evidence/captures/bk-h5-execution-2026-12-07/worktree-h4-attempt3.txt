@@ -1,0 +1,2 @@
+Preparing worktree (detached HEAD c582623)
+HEAD is now at c582623 Merge pull request #43 from RS77713/codex/em-h4-delivery-status
