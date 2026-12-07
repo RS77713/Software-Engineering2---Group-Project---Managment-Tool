@@ -1,0 +1,16 @@
+{
+  "reviewedCommit": "ae9ec4570890dfa875321c693e11443a9347754c",
+  "scope": "Replace one local home-directory prefix in each of two early npm setup-failure captures. Preserve the command output, error, and remaining path text. Successful run captures are untouched.",
+  "files": [
+    {
+      "file": "h4-verify-sqlite.txt",
+      "reviewedSha256": "ccddf56aac4dd6115af8243ebc99ace0d9102250a4678ab6d0518f929b9012c6",
+      "publishedSha256": "c8206b58aac9da46f4af5e07203267f814d800ee840fd7455f51046a022dd20e"
+    },
+    {
+      "file": "install-h4.txt",
+      "reviewedSha256": "ccddf56aac4dd6115af8243ebc99ace0d9102250a4678ab6d0518f929b9012c6",
+      "publishedSha256": "c8206b58aac9da46f4af5e07203267f814d800ee840fd7455f51046a022dd20e"
+    }
+  ]
+}

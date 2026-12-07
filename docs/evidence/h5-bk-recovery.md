@@ -1,5 +1,7 @@
 # H5 recovery record and independent expectations — BK
 
+**Review outcome.** MK approved the recovery evidence and clarified the scope of the earlier team denial runs in review 6228849858. EM merged the submission at `27b9f1a69525e7bb94b9f4b47ac84be066004e59`. The execution record below preserves the submission stage, including BK's original descriptions of pending review. [MK approval](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/56#pullrequestreview-6228849858) · [Final H5 index](H5.md).
+
 **Actual synthetic recovery executed 7 December 2026** on `codex/bk-h5-recovery-execution`, based on `main` at `75c6f6260219addabe4d41539023d4fb3e5b3379`. BK remains a non-author of MR's recovery procedure. The recovery plan in [PR #48](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/48) is accepted, and the reviewed executable runbook from [PR #49](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/49) is merged. EM published operational release `v1.0.0` (annotated tag object `c455be89ff777f1fdd0c02702836bcf920ce1b0c`, peeled commit `4b412b36b35e28e7d37cd309573d8341ae3a9874`); retained H4 is `c582623190951bcbbbd5bfab766d6aea89a2f672`. Actual results and original captures are recorded below. [Issue #47](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/issues/47) remains open pending independent review and consolidated H5 acceptance.
 
 ## Independent expected H4 fixture data

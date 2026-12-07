@@ -1,6 +1,6 @@
 # H5 EM integration and release-readiness record
 
-**Current outcome:** MR approved exact993850c in [review6223252596](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/53#pullrequestreview-6223252596). It merged as4b412b36b35e28e7d37cd309573d8341ae3a9874, passed exact-merge CI and source checks, and became actual annotated `v1.0.0`. [Publication/tagged-artifact verification](h5-em-operational-release.md). The earlier proposal, failures, recheck and review stages below retain their original scope; actual BK recovery and H5 completion remain pending.
+MR approved `993850c` in [review 6223252596](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/53#pullrequestreview-6223252596). The merge `4b412b36b35e28e7d37cd309573d8341ae3a9874` passed CI and source checks and became annotated `v1.0.0`. The [publication report](h5-em-operational-release.md) records verification of the tagged build. The [H5 index](H5.md) links BK's subsequently approved recovery. Sections below preserve the original readiness stages and their scope.
 
 ## Current decision: integrated correction, ready for MR's release review
 
