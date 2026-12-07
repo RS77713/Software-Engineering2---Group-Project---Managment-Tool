@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "sha": "37fcbc6dd56b3d3b42c335a2c1cbf643e3fbdd13",
+  "scope": "Agent-executed EM Windows recheck of open MK PR54 head; not integrated/released artifact or BK assessed recovery",
+  "environment": {
+    "node": "24.21.0",
+    "npm": "11.19.1 selected through npx wrapper",
+    "sqlite": "3.53.4",
+    "platform": "Windows x64"
+  },
+  "focusedTests": {
+    "timestampRegression": 4,
+    "recoverySafety": 5,
+    "total": 9,
+    "passed": 9
+  },
+  "operationalObservation": {
+    "event": "operational-summary",
+    "correct": 20,
+    "count": 20,
+    "p95Ms": 0.9901999999999589,
+    "targetMs": 250
+  },
+  "sevenDenials": true,
+  "independentOracleAndNegativeControl": true,
+  "acceptanceExit": 0,
+  "peerReviewPending": {
+    "pr54": "BK",
+    "pr51": "MK"
+  },
+  "notClaimed": [
+    "local full239 suite",
+    "merged timestamp fix",
+    "operational tag",
+    "BK assessed rollback/return/restore",
+    "browser check"
+  ]
+}

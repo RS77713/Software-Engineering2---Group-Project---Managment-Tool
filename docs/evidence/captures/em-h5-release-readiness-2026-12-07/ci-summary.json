@@ -1,0 +1,11 @@
+{
+ "scope":"Derived summary of actual integrated-main job/log, not another local full run",
+ "source":"49326504536b93481dc4876a2d121f8e8aef2252",
+ "run":47833530408,
+ "job":146678339225,
+ "url":"https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47833530408",
+ "conclusion":"success",
+ "tests":{"client":124,"server":115,"total":239},
+ "checks":["pinned install","native SQLite write/read","client lint","tests","build","seven fresh-store H2 smoke checks"],
+ "limit":"Manual H5 Windows journey is separately evidenced at exact equivalent source37fcbc6; actual release and BK assessed recovery remain pending."
+}

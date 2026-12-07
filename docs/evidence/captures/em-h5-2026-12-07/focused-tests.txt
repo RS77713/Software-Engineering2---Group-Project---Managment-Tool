@@ -1,0 +1,20 @@
+✔ explicit H5 fixture preserves v0.2.0 data and makes a consistent fresh backup and restore (73.3037ms)
+ℹ Cases 10/20, suite 30, run 40, result 50, Bugs 1–5, schema, integrity, foreign keys and sequences match
+✔ managed startup denies missing, substituted, empty and incompatible stores before writing (84.422ms)
+ℹ Denied selections preserved the store and registration directory entries and complete file digests
+✔ a live companion file makes a retained store ineligible for startup and backup (31.201ms)
+✔ backup and restore deny empty, companion-only, traversing and linked destinations (92.1247ms)
+ℹ Both operations preserved empty, companion-only and link targets, the sentinel, source and backup
+✔ missing sources and malformed, mismatched and corrupt backups never allocate a restored store (51.6895ms)
+✔ H5 accepts matching server timestamps that precede the verifier clock (52.9272ms)
+✔ H5 requires canonical UTC timestamps and creation/update ordering (1.5457ms)
+✔ H5 rejects either valid persisted timestamp when it differs from the receipt by one millisecond (43.109ms)
+✔ H5 rejects a change to an independent H4 fixture value with matching timestamps (41.7997ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 437.0452

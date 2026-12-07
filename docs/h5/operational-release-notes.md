@@ -1,0 +1,11 @@
+# v1.0.0 — isolated operational release
+
+Draft notes for publication after reviewed readiness and successful exact-merge checks. Actual tag/commit/CI/identity assets are filled from observed publication, not guessed here. The version-pinned links below become available with that actual tag.
+
+The H4 Bug workflow provides separate reproduction edit fields with safe handling of earlier raw/ambiguous data. H5 adds a managed synthetic-store runner, artifact/store identity checks, clean shutdown and consistent closed-image backup/fresh-target restoration. The acceptance oracle retains independent fixture expectations and exact generated timestamp receipts across persistence without assuming synchronized process clocks.
+
+Use Node24/npm11.19.1, the committed lockfile and [setup](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/blob/v1.0.0/README.md#setup). The supported operating profile is a named synthetic environment on IPv4 loopback using the [runbook](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/blob/v1.0.0/docs/h5/runbook.md); ordinary/default startup does not establish recovery-store identity. Build native/client artifacts for the current platform. Tag/peeled SHA, source/config/dependency identity, CI and prepared build hashes accompany the release.
+
+Before readiness review, integrated239-test CI and separate Windows9-test/full-journey verification passed. Twenty measured synthetic reads after five warmups returned20/20 correct responses, p95 0.9902ms against the predeclared250ms objective. [Readiness and evidence limits](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/blob/v1.0.0/docs/h5/operational-release-readiness.md). Historical failed timestamp evidence remains retained.
+
+Publication is the start of BK's independent operational recovery handoff, not H5 completion. After his checklist is corrected and reviewed, BK executes actual release -> retained compatible H4 -> release, plus a separate fresh-target restoration with independent data/application validation. Preserve original safe copies, artifacts and history. No authentication/public deployment, broad load guarantee, power-failure simulation or universal recovery claim is included. Interrupted/unsealed stores and orphaned locks require operator inspection.
