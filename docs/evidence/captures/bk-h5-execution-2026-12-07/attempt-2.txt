@@ -1,0 +1,2 @@
+Command: npx --yes --package npm@11.19.1 npm --version
+Observed: stalled with no output in the default sandbox after 26 seconds; interrupted with Ctrl-C; exit 130. The attempt was stopped before artifact preparation finished, and no store/app was created.

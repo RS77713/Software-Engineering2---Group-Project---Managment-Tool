@@ -1,0 +1,1 @@
+PASS after acknowledged exit-0 shutdown: every table/schema/sequence/integrity/FK row equals original baseline; closed digest=8dfd2b6aa49f074308b71af2019aaf8ff0a352ee1346f25ebd2b915ca20bca0f (initial=39e449be926dd049f0be5ef9c3545d8cc9ebac54c8d31db19481ca2695ce5bd7)

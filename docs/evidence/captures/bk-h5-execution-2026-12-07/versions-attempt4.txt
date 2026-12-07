@@ -1,0 +1,4 @@
+v24.20.0
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' --version
+11.19.1

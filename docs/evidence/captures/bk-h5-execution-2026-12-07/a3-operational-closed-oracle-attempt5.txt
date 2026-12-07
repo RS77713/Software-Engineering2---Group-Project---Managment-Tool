@@ -1,0 +1,1 @@
+PASS after acknowledged operational exit-0 shutdown: entire sequence equals original; file digest=df320e62ef897cc59dd057b50a7ad81ad0c1c21c2956222f90d4659b65768dff; A complete

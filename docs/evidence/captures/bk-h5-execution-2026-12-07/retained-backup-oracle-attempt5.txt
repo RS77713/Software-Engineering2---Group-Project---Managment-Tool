@@ -1,0 +1,1 @@
+PASS closed retained backup manifest matches source digest 39e449be926dd049f0be5ef9c3545d8cc9ebac54c8d31db19481ca2695ce5bd7 and the full independent baseline

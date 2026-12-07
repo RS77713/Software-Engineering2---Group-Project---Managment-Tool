@@ -1,0 +1,247 @@
+{
+  "format": 1,
+  "environmentId": "889f2579-feed-4553-962a-122041766da0",
+  "backup": "retained-safe",
+  "directoryId": "16777230:8792648",
+  "source": {
+    "format": 1,
+    "environmentId": "889f2579-feed-4553-962a-122041766da0",
+    "store": "stores/retained",
+    "databasePath": "/private/var/folders/qd/svj04r_x0ss6sfjx_sbd5v5h0000gn/T/qa-h5-bk-h5-recovery-execution-2026-12-07-attempt4-Cu7mst/stores/retained/synthetic.sqlite",
+    "directoryId": "16777230:8792563",
+    "fileId": "16777230:8792564",
+    "digest": "139848ec627909dc83f3d4a4d50626eb81077caa5ce390eda2b9092646b6a680",
+    "marker": {
+      "title": "H5 fixture 382c40eb-94be-4a60-b6e2-f2a9e4da9ebd",
+      "bugId": 5
+    }
+  },
+  "sha256": "139848ec627909dc83f3d4a4d50626eb81077caa5ce390eda2b9092646b6a680",
+  "logical": {
+    "schemaVersion": 1,
+    "schema": [
+      {
+        "type": "table",
+        "name": "bugs",
+        "tbl_name": "bugs",
+        "sql": "CREATE TABLE bugs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL CHECK (length(CAST(unhex(replace(hex(title), '0', '1')) AS TEXT)) BETWEEN 1 AND 200),\n  description TEXT NOT NULL CHECK (length(CAST(unhex(replace(hex(description), '0', '1')) AS TEXT)) BETWEEN 1 AND 5000),\n  severity TEXT NOT NULL CHECK (severity IN ('Critical', 'Major', 'Minor', 'Trivial')),\n  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'in-progress', 'resolved', 'closed')),\n  test_case_id INTEGER REFERENCES test_cases(id) ON DELETE SET NULL,\n  source_result_id INTEGER REFERENCES test_run_results(id) ON DELETE RESTRICT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL,\n  CHECK (source_result_id IS NULL OR test_case_id IS NOT NULL)\n)"
+      },
+      {
+        "type": "index",
+        "name": "idx_bugs_source_result_id",
+        "tbl_name": "bugs",
+        "sql": "CREATE INDEX idx_bugs_source_result_id ON bugs(source_result_id)"
+      },
+      {
+        "type": "index",
+        "name": "idx_bugs_test_case_id",
+        "tbl_name": "bugs",
+        "sql": "CREATE INDEX idx_bugs_test_case_id ON bugs(test_case_id)"
+      },
+      {
+        "type": "trigger",
+        "name": "retain_bug_source_identity",
+        "tbl_name": "test_run_results",
+        "sql": "CREATE TRIGGER retain_bug_source_identity\nBEFORE UPDATE OF id, run_id, test_case_id ON test_run_results\nWHEN (NEW.id IS NOT OLD.id OR NEW.run_id IS NOT OLD.run_id OR NEW.test_case_id IS NOT OLD.test_case_id)\n  AND EXISTS (SELECT 1 FROM bugs WHERE source_result_id = OLD.id)\nBEGIN\n  SELECT RAISE(ABORT, 'cannot change the identity of a retained bug source');\nEND"
+      },
+      {
+        "type": "index",
+        "name": "sqlite_autoindex_suite_test_cases_1",
+        "tbl_name": "suite_test_cases",
+        "sql": null
+      },
+      {
+        "type": "table",
+        "name": "sqlite_sequence",
+        "tbl_name": "sqlite_sequence",
+        "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+      },
+      {
+        "type": "table",
+        "name": "suite_test_cases",
+        "tbl_name": "suite_test_cases",
+        "sql": "CREATE TABLE suite_test_cases (\n        suite_id INTEGER NOT NULL REFERENCES suites(id) ON DELETE CASCADE,\n        test_case_id INTEGER NOT NULL REFERENCES test_cases(id) ON DELETE CASCADE,\n        sort_order INTEGER NOT NULL,\n        PRIMARY KEY (suite_id, test_case_id)\n      )"
+      },
+      {
+        "type": "table",
+        "name": "suites",
+        "tbl_name": "suites",
+        "sql": "CREATE TABLE suites (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        name TEXT NOT NULL,\n        feature TEXT NOT NULL,\n        status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'ready', 'in-progress', 'passed', 'failed')),\n        created_at TEXT NOT NULL,\n        updated_at TEXT NOT NULL\n      )"
+      },
+      {
+        "type": "table",
+        "name": "test_cases",
+        "tbl_name": "test_cases",
+        "sql": "CREATE TABLE test_cases (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        title TEXT NOT NULL,\n        preconditions TEXT,\n        steps TEXT NOT NULL,\n        expected_result TEXT NOT NULL,\n        severity TEXT NOT NULL CHECK (severity IN ('Critical', 'Major', 'Minor', 'Trivial')),\n        status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'ready', 'passed', 'failed', 'skipped')),\n        created_at TEXT NOT NULL,\n        updated_at TEXT NOT NULL\n      )"
+      },
+      {
+        "type": "table",
+        "name": "test_run_results",
+        "tbl_name": "test_run_results",
+        "sql": "CREATE TABLE test_run_results (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        run_id INTEGER NOT NULL REFERENCES test_runs_v2(id) ON DELETE CASCADE,\n        test_case_id INTEGER NOT NULL REFERENCES test_cases(id),\n        result TEXT NOT NULL DEFAULT 'pending' CHECK (result IN ('pending', 'passed', 'failed', 'skipped')),\n        duration_ms INTEGER,\n        notes TEXT\n      )"
+      },
+      {
+        "type": "table",
+        "name": "test_runs_v2",
+        "tbl_name": "test_runs_v2",
+        "sql": "CREATE TABLE test_runs_v2 (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        suite_id INTEGER NOT NULL REFERENCES suites(id) ON DELETE CASCADE,\n        status TEXT NOT NULL DEFAULT 'in-progress' CHECK (status IN ('in-progress', 'passed', 'failed')),\n        pass_count INTEGER NOT NULL DEFAULT 0,\n        fail_count INTEGER NOT NULL DEFAULT 0,\n        skip_count INTEGER NOT NULL DEFAULT 0,\n        start_time TEXT NOT NULL,\n        end_time TEXT,\n        created_by TEXT NOT NULL\n      )"
+      }
+    ],
+    "integrity": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "foreignKeyViolations": [],
+    "rows": {
+      "test_cases": [
+        {
+          "id": 10,
+          "title": "Synthetic source case [Core]",
+          "preconditions": null,
+          "steps": "[\"open\"]",
+          "expected_result": "Visible form",
+          "severity": "Major",
+          "status": "ready",
+          "created_at": "2020-01-01",
+          "updated_at": "2020-01-01"
+        },
+        {
+          "id": 20,
+          "title": "Synthetic alternate case [Core]",
+          "preconditions": null,
+          "steps": "[\"inspect\"]",
+          "expected_result": "Visible result",
+          "severity": "Minor",
+          "status": "ready",
+          "created_at": "2020-01-01",
+          "updated_at": "2020-01-01"
+        }
+      ],
+      "suites": [
+        {
+          "id": 30,
+          "name": "Synthetic suite",
+          "feature": "Core",
+          "status": "ready",
+          "created_at": "2020-01-01",
+          "updated_at": "2020-01-01"
+        }
+      ],
+      "suite_test_cases": [
+        {
+          "suite_id": 30,
+          "test_case_id": 10,
+          "sort_order": 0
+        },
+        {
+          "suite_id": 30,
+          "test_case_id": 20,
+          "sort_order": 1
+        }
+      ],
+      "test_runs_v2": [
+        {
+          "id": 40,
+          "suite_id": 30,
+          "status": "failed",
+          "pass_count": 0,
+          "fail_count": 1,
+          "skip_count": 0,
+          "start_time": "2020-01-01",
+          "end_time": null,
+          "created_by": "synthetic tester"
+        }
+      ],
+      "test_run_results": [
+        {
+          "id": 50,
+          "run_id": 40,
+          "test_case_id": 10,
+          "result": "failed",
+          "duration_ms": null,
+          "notes": null
+        }
+      ],
+      "bugs": [
+        {
+          "id": 1,
+          "title": "Synthetic linked defect",
+          "description": "Steps: Open the synthetic screen\nExpected: The form is visible\nActual: The form is absent",
+          "severity": "Major",
+          "status": "open",
+          "test_case_id": 10,
+          "source_result_id": 50,
+          "created_at": "2026-12-03T12:00:00.000Z",
+          "updated_at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "id": 2,
+          "title": "Multiline Unicode reproduction",
+          "description": "Steps: Open 🧪\nPress Résumé\nExpected: Café is shown\nActual: Café is hidden",
+          "severity": "Major",
+          "status": "open",
+          "test_case_id": 20,
+          "source_result_id": null,
+          "created_at": "2026-12-03T12:00:00.000Z",
+          "updated_at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "id": 3,
+          "title": "Raw legacy note",
+          "description": "Imported QA note.\n  Keep these  spaces and the café text.\nUse the raw editor.",
+          "severity": "Major",
+          "status": "open",
+          "test_case_id": null,
+          "source_result_id": null,
+          "created_at": "2026-12-03T12:00:00.000Z",
+          "updated_at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "id": 4,
+          "title": "Ambiguous legacy reproduction",
+          "description": "Steps: Open the page\nExpected: Example\nExpected: Show the form\nActual: No form",
+          "severity": "Major",
+          "status": "open",
+          "test_case_id": null,
+          "source_result_id": null,
+          "created_at": "2026-12-03T12:00:00.000Z",
+          "updated_at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "id": 5,
+          "title": "H5 fixture 382c40eb-94be-4a60-b6e2-f2a9e4da9ebd",
+          "description": "Synthetic retained store marker",
+          "severity": "Minor",
+          "status": "open",
+          "test_case_id": null,
+          "source_result_id": null,
+          "created_at": "2026-12-05T00:00:00.000Z",
+          "updated_at": "2026-12-05T00:00:00.000Z"
+        }
+      ],
+      "sqlite_sequence": [
+        {
+          "name": "test_cases",
+          "seq": 20
+        },
+        {
+          "name": "suites",
+          "seq": 30
+        },
+        {
+          "name": "test_runs_v2",
+          "seq": 40
+        },
+        {
+          "name": "test_run_results",
+          "seq": 50
+        },
+        {
+          "name": "bugs",
+          "seq": 5
+        }
+      ]
+    }
+  }
+}

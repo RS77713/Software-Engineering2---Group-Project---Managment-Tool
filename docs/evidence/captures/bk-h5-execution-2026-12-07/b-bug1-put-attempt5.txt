@@ -1,0 +1,3 @@
+{"success":true,"data":{"id":1,"title":"Synthetic restored defect","description":"Steps: Open the synthetic screen\nExpected: The form is visible\nActual: The form is absent","severity":"Major","status":"in-progress","testCaseId":10,"sourceResultId":50,"sourceRunId":40,"createdAt":"2026-12-03T12:00:00.000Z","updatedAt":"2026-12-07T18:13:19.304Z"},"error":null}
+HTTP_STATUS=200
+curl_exit=0

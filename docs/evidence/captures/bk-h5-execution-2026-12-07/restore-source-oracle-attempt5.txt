@@ -1,0 +1,1 @@
+PASS independent expected data recorded before backup: marker=H5 fixture 76cc3846-023b-4470-9c4a-c124fd8bc80e; exact H4+H5 rows, source links, sequences, schema v1, integrity and FKs; digest=5dfd998d8bda806faf97b7a26df2a0f27deec6eb5a905e104f1d3242b9cb8558
