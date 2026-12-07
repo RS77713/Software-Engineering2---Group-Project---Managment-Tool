@@ -1,6 +1,6 @@
 # H5 operational release — EM
 
-**Published 2026-12-07. H5 recovery and final completion remain pending.** [v1.0.0 release](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/tag/v1.0.0), published at `2026-12-07T15:56:55Z` (API UTC). This records observed publication and actual-tag verification, not BK's assessed rollback/return or restoration.
+**Published 2026-12-07.** This report covers publication and verification of the tagged build. BK's subsequent rollback and restoration are recorded in the recovery report and final index. [v1.0.0 release](https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/tag/v1.0.0) · [BK's recovery evidence](h5-bk-recovery.md) · [H5 index](H5.md).
 
 | Identity | Actual value |
 | --- | --- |
@@ -21,7 +21,7 @@ The managed runner verified actual release source SHA, lock/config/schema/build 
 
 This check performs no version rollback, backup or restore. The earlier full Windows journey9/20-read observation remains separately identified at equivalent source37fcbc6 and is not relabelled as an actual-tag full-suite run. Exact Git scope checks verified client/server/helpers/tests/fixtures/workflow/lock/config equality to the actual release; the clean Bug blob remains8f22f32…. [Reviewed readiness/equivalence evidence](../h5/operational-release-readiness.md).
 
-## Assets, limits and handoff
+## Assets, limits and handoff at publication
 
 Full and production audits report0 advisories from the dated2026-12-07 capture on the identical locked graph. [Full](captures/em-h5-v1.0.0-2026-12-07/audit-full.json), [production](captures/em-h5-v1.0.0-2026-12-07/audit-production.json), [asset checksums](captures/em-h5-v1.0.0-2026-12-07/asset-checksums.json). These are dated registry signals. This release adds no authentication or public-hosting acceptance and makes no universal recovery/load/power-failure claim.
 
