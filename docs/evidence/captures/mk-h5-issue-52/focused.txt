@@ -1,0 +1,90 @@
+Seeded 5 test cases.
+Seeded 2 test suites.
+Seeded 1 test run.
+✔ standalone creation trims text, retains internal whitespace, allows duplicates and persists (98.545335ms)
+✔ source creation uses result identity and derives the case/run, with no implicit creation or deduplication (26.444173ms)
+✔ missing, mismatched and no-longer-failed sources reject without insertion (61.095206ms)
+✔ write transaction observes another writer changing or deleting the source before validation (813.951889ms)
+✔ creation rejects missing, mistyped, read-only and unknown fields with no writes (99.816022ms)
+✔ Unicode code-point boundaries include non-BMP characters and embedded NUL (31.335145ms)
+✔ one-code-point title and literal 5000-code-point description survive the API round trip (11.692856ms)
+✔ a valid gzip JSON request saves one Bug with its derived source identity (10.558019ms)
+✔ JSON/media/size errors and unexpected database failures use the failure envelope (17.65682ms)
+✔ detail IDs are strict decimal safe integers; unsupported operations do not delete or modify (38.305524ms)
+✔ every lifecycle edge validates the stored state and failed edits preserve all fields and timestamps (78.927915ms)
+✔ complete PUT requires all fields, prohibits source/read-only fields and clears omitted standalone links (39.66769ms)
+✔ source identity remains immutable across PUT and later outcome/notes edits (34.449017ms)
+✔ source retention blocks suite/run/result deletion atomically, including after closure (20.589344ms)
+✔ unreferenced suite deletion and standalone test-case unlink retain inherited behaviour (10.115728ms)
+SqliteError: synthetic unrelated failure
+    at sqliteTransaction.<anonymous> (file:///tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/server/routes/suites.js:146:51)
+    at sqliteTransaction (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/better-sqlite3/lib/methods/transaction.js:65:24)
+    at handleDeleteSuite (file:///tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/server/routes/suites.js:148:6)
+    at Layer.handle [as handle_request] (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/layer.js:95:5)
+    at next (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/layer.js:95:5)
+    at /tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/index.js:284:15
+    at param (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/index.js:365:14)
+    at param (/tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate/node_modules/express/lib/router/index.js:376:14) {
+  code: 'SQLITE_CONSTRAINT_TRIGGER'
+}
+✔ unrelated suite database failures stay 500 and roll back instead of becoming a retention conflict (5.670226ms)
+✔ list filters, deterministic sorting and pagination support later-page reconciliation without writes (126.294311ms)
+✔ search is literal, ASCII-case-insensitive and preserves the complete query string (27.744469ms)
+✔ all severity ranks and timestamp sort directions use ascending IDs for ties (19.648249ms)
+✔ invalid, repeated and unknown list parameters reject instead of being ignored (32.95851ms)
+▶ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration
+  ✔ reads expose all four literal legacy descriptions and do not write (136.647266ms)
+  ✔ canonical text edit and raw title edit preserve the other saved content (78.766599ms)
+  ✔ invalid description, forbidden transition and invalid linked cases reject without writes (49.890471ms)
+  ℹ invalid description: HTTP 400, complete stored snapshot unchanged
+  ℹ forbidden transition: HTTP 409, complete stored snapshot unchanged
+  ℹ missing case: HTTP 409, complete stored snapshot unchanged
+  ℹ null case: HTTP 409, complete stored snapshot unchanged
+  ℹ different case: HTTP 409, complete stored snapshot unchanged
+  ℹ malformed case: HTTP 400, complete stored snapshot unchanged
+  ✔ standalone case replacement and omission/null clearing preserve Unicode text (21.858168ms)
+✔ v0.2.0 Bugs survive production HTTP edits and SQLite reopen without migration (486.963087ms)
+ℹ Production startup kept user_version 1, all schema entries, sequences and rows. HTTP bound to IPv4 loopback.
+ℹ Reopened the file read-only and recovered all four rows with their expected values and unchanged schema.
+ℹ Removed the test-owned SQLite directory after closing its connections.
+✔ production SQLite: reset and read reproduce every source-linked starting status (15.982338ms)
+✔ production SQLite: allowed and same-status writes preserve linked identity (3.778597ms)
+✔ production SQLite: forbidden and invalid writes preserve the complete resource (4.3466ms)
+✔ production SQLite: source-linked writes require their existing case (4.126678ms)
+✔ production SQLite: standalone case links can be replaced and cleared (5.635528ms)
+✔ in-memory fake: reset and read reproduce every source-linked starting status (3.962333ms)
+✔ in-memory fake: allowed and same-status writes preserve linked identity (0.724037ms)
+✔ in-memory fake: forbidden and invalid writes preserve the complete resource (1.299107ms)
+✔ in-memory fake: source-linked writes require their existing case (1.199779ms)
+✔ in-memory fake: standalone case links can be replaced and cleared (0.636441ms)
+✔ H4 sequence budget enumerates 1,036 sequences and 2,904 operations per adapter (9.201596ms)
+✔ H4 sequence order and descriptors are deterministic (13.034508ms)
+✔ independent transition oracle matches the literal SL contract (1.149742ms)
+✔ invalid field descriptors keep status and other required fields in complete SL updates (0.424285ms)
+✔ record comparison ignores adapter clocks on success and includes them on rejection (3.748061ms)
+✔ independent bounded sequences agree with production SQLite Bug functions (2380.032917ms)
+ℹ {"adapter":"production SQLite Bug functions","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+✔ independent bounded sequences agree with minimal in-memory fake (52.068641ms)
+ℹ {"adapter":"minimal in-memory fake","sequences":1036,"operations":2904,"accepted":1193,"rejectedTransition":743,"rejectedValidation":968}
+✔ explicit H5 fixture preserves v0.2.0 data and makes a consistent fresh backup and restore (30.47366ms)
+ℹ Cases 10/20, suite 30, run 40, result 50, Bugs 1–5, schema, integrity, foreign keys and sequences match
+✔ managed startup denies missing, substituted, empty and incompatible stores before writing (30.59272ms)
+ℹ Denied selections preserved the store and registration directory entries and complete file digests
+✔ a live companion file makes a retained store ineligible for startup and backup (6.295087ms)
+✔ backup and restore deny empty, companion-only, traversing and linked destinations (29.65739ms)
+ℹ Both operations preserved empty, companion-only and link targets, the sentinel, source and backup
+✔ missing sources and malformed, mismatched and corrupt backups never allocate a restored store (14.053829ms)
+✔ H5 accepts matching server timestamps that precede the verifier clock (30.661522ms)
+✔ H5 requires canonical UTC timestamps and creation/update ordering (2.297839ms)
+✔ H5 rejects either valid persisted timestamp when it differs from the receipt by one millisecond (17.496083ms)
+✔ H5 rejects a change to an independent H4 fixture value with matching timestamps (19.968772ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2837.239799

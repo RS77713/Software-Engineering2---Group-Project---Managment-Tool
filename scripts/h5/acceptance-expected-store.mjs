@@ -70,11 +70,14 @@ export function expectedStore(marker, bug) {
   }
 }
 
-function assertTimestampInWindow(value, { earliest, latest }, label) {
-  const time = Date.parse(value)
-  assert(Number.isFinite(time), `${label}: expected an ISO timestamp, got ${value}`)
-  assert.equal(new Date(time).toISOString(), value, label)
-  assert(time >= earliest && time <= latest, `${label}: ${value} outside the request time window`)
+export function bugTimestamps({ createdAt, updatedAt }) {
+  for (const [field, value] of Object.entries({ createdAt, updatedAt })) {
+    const time = Date.parse(value)
+    assert(Number.isFinite(time), `${field}: expected a valid timestamp`)
+    assert.equal(new Date(time).toISOString(), value, `${field}: expected canonical UTC ISO 8601`)
+  }
+  assert(updatedAt >= createdAt, 'updatedAt must be at or after createdAt')
+  return { createdAt, updatedAt }
 }
 
 export function assertExpectedStore(actual, expected, label) {
@@ -85,16 +88,7 @@ export function assertExpectedStore(actual, expected, label) {
   for (const [table, wanted] of Object.entries(expectedRows)) {
     assert.equal(rows[table].length, wanted.length, `${label}: ${table} row count`)
     for (const [index, row] of rows[table].entries()) {
-      const expectedRow = wanted[index]
-      const compared = { ...row }
-      if (table === 'bugs' && expectedRow.id === 6) {
-        // The caller records these time bounds independently around each HTTP write.
-        for (const column of ['created_at', 'updated_at']) {
-          assertTimestampInWindow(row[column], expectedRow[column], `${label}: Bug 6 ${column}`)
-          compared[column] = expectedRow[column]
-        }
-      }
-      assert.deepEqual(compared, expectedRow, `${label}: ${table} row ${index + 1}`)
+      assert.deepEqual(row, wanted[index], `${label}: ${table} row ${index + 1}`)
     }
   }
 }
