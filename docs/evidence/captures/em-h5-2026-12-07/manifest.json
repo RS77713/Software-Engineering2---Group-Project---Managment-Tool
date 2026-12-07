@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "sourceSha": "37fcbc6dd56b3d3b42c335a2c1cbf643e3fbdd13",
+  "scope": "Agent-executed EM Windows recheck of open MK PR54 head; not integrated/released artifact or BK assessed recovery",
+  "normalization": "Original process output retained privately; machine-home prefix replaced, encodings/BOM/newlines normalized to UTF-8 LF. Assertions/data/timing/results otherwise unchanged. Registration copies are evidence, not usable ownership inputs.",
+  "files": [
+    {
+      "file": "managed-environment.json",
+      "originalSha256": "0ee598aebb66541f979e549bb6bdd67bbb431b6d7d30dc45dfd59532131db521",
+      "publishedSha256": "88e1c008691a8eb6d7349897bb807eb710163f27f17b97eadc4814a7d65466ec",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "install.txt",
+      "originalSha256": "d8c4ec2614040a9d4f14a91988ce85e59eee825b918ae11bfe7a08377146fd1f",
+      "publishedSha256": "c93a6b8fccda3d6df452408052255d30a8d04873ad81796b8f5c56731f1853b2",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "native.txt",
+      "originalSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "focused-tests.txt",
+      "originalSha256": "b374a060e046969309604a5cdd21cbe419a86b2d4ca414d456e1d265af7cd80b",
+      "publishedSha256": "0e14b257783d31dbfa0d00f7f0c75401d0b09b82a825d350f415bc6be7c5acbb",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "build.txt",
+      "originalSha256": "9f09a4b15179b1e619925a2518e8e52066c0a5da6a207b5d2e60aac0a6e42107",
+      "publishedSha256": "ec523e0645d4ba9f8517c489cd923f052e68c6a5e0b6d68e3961e9b03041c4dc",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "acceptance.ndjson",
+      "originalSha256": "57525701c9c75a4eb86ec81f20c85e19da08d841286b3aba5804bdc5386a3d7e",
+      "publishedSha256": "628e016b5f68becf85a442f5287c9f6d183647622fbd6b57c4c9acabab90df32",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    },
+    {
+      "file": "command-exits.json",
+      "originalSha256": "98611b3a122db889e50407ead650471c0d56f8cbcb63ce37510edfcfcef4bb97",
+      "publishedSha256": "ec425253ce07289e99ee73953e88182137dd2df0f316cb453e8ce7a69c3a5331",
+      "sourceEncoding": "UTF-8/BOM normalized"
+    }
+  ]
+}
