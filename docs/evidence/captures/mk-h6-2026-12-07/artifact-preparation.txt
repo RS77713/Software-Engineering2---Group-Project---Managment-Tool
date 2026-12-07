@@ -1,0 +1,80 @@
+[client] $ npm ci --no-progress
+added 201 packages, and audited 204 packages in 7s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[h5] $ npm ci --no-progress
+added 201 packages, and audited 204 packages in 7s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[h5] $ npm run verify:sqlite
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.22.1","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/linux-x64.node","writeRead":"passed"}
+Exit 0
+
+[h5] $ npm run build
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-BHz1pbvr.js   320.09 kB │ gzip: 97.31 kB
+
+✓ built in 366ms
+Exit 0
+
+[candidate] $ npm ci --no-progress
+added 201 packages, and audited 204 packages in 7s
+
+47 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit 0
+
+[candidate] $ npm run verify:sqlite
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.22.1","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/linux-x64.node","writeRead":"passed"}
+Exit 0
+
+[candidate] $ npm run build
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-BHz1pbvr.js   320.09 kB │ gzip: 97.31 kB
+
+✓ built in 268ms
+Exit 0

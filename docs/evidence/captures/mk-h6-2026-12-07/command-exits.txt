@@ -1,0 +1,59 @@
+Toolchain for npm and the verification harness: prepend /home/dizzywaters/.nvm/versions/node/v24.22.1/bin to PATH.
+Working directory for client verification: the codex/mk-h6-home-release checkout.
+
+$ node --version
+v24.22.1
+Exit 0
+$ npm --version
+11.19.1
+Exit 0
+$ google-chrome --version
+Google Chrome 158.0.8127.36
+Exit 0
+$ npm test -w client -- src/App.test.jsx   [preliminary, existing dependencies]
+Vitest 5.0.0, 15 passed, 0 failed, exit 0.
+
+$ git fetch origin main
+Exit 0
+$ git switch main && git merge --ff-only origin/main && git switch -c codex/mk-h6-home-release
+Exit 0
+$ git diff --check && git diff --cached --check
+Exit 0
+$ git write-tree
+503ee1e18c4ef914fbe7cb3525f95908a0a3a773
+Exit 0
+
+Locked deps and backend artifact install/build outputs are in artifact-preparation.txt.
+Command ledger after client npm ci (capture, exit, command):
+runtime	0	bash -c uname -srmo && node --version && npm --version
+focused	0	npm test -w client -- src/App.test.jsx
+lint	0	npm run lint
+build	0	npm run build
+sqlite	0	npm run verify:sqlite
+regression	0	npm test
+smoke	0	npm run smoke:h2
+
+$ git fetch origin pull/59/head refs/tags/v1.0.0
+Exit 0
+$ node scripts/h5-recovery.mjs init mk-h6-home-release
+Exit 0
+$ root=/tmp/qa-h5-mk-h6-home-release-nN8Ykz
+$ git worktree add --detach "$root/artifacts/candidate" a8df918a7be762ffb3fee1edf926164daebdae96
+Exit 0
+$ git worktree add --detach "$root/artifacts/h5" 4b412b36b35e28e7d37cd309573d8341ae3a9874
+Exit 0
+$ node "$root/evidence/browser-check.mjs" "$root" "$PWD" 503ee1e18c4ef914fbe7cb3525f95908a0a3a773 4b412b36b35e28e7d37cd309573d8341ae3a9874 a8df918a7be762ffb3fee1edf926164daebdae96 "$root/evidence/home-running-commit.png"
+First harness version, exit 1. The H5 HTML 404 was parsed as JSON. No screenshot was captured.
+$ node "$root/evidence/browser-check.mjs" "$root" "$PWD" 503ee1e18c4ef914fbe7cb3525f95908a0a3a773 4b412b36b35e28e7d37cd309573d8341ae3a9874 a8df918a7be762ffb3fee1edf926164daebdae96 "$root/evidence/home-running-commit.png" retry
+Published harness, exit 0: browser.ndjson, browser.stderr and one screenshot.
+$ git diff --check && git diff --cached --check
+Exit 0
+$ git commit -m "feat(client): show the running server commit on Home"
+Exit 0
+$ git rev-parse HEAD "HEAD^{tree}" HEAD^
+0f3fce0a2640960ae4e32a63c4b555a834c93e8b
+503ee1e18c4ef914fbe7cb3525f95908a0a3a773
+eae8122afdc7a08fd77d34ab8326389dd7b3df4f
+Exit 0
+$ npm test -w client -- src/App.test.jsx   [committed SHA]
+Exit 0
