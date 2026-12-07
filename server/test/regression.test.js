@@ -1,6 +1,4 @@
-// Focused regression tests for the three QA-review fixes below. Uses Node's
-// built-in test runner (`node --test`) against a real, isolated temp
-// database, so it never touches the real dev database.
+// Focused API regressions using Node's test runner and an isolated temp database.
 //
 // 1. PUT /api/suites/:id must not silently reset status to 'draft' when the
 //    request body omits it.
@@ -152,4 +150,26 @@ test('an error passed to next() (e.g. malformed JSON) still gets the {success,da
   assert.equal(body.success, false)
   assert.equal(body.data, null)
   assert.equal(typeof body.error, 'string')
+})
+
+test('GET /api/release-info reports only the verified commit and preserves health and data', async (t) => {
+  const claimedSha = 'a'.repeat(40)
+  const verifiedSha = 'b'.repeat(40)
+  const before = db.serialize()
+  const health = { status: 200, body: { success: true, data: { status: 'ok' }, error: null } }
+  assert.deepEqual(await api('/api/health'), health)
+
+  async function checkReleaseInfo(commitSha) {
+    const response = await fetch(`${baseUrl}/api/release-info?commitSha=${claimedSha}`)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await response.json(), { success: true, data: { commitSha }, error: null })
+  }
+
+  await checkReleaseInfo(null)
+  app.locals.verifiedCommitSha = verifiedSha
+  t.after(() => { delete app.locals.verifiedCommitSha })
+  await checkReleaseInfo(verifiedSha)
+  assert.deepEqual(await api('/api/health'), health)
+  assert.ok(db.serialize().equals(before), 'diagnostic reads preserve the database')
 })

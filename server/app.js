@@ -27,6 +27,11 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, data: { status: 'ok' }, error: null })
 })
 
+app.get('/api/release-info', (req, res) => {
+  const commitSha = app.locals.verifiedCommitSha ?? null
+  res.set('Cache-Control', 'no-store').json({ success: true, data: { commitSha }, error: null })
+})
+
 app.use('/api/test-cases', testCasesRouter)
 app.use('/api/suites', suitesRouter)
 app.use('/api/test-runs', testRunsRouter)
