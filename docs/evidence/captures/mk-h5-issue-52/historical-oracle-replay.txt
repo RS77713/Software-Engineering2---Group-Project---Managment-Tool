@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: diagnostic sample replay: Bug 6 updated_at: 2026-12-06T19:58:39.753Z outside the request time window
+    at assertTimestampInWindow (file:///tmp/issue52-historical-oracle-1IM3XB/scripts/h5/acceptance-expected-store.mjs:77:3)
+    at assertExpectedStore (file:///tmp/issue52-historical-oracle-1IM3XB/scripts/h5/acceptance-expected-store.mjs:93:11)
+    at file:///tmp/issue52-verification-xaYXHS/replay-historical-oracle.mjs:18:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

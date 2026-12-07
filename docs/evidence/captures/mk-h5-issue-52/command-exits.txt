@@ -1,0 +1,19 @@
+init | node scripts/h5-recovery.mjs init mk-h5-timestamp-oracle | 0
+worktree | git worktree add --detach /tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd/artifacts/candidate 683909622f60de62a724687e4deb0daaa3e553ef | 0
+source | git rev-parse HEAD | 0
+clean | git status --porcelain=v1 | 0
+os | uname -smr | 0
+node | node --version | 0
+npm | npm --version | 0
+install | npm ci | 0
+sqlite | npm run verify:sqlite | 0
+build | npm run build | 0
+regression | node --test server/test/h5-timestamp-oracle.test.js | 0
+focused | node --test server/test/h4-bug-contract.test.js server/test/h4-bug-compatibility.test.js server/test/h4-sequences.test.js server/test/bugs.test.js server/test/h5-recovery.test.js server/test/h5-timestamp-oracle.test.js | 0
+tests | npm test | 0
+lint | npm run lint | 0
+smoke | npm run smoke:h2 | 0
+acceptance | node scripts/verify-h5-acceptance.mjs /tmp/qa-h5-mk-h5-timestamp-oracle-CYOnUd 683909622f60de62a724687e4deb0daaa3e553ef | 0
+clean-after | git status --porcelain=v1 | 0
+historical source extraction | git archive fd94aae684273c10de34e62f9952a1cedc359756 scripts/h5/acceptance-expected-store.mjs scripts/h5/acceptance-expected-schema.json server/test/fixtures/h4-v020-bugs.js | tar -x -C /tmp/issue52-historical-oracle-1IM3XB | 0
+historical oracle replay | node /tmp/issue52-verification-xaYXHS/replay-historical-oracle.mjs /tmp/issue52-historical-oracle-1IM3XB | 1

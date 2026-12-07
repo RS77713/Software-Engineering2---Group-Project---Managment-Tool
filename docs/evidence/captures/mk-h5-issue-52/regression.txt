@@ -1,0 +1,12 @@
+✔ H5 accepts matching server timestamps that precede the verifier clock (29.07162ms)
+✔ H5 requires canonical UTC timestamps and creation/update ordering (2.08485ms)
+✔ H5 rejects either valid persisted timestamp when it differs from the receipt by one millisecond (17.011587ms)
+✔ H5 rejects a change to an independent H4 fixture value with matching timestamps (17.546456ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.828011
