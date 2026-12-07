@@ -52,7 +52,9 @@ async function start() {
       address.address !== '127.0.0.1' || (request.port !== 0 && address.port !== request.port)) {
     throw new Error('Actual listener or database does not match the preflight')
   }
-  app = (await import(appUrl.href)).default
+  const artifactApp = (await import(appUrl.href)).default
+  artifactApp.locals.verifiedCommitSha = artifact.sourceSha
+  app = artifactApp
   await reply({ event: 'ready', pid: process.pid, address, databasePath, schemaVersion })
 }
 
