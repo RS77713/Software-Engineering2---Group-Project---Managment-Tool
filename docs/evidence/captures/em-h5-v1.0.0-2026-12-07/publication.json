@@ -1,0 +1,40 @@
+{
+  "id": 472540440,
+  "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/tag/v1.0.0",
+  "tag": "v1.0.0",
+  "draft": false,
+  "prerelease": false,
+  "publishedAt": "2026-12-07T15:56:55Z",
+  "assets": [
+    {
+      "name": "asset-checksums.json",
+      "size": 389,
+      "digest": "sha256:90d38c500b75c079fb90ab910174cd2e71e20a43cd875d9d50b3191550b759c4",
+      "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/download/v1.0.0/asset-checksums.json"
+    },
+    {
+      "name": "audit-full.json",
+      "size": 365,
+      "digest": "sha256:e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/download/v1.0.0/audit-full.json"
+    },
+    {
+      "name": "audit-production.json",
+      "size": 365,
+      "digest": "sha256:e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/download/v1.0.0/audit-production.json"
+    },
+    {
+      "name": "release-identity.json",
+      "size": 2564,
+      "digest": "sha256:5951629a1d883cb47a0c78ec056105be5ceebfc885a413457f7b65a60d0a5060",
+      "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/download/v1.0.0/release-identity.json"
+    },
+    {
+      "name": "tagged-artifact-verification.json",
+      "size": 4139,
+      "digest": "sha256:8b2e5f4ae3d36bb88e68909585fab4d559ec14d86a513dabcf578d66ca09efca",
+      "url": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/releases/download/v1.0.0/tagged-artifact-verification.json"
+    }
+  ]
+}

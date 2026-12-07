@@ -1,0 +1,47 @@
+{
+  "release": "v1.0.0",
+  "tagObject": "c455be89ff777f1fdd0c02702836bcf920ce1b0c",
+  "peeledSha": "4b412b36b35e28e7d37cd309573d8341ae3a9874",
+  "reviewedReadinessHead": "993850cfd745dcfa483066658abfbe4ae30a2bfa",
+  "readinessReview": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/pull/53#pullrequestreview-6223252596",
+  "mainCI": "https://github.com/RS77713/Software-Engineering2---Group-Project---Managment-Tool/actions/runs/47858787439",
+  "runtime": {
+    "node": "v24.21.0",
+    "npm": "11.19.1",
+    "sqlite": "3.53.4",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "schemaVersion": 1,
+  "sourceScopeIdentity": {
+    "client": "c5b90b1988ba10d395658e028a9ccff1c4159033",
+    "server": "8ba9a5d542816f15e50ff9adbd6508f8e213dd9e",
+    "scripts": "6430ee6f9bcdc4fad5db3fdb1c56b9f341ef2b5d",
+    ".github": "05a07a15ebf755badd4943bcca478e51474a76d1",
+    "package.json": "4e94137c293a5ae14c779ffc67254297c4fbe2d6",
+    "package-lock.json": "b6a04a9b46357a214661f4a59f85bbb6e22fb044",
+    ".npmrc": "3cefa3035c08b733cde4e55a5115bd76afdbd23b",
+    ".nvmrc": "a45fd52cc5891570d6299fab38643103c3955474",
+    ".env.example": "41e1dab423cd34675e01560f94f5a3b0ac115c9f",
+    "render.yaml": "8bab13c9c81a64ff082399e76ce7d31a7ec8b2bf"
+  },
+  "artifact": {
+    "sourceSha": "4b412b36b35e28e7d37cd309573d8341ae3a9874",
+    "appSha256": "21bea672495330f85068c1d22ba25c0fb556496ac18a07d4e668ce40b4df41c0",
+    "lockSha256": "281e7496c9d55e674d319e31c7e4f296ce39bdb1fdb43b9b6a7bc87849407eec",
+    "configSha256": "612099e5667ba3e18d036f94712cc5e40d509e79581e9a8a720eb809487ce8c4",
+    "schemaSha256": "1e60d356ffd5115d55d83de4158bfa63dfad80e0b5da70529d81227cada7a1f5",
+    "buildSha256": "5fbc22ed45cfac6b0ebfbcfa91c2e6b9224143003e8a7bd1fa7878c475a3aaf3",
+    "servedFiles": {
+      "/": "8f37cc1419568d0a9e8f1c2f0f77d23199c91ed062f168810fea51a7be875514",
+      "/assets/index-BHz1pbvr.js": "3afc135c75706d7892a9c70019e12f82624c582eca1109e5bde69509c84c22da"
+    }
+  },
+  "equivalentWindowsJourneySource": "37fcbc6dd56b3d3b42c335a2c1cbf643e3fbdd13",
+  "retainedH4": "c582623190951bcbbbd5bfab766d6aea89a2f672",
+  "earlyRelease": "90176e2d56567ba118fe95a877adcd0bb0705c69",
+  "profile": "Isolated IPv4 loopback; synthetic data; managed registered store",
+  "auditCapturedOn": "2026-12-07",
+  "auditSourceGraph": "37fcbc6dd56b3d3b42c335a2c1cbf643e3fbdd13 (same locked graph)",
+  "status": "Actual tag artifact verified; BK assessed rollback/return and separate restoration pending. Checklist must be peer-accepted before BK execution."
+}
