@@ -1,0 +1,1 @@
+{"tag":"v1.0.0","tagObject":"c455be89ff777f1fdd0c02702836bcf920ce1b0c","sha":"4b412b36b35e28e7d37cd309573d8341ae3a9874","sourceAndServedIdentity":true,"knownReads":3,"cleanStop":true,"logicalStatePreserved":true,"assessedRecovery":false,"pass":true}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "tag": "v1.0.0",
+  "releaseSource": "4b412b36b35e28e7d37cd309573d8341ae3a9874",
+  "scope": "Published release and actual-tag build/identity/known-data check only; no BK assessed recovery",
+  "files": [
+    {
+      "file": "asset-checksums.json",
+      "originalSha256": "90d38c500b75c079fb90ab910174cd2e71e20a43cd875d9d50b3191550b759c4",
+      "publishedSha256": "90d38c500b75c079fb90ab910174cd2e71e20a43cd875d9d50b3191550b759c4",
+      "normalization": "None; byte-identical to API-digest-verified release asset"
+    },
+    {
+      "file": "audit-full.json",
+      "originalSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "publishedSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "normalization": "None; byte-identical to API-digest-verified release asset"
+    },
+    {
+      "file": "audit-production.json",
+      "originalSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "publishedSha256": "e06cf0f2223d391a8279387d483ad30d68aa656b710308f62e04ee6fbfaa94e1",
+      "normalization": "None; byte-identical to API-digest-verified release asset"
+    },
+    {
+      "file": "release-identity.json",
+      "originalSha256": "5951629a1d883cb47a0c78ec056105be5ceebfc885a413457f7b65a60d0a5060",
+      "publishedSha256": "5951629a1d883cb47a0c78ec056105be5ceebfc885a413457f7b65a60d0a5060",
+      "normalization": "None; byte-identical to API-digest-verified release asset"
+    },
+    {
+      "file": "tagged-artifact-verification.json",
+      "originalSha256": "8b2e5f4ae3d36bb88e68909585fab4d559ec14d86a513dabcf578d66ca09efca",
+      "publishedSha256": "8b2e5f4ae3d36bb88e68909585fab4d559ec14d86a513dabcf578d66ca09efca",
+      "normalization": "None; byte-identical to API-digest-verified release asset"
+    },
+    {
+      "file": "tag-install.txt",
+      "originalSha256": "fcc1e2a1b005a8987fe84400173cd2ebad09e4cefbe2f26331e3dc3a6525a2db",
+      "publishedSha256": "0ee8a0bd28dd20df83593bd70b5eedc8b3c60523d97544c57f0b1adebf279ab5",
+      "normalization": "Encoding/BOM/newlines to UTF8 LF; machine-home redaction if present. Original retained privately"
+    },
+    {
+      "file": "tag-native.txt",
+      "originalSha256": "6153cde511539b96fcdd66f20ffd0e956e845f35f8c534fc46f7d909d145e624",
+      "publishedSha256": "f37169e4a3e2f4598cd5cec9840a4b11f502fd8565fe613d70479e16c01ef874",
+      "normalization": "Encoding/BOM/newlines to UTF8 LF; machine-home redaction if present. Original retained privately"
+    },
+    {
+      "file": "tag-build.txt",
+      "originalSha256": "334a0dc57b26dec67ae77f46fac814d27982ee972f0d8bc87efdce4b57989284",
+      "publishedSha256": "ecc9af14be78a774e895e9f57b09bc1789af52c3d9d788f35fa76146fbcf11e4",
+      "normalization": "Encoding/BOM/newlines to UTF8 LF; machine-home redaction if present. Original retained privately"
+    },
+    {
+      "file": "tag-smoke.txt",
+      "originalSha256": "a32614cc7f4b40acd7e05530c10e9b705d239fa5762a5173ebf33d72c9578210",
+      "publishedSha256": "dfc7bc3f51d87816e103b1b2a3541faa99834fe49110a7a15b0187635169df25",
+      "normalization": "Encoding/BOM/newlines to UTF8 LF; machine-home redaction if present. Original retained privately"
+    }
+  ]
+}

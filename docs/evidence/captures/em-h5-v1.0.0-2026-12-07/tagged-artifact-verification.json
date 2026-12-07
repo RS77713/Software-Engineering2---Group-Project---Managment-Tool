@@ -1,0 +1,123 @@
+{
+  "tag": {
+    "tag": "v1.0.0",
+    "tagObject": "c455be89ff777f1fdd0c02702836bcf920ce1b0c",
+    "peeledSha": "4b412b36b35e28e7d37cd309573d8341ae3a9874",
+    "reviewedHead": "993850cfd745dcfa483066658abfbe4ae30a2bfa",
+    "review": 6223252596,
+    "mainCI": 47858787439
+  },
+  "environment": {
+    "root": "<OWNED_ENV>",
+    "id": "9773aacc-1f3b-4a53-ac35-0270244349af"
+  },
+  "ready": {
+    "event": "ready",
+    "pid": 10980,
+    "address": {
+      "address": "127.0.0.1",
+      "family": "IPv4",
+      "port": 49228
+    },
+    "databasePath": "<OWNED_ENV>\\stores\\tag-smoke\\synthetic.sqlite",
+    "schemaVersion": 1,
+    "url": "http://127.0.0.1:49228",
+    "artifact": {
+      "format": 1,
+      "environmentId": "9773aacc-1f3b-4a53-ac35-0270244349af",
+      "name": "candidate",
+      "directory": "<OWNED_ENV>\\artifacts\\candidate",
+      "directoryId": "3902058246:1688849862759338",
+      "sourceSha": "4b412b36b35e28e7d37cd309573d8341ae3a9874",
+      "appSha256": "21bea672495330f85068c1d22ba25c0fb556496ac18a07d4e668ce40b4df41c0",
+      "schemaSha256": "1e60d356ffd5115d55d83de4158bfa63dfad80e0b5da70529d81227cada7a1f5",
+      "lockSha256": "281e7496c9d55e674d319e31c7e4f296ce39bdb1fdb43b9b6a7bc87849407eec",
+      "configSha256": "612099e5667ba3e18d036f94712cc5e40d509e79581e9a8a720eb809487ce8c4",
+      "buildSha256": "5fbc22ed45cfac6b0ebfbcfa91c2e6b9224143003e8a7bd1fa7878c475a3aaf3",
+      "servedFiles": {
+        "/": "8f37cc1419568d0a9e8f1c2f0f77d23199c91ed062f168810fea51a7be875514",
+        "/assets/index-BHz1pbvr.js": "3afc135c75706d7892a9c70019e12f82624c582eca1109e5bde69509c84c22da"
+      }
+    },
+    "store": {
+      "format": 1,
+      "environmentId": "9773aacc-1f3b-4a53-ac35-0270244349af",
+      "store": "stores/tag-smoke",
+      "databasePath": "<OWNED_ENV>\\stores\\tag-smoke\\synthetic.sqlite",
+      "directoryId": "3902058246:844424932636330",
+      "fileId": "3902058246:844424932636331",
+      "digest": "3a6f866491b4d23137607d87d21881ad5cf14fa01940662cd4e59fa67fd12c3b",
+      "marker": {
+        "title": "H5 fixture 6f9e955d-05eb-471a-85d7-e61d56965f20",
+        "bugId": 5
+      }
+    },
+    "served": {
+      "/": "8f37cc1419568d0a9e8f1c2f0f77d23199c91ed062f168810fea51a7be875514",
+      "/assets/index-BHz1pbvr.js": "3afc135c75706d7892a9c70019e12f82624c582eca1109e5bde69509c84c22da"
+    }
+  },
+  "reads": [
+    {
+      "route": "/api/health",
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": {
+          "status": "ok"
+        },
+        "error": null
+      }
+    },
+    {
+      "route": "/api/bugs/1",
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "title": "Synthetic linked defect",
+          "description": "Steps: Open the synthetic screen\nExpected: The form is visible\nActual: The form is absent",
+          "severity": "Major",
+          "status": "open",
+          "testCaseId": 10,
+          "sourceResultId": 50,
+          "sourceRunId": 40,
+          "createdAt": "2026-12-03T12:00:00.000Z",
+          "updatedAt": "2026-12-03T12:00:00.000Z"
+        },
+        "error": null
+      }
+    },
+    {
+      "route": "/api/bugs/5",
+      "status": 200,
+      "body": {
+        "success": true,
+        "data": {
+          "id": 5,
+          "title": "H5 fixture 6f9e955d-05eb-471a-85d7-e61d56965f20",
+          "description": "Synthetic retained store marker",
+          "severity": "Minor",
+          "status": "open",
+          "testCaseId": null,
+          "sourceResultId": null,
+          "sourceRunId": null,
+          "createdAt": "2026-12-05T00:00:00.000Z",
+          "updatedAt": "2026-12-05T00:00:00.000Z"
+        },
+        "error": null
+      }
+    }
+  ],
+  "stopped": {
+    "event": "stopped",
+    "pid": 10980,
+    "databasePath": "<OWNED_ENV>\\stores\\tag-smoke\\synthetic.sqlite",
+    "digest": "5cc8da3e73e8048f5a5b029da049775b75974b51fbec6e10311c5080d4a38969",
+    "exitCode": 0
+  },
+  "logicalStatePreserved": true,
+  "scope": "Exact tagged Windows artifact install/build/served identity and known synthetic data check; no rollback or restore was executed",
+  "pass": true
+}
