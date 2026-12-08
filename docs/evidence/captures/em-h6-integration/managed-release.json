@@ -1,0 +1,58 @@
+{
+  "testedSha": "ca32e502788a8d0c57621f172933321f11dfbebb",
+  "backend": "a8df918a7be762ffb3fee1edf926164daebdae96",
+  "frontend": "e7ead9512b4c87432697345cd7b136d7f2aad577",
+  "node": "v24.21.0",
+  "os": "win32",
+  "serverArtifactSha": "ca32e502788a8d0c57621f172933321f11dfbebb",
+  "reads": {
+    "release": {
+      "status": 200,
+      "cache": "no-store",
+      "body": {
+        "success": true,
+        "data": {
+          "commitSha": "ca32e502788a8d0c57621f172933321f11dfbebb"
+        },
+        "error": null
+      }
+    },
+    "health": {
+      "status": 200,
+      "cache": null,
+      "body": {
+        "success": true,
+        "data": {
+          "status": "ok"
+        },
+        "error": null
+      }
+    },
+    "bug": {
+      "status": 200,
+      "cache": "no-store",
+      "body": {
+        "success": true,
+        "data": {
+          "id": 1,
+          "title": "Synthetic linked defect",
+          "description": "Steps: Open the synthetic screen\nExpected: The form is visible\nActual: The form is absent",
+          "severity": "Major",
+          "status": "open",
+          "testCaseId": 10,
+          "sourceResultId": 50,
+          "sourceRunId": 40,
+          "createdAt": "2026-12-03T12:00:00.000Z",
+          "updatedAt": "2026-12-03T12:00:00.000Z"
+        },
+        "error": null
+      }
+    }
+  },
+  "ignoredClaimedSha": true,
+  "loopback": true,
+  "matchedServedAssets": true,
+  "acknowledgedStop": 0,
+  "closedStorePreserved": true,
+  "scope": "EM agent-executed Windows checks against a disposable combined source. Browser evidence is in MK PR #60."
+}
