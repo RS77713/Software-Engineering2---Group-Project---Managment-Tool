@@ -1,0 +1,14 @@
+0f3fce0a2640960ae4e32a63c4b555a834c93e8b
+503ee1e18c4ef914fbe7cb3525f95908a0a3a773
+
+> client@0.0.0 test
+> vitest run src/App.test.jsx
+
+
+ RUN  v5.0.3 /home/dizzywaters/Programming/TSI/Software_En/Lab/Software-Engineering2---Group-Project---Managment-Tool/client
+
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  23:25:51
+   Duration  1.96s (environment 41%, tests 31%, transform 18%, import 9%)

@@ -122,8 +122,11 @@
   color: var(--text-muted);
 }
 
-/* Server-status readout states — loading/success/error for the one live
-   status check this page makes. */
+.app-footer-status code {
+  overflow-wrap: anywhere;
+}
+
+/* Server health readout states. */
 .status-loading {
   color: var(--text-muted);
 }
