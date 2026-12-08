@@ -4,6 +4,8 @@ Part I team baseline for EM, MK, MR, and BK.
 
 [H1 evidence index](docs/evidence/H1.md): assessed checkpoint, decisions, reviews and individual verification records.
 
+The [H6 evidence index](docs/evidence/H6.md) links the maintenance release, verified handover and retirement, and the H1–H5 evidence.
+
 The application provides the core workflow needed to create test cases,
 organize them into suites, execute test runs, and view current quality
 metrics on a dashboard.
