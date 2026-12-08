@@ -1,0 +1,3 @@
+H5 http://127.0.0.1:54642/api/health: 200
+H5 http://127.0.0.1:54642/api/release-info: 404
+H5 http://127.0.0.1:54642/api/bugs/1: 200

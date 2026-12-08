@@ -1,0 +1,3 @@
+PASS: registered source 4b412b36b35e28e7d37cd309573d8341ae3a9874 and built files remain reachable and match fingerprints at /private/var/folders/qd/svj04r_x0ss6sfjx_sbd5v5h0000gn/T/qa-h5-h6-bk2-2026-12-08-ZZxYl9/artifacts/h5-old
+PASS: registered source 17bf937dbbed3725198096d015626b77cbebf31c and built files remain reachable and match fingerprints at /private/var/folders/qd/svj04r_x0ss6sfjx_sbd5v5h0000gn/T/qa-h5-h6-bk2-2026-12-08-ZZxYl9/artifacts/h6-replacement
+PASS: full closed logical store matches baseline; backup image and manifest remain unchanged at SHA-256 307bb341228a31d1de3b14562d3b8b39a55737b8f19d95480ffb55172d75d461
