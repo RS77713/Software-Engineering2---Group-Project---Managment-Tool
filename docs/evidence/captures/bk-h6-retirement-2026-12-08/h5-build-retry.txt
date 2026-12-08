@@ -1,0 +1,40 @@
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' ci
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 200 packages, and audited 203 packages in 1s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' run verify:sqlite
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> qa-management-tool@0.1.0 verify:sqlite
+> node scripts/verify-sqlite.mjs
+
+{"node":"v24.20.0","sqlite":"3.53.4","binding":"node_modules/better-sqlite3/prebuilds/darwin-arm64.node","writeRead":"passed"}
+npm notice run qa-management-tool@0.1.0 npx
+npm notice run 'npm' run build
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> qa-management-tool@0.1.0 build
+> npm run build -w client
+
+npm warn Unknown env config "global-ignore-file". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> client@0.0.0 build
+> vite build
+
+vite v8.3.3 building client environment for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.95 kB │ gzip:  0.53 kB
+dist/assets/index-DIlKO1mC.css   20.38 kB │ gzip:  4.64 kB
+dist/assets/index-BHz1pbvr.js   320.09 kB │ gzip: 97.31 kB
+
+✓ built in 224ms

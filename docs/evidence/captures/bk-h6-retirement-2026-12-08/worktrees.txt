@@ -1,0 +1,7 @@
+tool=/private/tmp/h6-run-checkout-2/scripts/h5-recovery.mjs
+H5=4b412b36b35e28e7d37cd309573d8341ae3a9874
+H6=17bf937dbbed3725198096d015626b77cbebf31c
+Preparing worktree (detached HEAD 4b412b3)
+HEAD is now at 4b412b3 Merge pull request #53 from RS77713/codex/em-h5-release-readiness
+Preparing worktree (detached HEAD 17bf937)
+HEAD is now at 17bf937 Merge pull request #61 from RS77713/codex/em-h6-handover

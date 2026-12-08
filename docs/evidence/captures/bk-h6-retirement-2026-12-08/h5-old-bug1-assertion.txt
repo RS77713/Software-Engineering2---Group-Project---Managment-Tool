@@ -1,0 +1,1 @@
+PASS: HTTP Bug #1 exactly matches the literal fixture, including case 10, result 50, run 40

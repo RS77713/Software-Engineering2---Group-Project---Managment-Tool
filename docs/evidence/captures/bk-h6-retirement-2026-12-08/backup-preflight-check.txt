@@ -1,0 +1,6 @@
+{
+  "snapshotDigest": "307bb341228a31d1de3b14562d3b8b39a55737b8f19d95480ffb55172d75d461",
+  "sourceDigest": "307bb341228a31d1de3b14562d3b8b39a55737b8f19d95480ffb55172d75d461",
+  "manifestDigest": "307bb341228a31d1de3b14562d3b8b39a55737b8f19d95480ffb55172d75d461",
+  "logicalMatches": true
+}

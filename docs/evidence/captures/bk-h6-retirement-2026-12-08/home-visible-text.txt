@@ -1,0 +1,16 @@
+url=http://127.0.0.1:54719/
+title=Bootcamp App
+Home
+Dashboard
+Test Cases
+Test Suites
+Test Runs
+Bugs
+
+Enter the Dashboard →
+
+QA Management Tool
+
+Client (React) is running. Server status: ok
+
+Running server commit: 17bf937dbbed3725198096d015626b77cbebf31c

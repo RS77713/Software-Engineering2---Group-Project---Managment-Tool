@@ -1,0 +1,1 @@
+PASS: Chrome Home visibly contains 17bf937dbbed3725198096d015626b77cbebf31c; saved screenshot docs/evidence/captures/bk-h6-retirement-2026-12-08/home.png

@@ -1,0 +1,17 @@
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'better-sqlite3' imported from /private/tmp/h6-tool-v1.0.1/scripts/h5/stores.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:784:25)
+    at moduleResolve (node:internal/modules/esm/resolve:873:18)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:677:37)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:594:38)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:612:36)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:143:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.20.0
